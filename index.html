@@ -1291,6 +1291,50 @@
       }
     }
 
+  
+    /* ==================== 旅行模式（簡化介面） ==================== */
+    .travel-mode-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 2px 0; }
+    .travel-mode-bar .tm-hint { font-size:0.82rem; font-weight:700; opacity:0.85; }
+    .travel-mode-toggle { min-height:52px; padding:10px 20px; border:2.5px solid var(--ink); border-radius:999px; background:var(--konpeito-yellow); color:var(--ink); font-family:inherit; font-size:1.05rem; font-weight:900; cursor:pointer; box-shadow:var(--shadow-solid); }
+    .travel-mode-toggle[aria-pressed="true"] { background:var(--leaf-light); }
+    #travelView { display:none; }
+    body.travel-mode #travelView { display:block; }
+    body.travel-mode main.container > *:not(#travelModeBar):not(#travelView) { display:none !important; }
+    body.travel-mode .soot-buddy, body.travel-mode .buddy-reopen-btn { display:none !important; }
+    body.travel-mode { padding-bottom:24px; }
+    .tm-wrap { font-size:18px; line-height:1.55; }
+    .tm-date { font-size:1.35rem; font-weight:900; margin:6px 0 2px; }
+    .tm-preview { display:inline-block; background:#FFF4D2; border:2px solid var(--ink); border-radius:999px; padding:2px 12px; font-size:0.95rem; font-weight:900; margin-bottom:8px; }
+    .tm-title { font-size:1.25rem; font-weight:900; margin-bottom:10px; }
+    .tm-day-row { display:flex; gap:8px; align-items:stretch; margin-bottom:10px; }
+    .tm-day-nav { flex:0 0 56px; min-height:56px; font-size:1.4rem; font-weight:900; border:2.5px solid var(--ink); border-radius:16px; background:var(--card-white); color:var(--ink); font-family:inherit; cursor:pointer; box-shadow:var(--shadow-sm); }
+    .tm-day-nav:disabled { opacity:0.35; }
+    .tm-day-chips { flex:1; display:grid; grid-template-columns:repeat(9,1fr); gap:4px; }
+    .tm-day-chip { min-height:56px; border:2px solid var(--ink); border-radius:12px; background:var(--card-white); color:var(--ink); font-family:inherit; font-size:0.95rem; font-weight:900; cursor:pointer; padding:2px 0; }
+    .tm-day-chip span { display:block; font-size:0.72rem; font-weight:700; }
+    .tm-day-chip.active { background:var(--konpeito-yellow); }
+    .tm-mode-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+    .tm-mode-btn { min-height:52px; border:2.5px solid var(--ink); border-radius:14px; background:var(--card-white); color:var(--ink); font-family:inherit; font-size:1rem; font-weight:900; cursor:pointer; box-shadow:var(--shadow-sm); padding:6px 2px; }
+    .tm-mode-btn.active { background:var(--leaf-light); }
+    .tm-card { background:var(--card-white); border:2.5px solid var(--ink); border-radius:var(--radius-lg); box-shadow:var(--shadow-solid); padding:16px; margin-bottom:16px; }
+    .tm-card h3 { font-size:1.15rem; font-weight:900; margin-bottom:10px; }
+    .tm-event { display:flex; gap:12px; padding:12px 0; border-bottom:2px dashed #D8DCC8; }
+    .tm-event:last-child { border-bottom:none; }
+    .tm-event-time { flex:0 0 92px; font-weight:900; font-size:1.02rem; }
+    .tm-event-title { font-weight:900; font-size:1.12rem; }
+    .tm-event-desc { font-size:1rem; opacity:0.92; margin-top:2px; }
+    .tm-big-btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:60px; padding:12px 16px; margin-bottom:10px; border:2.5px solid var(--ink); border-radius:16px; background:var(--konpeito-yellow); color:var(--ink); font-family:inherit; font-size:1.15rem; font-weight:900; text-decoration:none; text-align:center; cursor:pointer; box-shadow:var(--shadow-solid); }
+    .tm-big-btn.green { background:var(--leaf-light); }
+    .tm-big-btn.blue { background:var(--sky-soft); }
+    .tm-big-btn.pink { background:#FFEAE6; }
+    .tm-big-btn.white { background:var(--card-white); }
+    .tm-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .tm-grid2 .tm-big-btn { margin-bottom:0; font-size:1.05rem; }
+    .tm-lodging-name { font-size:1.25rem; font-weight:900; margin-bottom:4px; }
+    .tm-lodging-meta { font-size:1rem; margin-bottom:4px; }
+    .tm-wrap a.map-pill { font-size:1rem; padding:6px 14px; min-height:44px; }
+    .tm-tomorrow { font-size:1.05rem; font-weight:700; }
+    .tm-note { font-size:0.92rem; font-weight:700; opacity:0.85; }
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1445,6 +1489,20 @@
       </div>
       <div style="font-size:0.76rem; font-weight:700; opacity:0.85; margin-top:4px;">📌 上方為目前天氣，非旅遊日期預報；出發前約 10 天再看旅遊日預報。</div>
     </section>
+
+
+    <!-- 旅行模式開關（完整版／旅行模式都找得到） -->
+    <div class="travel-mode-bar" id="travelModeBar">
+      <span class="tm-hint">🧭 旅行當下只看今天：大字、大按鈕</span>
+      <button type="button" class="travel-mode-toggle" id="travelModeToggle" aria-pressed="false" onclick="toggleTravelMode()">🚶 旅行模式</button>
+    </div>
+
+    <!-- 旅行模式簡化畫面（內容由 JS 從既有行程／訂房資料渲染） -->
+    <div id="travelView" aria-label="旅行模式"></div>
+    <script>
+      // 先套用上次的旅行模式狀態，避免重新整理時閃一下完整版
+      try { if (localStorage.getItem("nagoya_2027_travel_mode") === "1") document.body.classList.add("travel-mode"); } catch (e) {}
+    </script>
 
     <!-- 字體大小切換 -->
     <div class="font-size-bar" aria-label="字體大小">
@@ -4211,6 +4269,175 @@
       };
       reader.readAsText(file);
     };
+
+    // ==================== 旅行模式（簡化介面） ====================
+    // 資料一律重用既有 itineraryData／bookingsList／carNaviSpots，不另抄一份行程。
+    const TRAVEL_MODE_KEY = "nagoya_2027_travel_mode";
+    const TRAVEL_TRIP_DATES = ["2027-02-24","2027-02-25","2027-02-26","2027-02-27","2027-02-28","2027-03-01","2027-03-02","2027-03-03","2027-03-04"];
+    // 每天今晚住宿對應的既有訂房項目 id（D9 返台，無住宿）
+    const TRAVEL_LODGING_BY_DAY = ["bk_h1","bk_h2","bk_h2","bk_h3","bk_h3","bk_h4","bk_h5","bk_h6",null];
+    let travelDayIdx = detectedTrip.idx;
+
+    function tmEsc(t) {
+      return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function tmStrip(html) {
+      return String(html == null ? "" : html).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    }
+    function tmOneLine(html) {
+      const t = tmStrip(html);
+      const cut = t.split("。")[0];
+      const out = cut.length >= 12 ? cut + "。" : t;
+      return out.length > 72 ? out.slice(0, 72) + "…" : out;
+    }
+    function tmPhoneFrom(text) {
+      const m = String(text || "").match(/(\d{2,5}-\d{2,4}-\d{3,4})/);
+      return m ? m[1] : "";
+    }
+    function tmTelHref(phone) { return "tel:" + phone.replace(/[^\d+]/g, ""); }
+
+    function renderTravelView() {
+      const view = document.getElementById("travelView");
+      if (!view) return;
+      const idx = Math.max(0, Math.min(itineraryData.length - 1, travelDayIdx));
+      travelDayIdx = idx;
+      const d = itineraryData[idx];
+      const activeMode = dayModes[idx] || "orig";
+      const events = d.modes[activeMode] || d.modes.orig;
+      const isToday = detectedTrip.isExactToday && idx === detectedTrip.idx;
+      const modeBtns = [["orig","☀️ 原定"],["rain","☔ 雨天"],["snow","❄️ 雪天"],["easy","🧸 輕鬆"]].map(function(m) {
+        return `<button type="button" class="tm-mode-btn ${m[0] === activeMode ? "active" : ""}" aria-pressed="${m[0] === activeMode}" onclick="setTravelDayMode('${m[0]}')">${m[1]}</button>`;
+      }).join("");
+      const chips = itineraryData.map(function(dd, i) {
+        return `<button type="button" class="tm-day-chip ${i === idx ? "active" : ""}" onclick="selectTravelDay(${i})">${dd.day}<span>${tmEsc(dd.date.split("(")[0])}</span></button>`;
+      }).join("");
+      const eventsHtml = events.map(function(ev) {
+        return `<div class="tm-event"><div class="tm-event-time">${tmEsc(ev.time)}</div><div><div class="tm-event-title">${tmEsc(ev.title.replace(/^★ 必去(關鍵)?：/, "★ "))}</div>${ev.desc ? `<div class="tm-event-desc">${tmEsc(tmOneLine(ev.desc))}</div>` : ""}</div></div>`;
+      }).join("");
+
+      // 今晚住宿：從既有訂房資料讀取（名稱／日期／地址／電話／狀態）
+      const lodgingId = TRAVEL_LODGING_BY_DAY[idx];
+      const lodging = lodgingId ? bookingsList.find(function(b) { return b.id === lodgingId; }) : null;
+      let lodgingHtml = "";
+      if (lodging) {
+        let phone = tmPhoneFrom(lodging.address);
+        let phoneNote = "";
+        if (!phone && typeof carNaviSpots !== "undefined") {
+          const spot = carNaviSpots.find(function(sp) { return lodging.name.includes("HOTEL WOOD") && sp.name.includes("HOTEL WOOD"); });
+          if (spot && spot.tel) { phone = spot.tel; phoneNote = "（電話待核對）"; }
+        }
+        lodgingHtml = `
+          <div class="tm-card">
+            <h3>🏨 今晚住宿</h3>
+            <div class="tm-lodging-name">${tmEsc(lodging.name.replace(/^\d+\.\s*/, ""))}</div>
+            <div class="tm-lodging-meta">${tmEsc(lodging.date)}｜狀態：${tmEsc(lodging.status)}</div>
+            <div class="tm-lodging-meta">${tmEsc(lodging.address)}</div>
+            <div class="tm-lodging-meta">${d.summary}</div>
+            ${phone ? `<a class="tm-big-btn green" href="${tmTelHref(phone)}">📞 撥打住宿 ${tmEsc(phone)}${phoneNote}</a>` : ""}
+          </div>`;
+      } else {
+        lodgingHtml = `<div class="tm-card"><h3>🏨 今晚住宿</h3><div class="tm-lodging-name">今天返台，沒有住宿</div><div class="tm-lodging-meta">${tmEsc(tmStrip(d.summary))}</div></div>`;
+      }
+
+      // 租車電話：取既有車機速查的租車櫃檯號碼（站內標示待核對），租車期間 D2–D8 顯示
+      let rentalBtn = "";
+      if (idx >= 1 && idx <= 7 && typeof carNaviSpots !== "undefined") {
+        const rental = carNaviSpots.find(function(sp) { return sp.name.includes("租車櫃檯"); });
+        if (rental && rental.tel) {
+          rentalBtn = `<a class="tm-big-btn blue" href="${tmTelHref(rental.tel)}">🚗 撥打租車櫃檯 ${tmEsc(rental.tel)}（待核對）</a>`;
+        }
+      }
+
+      // 明天第一站預告
+      let tomorrowHtml = "";
+      if (idx < itineraryData.length - 1) {
+        const nd = itineraryData[idx + 1];
+        const nEvents = nd.modes[dayModes[idx + 1] || "orig"] || nd.modes.orig;
+        const first = nEvents && nEvents[0];
+        tomorrowHtml = `<div class="tm-card"><h3>🌅 明天第一站</h3><div class="tm-tomorrow">${tmEsc(nd.day)}（${tmEsc(nd.date)}）${first ? tmEsc(first.time) + " " + tmEsc(first.title.replace(/^★ 必去(關鍵)?：/, "★ ")) : tmEsc(nd.title)}</div></div>`;
+      } else {
+        tomorrowHtml = `<div class="tm-card"><h3>🌅 明天</h3><div class="tm-tomorrow">旅程結束，平安回家 🏠</div></div>`;
+      }
+
+      view.innerHTML = `
+        <div class="tm-wrap">
+          <div class="tm-date">${isToday ? "今天" : tmEsc(d.day)}｜${tmEsc(TRAVEL_TRIP_DATES[idx].replace(/-/g, "/"))}（${tmEsc(d.date)}）・Day ${idx + 1} / 9</div>
+          ${isToday ? "" : `<div class="tm-preview">👀 預覽中（不是今天）</div>`}
+          <div class="tm-title">${tmEsc(d.title)}</div>
+          <div class="tm-day-row">
+            <button type="button" class="tm-day-nav" aria-label="前一天" ${idx === 0 ? "disabled" : ""} onclick="selectTravelDay(${idx - 1})">‹</button>
+            <div class="tm-day-chips">${chips}</div>
+            <button type="button" class="tm-day-nav" aria-label="後一天" ${idx === itineraryData.length - 1 ? "disabled" : ""} onclick="selectTravelDay(${idx + 1})">›</button>
+          </div>
+          <div class="tm-mode-row">${modeBtns}</div>
+          <a class="tm-big-btn" href="${tmEsc(d.directNavUrl)}" target="_blank" rel="noopener noreferrer">${tmEsc(d.directNavLabel)}</a>
+          <div class="tm-card">
+            <h3>🗓️ ${isToday ? "今天" : tmEsc(d.day)}行程</h3>
+            ${eventsHtml}
+            <div class="tm-note" style="margin-top:10px;">🅿️ 停車：${tmEsc(tmOneLine(d.parking))}</div>
+          </div>
+          ${lodgingHtml}
+          ${rentalBtn}
+          ${tomorrowHtml}
+          <button type="button" class="tm-big-btn pink" onclick="travelQuickLog()">✏️ 快速記一筆花費</button>
+          <button type="button" class="tm-big-btn blue" onclick="travelOpenSafety()">❄️ 雪駕脫困（完整步驟）</button>
+          <div class="tm-card">
+            <h3>🆘 緊急聯絡</h3>
+            <div class="tm-grid2">
+              <a class="tm-big-btn pink" href="tel:110">🚓 報警 110</a>
+              <a class="tm-big-btn pink" href="tel:119">🚑 救護 119</a>
+              <a class="tm-big-btn white" href="tel:0570008139">🔧 JAF 0570-00-8139</a>
+              <a class="tm-big-btn white" href="tel:+819087944568">🇹🇼 駐大阪 090-8794-4568</a>
+            </div>
+          </div>
+          <button type="button" class="tm-big-btn white" onclick="setTravelMode(false)">📖 回到完整版</button>
+        </div>`;
+    }
+
+    window.selectTravelDay = function(idx) {
+      travelDayIdx = Math.max(0, Math.min(itineraryData.length - 1, idx));
+      renderTravelView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    };
+
+    window.setTravelDayMode = function(modeKey) {
+      dayModes[travelDayIdx] = modeKey;
+      try { localStorage.setItem(DAY_MODES_KEY, JSON.stringify(dayModes)); } catch (e) {}
+      renderTravelView();
+      if (typeof renderDay === "function") renderDay(currentDayIdx);
+      if (typeof renderDashboardTodayCard === "function") renderDashboardTodayCard();
+    };
+
+    window.setTravelMode = function(on) {
+      document.body.classList.toggle("travel-mode", Boolean(on));
+      const btn = document.getElementById("travelModeToggle");
+      if (btn) {
+        btn.setAttribute("aria-pressed", String(Boolean(on)));
+        btn.textContent = on ? "📖 完整版" : "🚶 旅行模式";
+      }
+      try { localStorage.setItem(TRAVEL_MODE_KEY, on ? "1" : "0"); } catch (e) {}
+      if (on) { renderTravelView(); window.scrollTo({ top: 0, behavior: "auto" }); }
+    };
+
+    window.toggleTravelMode = function() {
+      setTravelMode(!document.body.classList.contains("travel-mode"));
+    };
+
+    window.travelQuickLog = function() {
+      const ledgerDay = itineraryData[travelDayIdx].ledgerDay;
+      setTravelMode(false);
+      if (typeof quickLogDay === "function") quickLogDay(ledgerDay);
+      else switchMainTab("tab-budget");
+    };
+
+    window.travelOpenSafety = function() {
+      setTravelMode(false);
+      switchMainTab("tab-safety");
+    };
+
+    // 初始化：渲染旅行畫面，並依上次狀態決定是否開啟
+    renderTravelView();
+    try { if (localStorage.getItem(TRAVEL_MODE_KEY) === "1") setTravelMode(true); } catch (e) {}
   </script>
 </body>
 </html>
