@@ -1187,6 +1187,19 @@
       text-align: center;
     }
 
+    /* 字體大小切換（大字模式放大 rem 基準） */
+    html.font-large { font-size: 112.5%; }
+    .font-size-bar { display:flex; align-items:center; justify-content:flex-end; gap:6px; margin:8px 2px 0; font-size:0.8rem; font-weight:700; }
+    .font-size-btn { background:var(--card-white); border:2px solid var(--ink); border-radius:999px; padding:2px 12px; font-family:inherit; font-weight:700; cursor:pointer; box-shadow:var(--shadow-sm); }
+    .font-size-btn.active { background:var(--konpeito-yellow); }
+    .buddy-close-btn { position:absolute; top:-10px; right:-6px; width:22px; height:22px; border-radius:50%; border:2px solid var(--ink); background:#FFEAE6; font-weight:900; font-size:0.72rem; line-height:1; cursor:pointer; z-index:2; }
+    .buddy-reopen-btn { position:fixed; bottom:10px; right:10px; z-index:95; background:var(--card-white); border:2px solid var(--ink); border-radius:999px; padding:4px 12px; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer; box-shadow:var(--shadow-sm); }
+    .booking-deadline-alert { margin-top:6px; border:2.5px solid #B3261E; background:#FDECEA; color:#7A1A14; border-radius:10px; padding:7px 10px; font-size:0.84rem; font-weight:900; }
+    .booking-deadline-soon { margin-top:6px; border:2px solid var(--ink); background:#FFF4D2; border-radius:10px; padding:6px 10px; font-size:0.82rem; font-weight:700; }
+    .booking-verify-note { margin-top:6px; border:2px dashed #B3261E; background:#FFF8E7; border-radius:10px; padding:6px 10px; font-size:0.82rem; font-weight:700; }
+    .booking-todo-fields { margin-top:6px; font-size:0.78rem; background:#FFF; border:1.5px dashed var(--ink); border-radius:8px; padding:5px 9px; }
+    .booking-todo-fields summary { cursor:pointer; font-weight:700; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
@@ -1430,7 +1443,15 @@
         <span id="climateHistText">❄️ <strong>2月底～3月初歷年均溫</strong>：名古屋 2°C～12°C（洋蔥式穿搭）</span>
         <a id="tenkiLink" href="https://tenki.jp/forecast/5/26/5110/23100/" target="_blank" rel="noopener noreferrer" style="color:var(--ink); font-weight:700; text-decoration:underline;">🔗 tenki.jp 10日預報</a>
       </div>
+      <div style="font-size:0.76rem; font-weight:700; opacity:0.85; margin-top:4px;">📌 上方為目前天氣，非旅遊日期預報；出發前約 10 天再看旅遊日預報。</div>
     </section>
+
+    <!-- 字體大小切換 -->
+    <div class="font-size-bar" aria-label="字體大小">
+      <span>字體：</span>
+      <button type="button" class="font-size-btn" id="fontSizeNormalBtn" onclick="setFontSize('normal')">標準</button>
+      <button type="button" class="font-size-btn" id="fontSizeLargeBtn" onclick="setFontSize('large')">大</button>
+    </div>
 
     <!-- 3. 黏性 7 大功能主分頁導覽列 -->
     <div class="main-tabs-sticky">
@@ -1562,7 +1583,8 @@
             <div style="font-size:0.84rem;">
               • <strong>去程 2/24</strong>：JAL JL8670 TPE 15:50 ➔ NGO 19:25<br/>
               • <strong>回程 3/4</strong>：JAL JL8670 NGO 12:05 ➔ TPE 14:40<br/>
-              • <strong>住宿</strong>：中部機場(1晚) ➔ 名古屋東急(2晚) ➔ 高山 HOTEL WOOD(2晚) ➔ 下呂水明館(1晚) ➔ 名古屋東急(1晚) ➔ 中部機場(1晚)
+              • <strong>住宿</strong>：中部機場(1晚) ➔ 名古屋東急(2晚) ➔ 高山 HOTEL WOOD(2晚) ➔ 下呂水明館(1晚) ➔ 名古屋東急(1晚) ➔ 中部機場(1晚)<br/>
+              <span style="color:#B3261E; font-weight:900;">⚠ 待核對：去回程航班號相同（皆為 JL8670），請核對訂位紀錄</span>
             </div>
           </div>
 
@@ -1575,7 +1597,7 @@
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button type="button" class="book-btn green" style="font-size:0.8rem;" onclick="openModal('modalChecklist')">🎒 開啟行前＆行李清單</button>
               <button type="button" class="book-btn blue" style="font-size:0.8rem;" onclick="openModal('modalPhrases')">🗣️ 日文指指卡</button>
-              <button type="button" class="book-btn" style="font-size:0.8rem;" onclick="openModal('modalTax')">🧾 2026/11 退稅新制</button>
+              <button type="button" class="book-btn" style="font-size:0.8rem;" onclick="openModal('modalTax')">🧾 退稅注意事項（待確認）</button>
             </div>
           </div>
         </div>
@@ -1585,7 +1607,7 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
               <b>💾 個人資料安全儲存 ＆ JSON 備份／還原</b>
-              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均安全保存在您的裝置中，不會放入公開分享網址。</div>
+              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均保存在您的裝置中，不會放入公開分享網址。<br/><b style="color:#B3261E;">⚠️ 資料只存在這台裝置：換手機、清除瀏覽器資料或遺失裝置都會遺失，請定期匯出 JSON 備份並存到雲端／電腦。</b></div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button type="button" class="book-btn" onclick="exportFullJsonBackup()">📥 匯出 JSON 備份</button>
@@ -1653,7 +1675,8 @@
               1. <strong>嚴守白天時段（09:00–16:30）跨區移動</strong>：太陽下山後融雪極易結成透明「黑冰」，2WD 在結冰斜坡起步易打滑。<br/>
               2. <strong>全程只走主幹道、不切山間小路</strong>：白川鄉一律停平地村營停車場搭接駁車，切勿自行開上展望台山坡。<br/>
               3. <strong>戶外停車「車頭朝外」＋立起雨刷</strong>：方便隔天直接前驅駛出，並防止雨刷凍結在玻璃上。<br/>
-              4. <strong>隧道出入口減速 ＆ 實體 ETC 卡必備</strong>：拉長 3 倍車距，下坡善用 L / B 檔引擎煞車。
+              4. <strong>隧道出入口減速 ＆ 實體 ETC 卡必備</strong>：拉長 3 倍車距，下坡善用 L / B 檔引擎煞車。<br/>
+              5. <strong>預留時間、不趕路</strong>：提早出發並保持比平常更長的車距；路況不佳就停休息站等待或改走替代行程，不要為了趕行程加速。
             </div>
           </div>
         </div>
@@ -1764,10 +1787,11 @@
             <div class="stat-box" style="background:#EFF7EC;"><small>💎 剩餘可用預算</small><b id="bRemainVal">NT$150,000</b></div>
             <div class="stat-box" style="background:#FFF4D2;"><small>🇯🇵 折合日圓／免稅</small><b id="bJpyVal">¥0</b></div>
           </div>
+          <div style="font-size:0.8rem; font-weight:700; margin-top:8px;">📌 剩餘金額未扣除已訂未付的住宿／租車／票券，實際可用較少。ETC／過路費預估約 ¥14,500～¥16,200（明細見車機速查卡），尚未計入已花費，記帳時請選「🛣️ ETC過路費」分類。</div>
         </div>
 
         <div class="chart-box">
-          <div style="font-weight:700; font-size:0.92rem; margin-bottom:8px;">📊 8 大類支出佔比分析圖表</div>
+          <div style="font-weight:700; font-size:0.92rem; margin-bottom:8px;">📊 9 大類支出佔比分析圖表</div>
           <div class="chart-flex">
             <div style="flex:0 0 150px; text-align:center;">
               <svg id="budgetDonutSvg" viewBox="0 0 140 140" width="140" height="140" aria-label="支出比例圓餅圖"></svg>
@@ -1808,6 +1832,7 @@
               <option value="🎡 門票">🎡 門票</option>
               <option value="🍜 餐飲" selected>🍜 餐飲</option>
               <option value="🛍️ 購物">🛍️ 購物</option>
+              <option value="🛣️ ETC過路費">🛣️ ETC過路費</option>
             </select>
             <input type="text" id="expTitle" class="form-ctrl" placeholder="支出項目（例：飛驒牛、高速過路費）" />
             <input type="number" id="expAmount" class="form-ctrl" inputmode="decimal" placeholder="金額" />
@@ -1857,6 +1882,7 @@
               <option value="🎡 門票">🎡 門票</option>
               <option value="🍜 餐飲">🍜 餐飲</option>
               <option value="🛍️ 購物">🛍️ 購物</option>
+              <option value="🛣️ ETC過路費">🛣️ ETC過路費</option>
             </select>
           </div>
           <button type="button" class="book-btn white" style="font-size:0.8rem;" onclick="exportExpensesCsv()">📥 匯出 CSV</button>
@@ -1904,7 +1930,7 @@
 
         <div class="mini-box" style="background:#FFFDF8; margin-bottom:12px;">
           <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">🎁 集星完成獎勵機制（達成自動亮燈）：</div>
-          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; text-align:center; font-size:0.78rem; font-weight:700;" id="kidRewardsGrid"></div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(118px, 1fr)); gap:6px; text-align:center; font-size:0.78rem; font-weight:700;" id="kidRewardsGrid"></div>
         </div>
 
         <div class="grid-2">
@@ -2128,7 +2154,13 @@
         </div>
         <div class="mini-box" style="background:#FFEAE6;">
           <b>🏥 4 歲幼兒買藥／看診症狀對照</b>
-          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">4歳の子供です。発熱（はつねつ）・鼻水（はなみず）・咳（せき）・腹痛（ふくつう）。薬のアレルギーはありません。</div>
+          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;" id="allergyJpText">4歳の子供です。発熱（はつねつ）・鼻水（はなみず）・咳（せき）・腹痛（ふくつう）。薬のアレルギーはありません。</div>
+          <div style="font-size:0.8rem; font-weight:900; color:#B3261E; margin-top:4px;">⚠️ 上句預設為「無藥物過敏」，出發前請確認是否符合實際狀況；若有藥物過敏，請在下方填藥名改句。</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; align-items:center;">
+            <button type="button" class="book-btn white" style="font-size:0.78rem;" onclick="setAllergyText(false)">無藥物過敏</button>
+            <input type="text" id="allergyDrugInput" class="form-ctrl" style="flex:1; min-width:130px;" placeholder="有過敏時填藥名（例：ペニシリン）" />
+            <button type="button" class="book-btn pink" style="font-size:0.78rem;" onclick="setAllergyText(true)">有藥物過敏</button>
+          </div>
         </div>
         <div class="mini-box" style="background:#EBF5FA;">
           <b>🛏️ 飯店入住確認床圍（Bed Guard）＆併床</b>
@@ -2146,14 +2178,17 @@
   <div class="modal-backdrop" id="modalTax" onclick="if(event.target===this) closeModal('modalTax')">
     <div class="modal-box" style="text-align:left; max-width:560px; background:var(--card-white);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="font-size:1.1rem;">🧾 2026/11 退稅新制 ＆ 必買戰利品速查</h3>
+        <h3 style="font-size:1.1rem;">🧾 退稅注意事項 ＆ 必買戰利品速查</h3>
         <button type="button" class="book-btn pink" style="padding:3px 9px;" onclick="closeModal('modalTax')">✕</button>
       </div>
       <div class="mini-box" style="background:#FFEAE6; margin-bottom:8px;">
         <b>⚠️ 中部機場 T1 黃金順序：3/4 09:15 抵機場 ➔ 先至海關 KIOSK 機台辦退稅查驗（🟢綠燈免開箱 / 🔴紅燈開箱核對）➔ 再去 JAL 櫃檯託運 6 大件行李！</b>
       </div>
       <div class="mini-box" style="margin-bottom:8px;">
-        <b>✨ 2026/11 新制利多</b>：廢除消耗品密封塑膠袋，藥妝零食可直接拆盒塞進行李箱縫隙；一般品＋消耗品合併滿未稅 ¥5,000 即可退稅（境內現吃零食請分開結帳）。
+        <b>⚠️ 退稅規則可能調整，出發前以日本官方最新公告為準；未確認前先不要拆封退稅品密封袋。</b><br/>
+        <span style="font-size:0.82rem; font-weight:700;">最後確認日期：</span>
+        <input type="date" id="taxCheckedDate" class="form-ctrl" style="width:auto; display:inline-block;" onchange="saveTaxCheckedDate(this.value)" />
+        <span style="font-size:0.82rem;">（待補：查完官方公告後填寫）</span>
       </div>
       <div class="mini-box" style="background:#FFF8E7;">
         <b>🎁 必買名物清單</b>：榮商圈 PARCO Chiikawa Land、松坂屋 B1 桂新堂動物蝦仙貝、兒童泡澡球、高山猴寶寶御守與樸葉味噌、長島/機場赤福紅豆麻糬、中部機場 Piyorin 小雞布丁蛋糕、坂角總本鋪蝦餅。
@@ -2250,7 +2285,9 @@
   </div>
 
   <!-- 右下角吉卜力小煤炭球精靈小幫手 -->
+  <button type="button" class="buddy-reopen-btn" id="buddyReopenBtn" style="display:none;" onclick="showSootBuddy()">💬 小煤炭球</button>
   <div class="soot-buddy" id="sootBuddy" title="點我聽小煤炭球的旅行密語！">
+    <button type="button" class="buddy-close-btn" aria-label="關閉小煤炭球" title="關閉" onclick="hideSootBuddy(event)">✕</button>
     <div class="buddy-speech" id="buddySpeech">「🎒 開啟行前＆行李清單」已換成雨衣雨褲＋簡易冰爪省錢版！✨</div>
     <svg class="anim-soot" width="76" height="62" viewBox="0 0 84 68" aria-label="小煤炭球與星星糖插圖">
       <path d="M18 18 Q36 4 54 18 Z" fill="#7BA675" stroke="#2C3A2B" stroke-width="2.2" stroke-linejoin="round"/>
@@ -2319,7 +2356,77 @@
       });
       const target = document.getElementById(tabId);
       if (target) target.classList.add("active");
+      const stickyBar = document.querySelector(".main-tabs-sticky");
+      window.scrollTo({ top: stickyBar ? Math.max(0, stickyBar.offsetTop - 4) : 0, behavior: "auto" });
     };
+
+    // ==================== 字體大小／吉祥物／過敏卡／退稅確認日 ====================
+    const FONT_SIZE_KEY = "nagoya_2027_font_size";
+    const BUDDY_HIDDEN_KEY = "nagoya_2027_buddy_hidden";
+    const ALLERGY_KEY = "nagoya_2027_allergy_note";
+    const TAX_CHECKED_KEY = "nagoya_2027_tax_checked_date";
+
+    window.setFontSize = function(size) {
+      const large = size === "large";
+      document.documentElement.classList.toggle("font-large", large);
+      const nBtn = document.getElementById("fontSizeNormalBtn");
+      const lBtn = document.getElementById("fontSizeLargeBtn");
+      if (nBtn) { nBtn.classList.toggle("active", !large); nBtn.setAttribute("aria-pressed", String(!large)); }
+      if (lBtn) { lBtn.classList.toggle("active", large); lBtn.setAttribute("aria-pressed", String(large)); }
+      try { localStorage.setItem(FONT_SIZE_KEY, large ? "large" : "normal"); } catch (e) {}
+    };
+
+    window.hideSootBuddy = function(ev) {
+      if (ev) ev.stopPropagation();
+      const buddy = document.getElementById("sootBuddy");
+      const reopen = document.getElementById("buddyReopenBtn");
+      if (buddy) buddy.style.display = "none";
+      if (reopen) reopen.style.display = "block";
+      try { localStorage.setItem(BUDDY_HIDDEN_KEY, "1"); } catch (e) {}
+    };
+
+    window.showSootBuddy = function() {
+      const buddy = document.getElementById("sootBuddy");
+      const reopen = document.getElementById("buddyReopenBtn");
+      if (buddy) buddy.style.display = "";
+      if (reopen) reopen.style.display = "none";
+      try { localStorage.removeItem(BUDDY_HIDDEN_KEY); } catch (e) {}
+    };
+
+    window.setAllergyText = function(hasAllergy) {
+      const el = document.getElementById("allergyJpText");
+      const input = document.getElementById("allergyDrugInput");
+      const drug = input ? input.value.trim() : "";
+      if (!el) return;
+      if (hasAllergy) {
+        el.textContent = "4歳の子供です。発熱（はつねつ）・鼻水（はなみず）・咳（せき）・腹痛（ふくつう）。薬のアレルギーがあります。" + (drug ? "（" + drug + "）" : "（薬の名前を確認してください）");
+      } else {
+        el.textContent = "4歳の子供です。発熱（はつねつ）・鼻水（はなみず）・咳（せき）・腹痛（ふくつう）。薬のアレルギーはありません。";
+      }
+      try { localStorage.setItem(ALLERGY_KEY, JSON.stringify({ hasAllergy: Boolean(hasAllergy), drug })); } catch (e) {}
+    };
+
+    window.saveTaxCheckedDate = function(val) {
+      try { localStorage.setItem(TAX_CHECKED_KEY, val || ""); } catch (e) {}
+    };
+
+    (function initUiPrefs() {
+      try { setFontSize(localStorage.getItem(FONT_SIZE_KEY) === "large" ? "large" : "normal"); } catch (e) { setFontSize("normal"); }
+      try { if (localStorage.getItem(BUDDY_HIDDEN_KEY) === "1") hideSootBuddy(null); } catch (e) {}
+      try {
+        const savedAllergy = JSON.parse(localStorage.getItem(ALLERGY_KEY) || "null");
+        if (savedAllergy) {
+          const input = document.getElementById("allergyDrugInput");
+          if (input && savedAllergy.drug) input.value = savedAllergy.drug;
+          setAllergyText(Boolean(savedAllergy.hasAllergy));
+        }
+      } catch (e) {}
+      try {
+        const taxDate = localStorage.getItem(TAX_CHECKED_KEY);
+        const taxInput = document.getElementById("taxCheckedDate");
+        if (taxInput && taxDate) taxInput.value = taxDate;
+      } catch (e) {}
+    })();
 
     window.openModal = function(id) {
       const el = document.getElementById(id);
@@ -2599,7 +2706,7 @@
         modes: {
           orig: [
             { time: "08:30 - 09:15", tr: "機場取車", must: false, title: `中部機場交通廣場 1F 辦理取車`, desc: `檢查 5 重點：① <strong>2WD前驅＋全車雪胎</strong>（順問現場有無 4WD 或可加租布製雪鏈 AutoSock）② <strong>實體 ETC 卡</strong> ③ 兒童汽座 ④ 後車廂附除雪刷 ⑤ 外觀拍照。` },
-            { time: "10:00 - 17:00", tr: "自駕 31 分", must: true, title: `★ 必去：日本樂高樂園（Legoland Japan）`, desc: `導航至 ${gm("日本樂高樂園", "レゴランド・ジャパン")}！<strong>4歲起需購兒童票</strong>；入園先量身高領手環（100–105cm 關鍵分界），暢玩杜普羅區、駕駛學校與消防隊。`, food: `🍔 園區午餐：${gm("Brick House Burgers", "ブリック・ハウス・バーガー レゴランド")} 積木薯條漢堡。` },
+            { time: "10:00 - 17:00", tr: "自駕 31 分", must: true, title: `★ 必去：日本樂高樂園（Legoland Japan）`, desc: `導航至 ${gm("日本樂高樂園", "レゴランド・ジャパン")}！<strong>4歲起需購兒童票</strong>；入園先量身高領手環（100–105cm 關鍵分界），暢玩杜普羅區、駕駛學校與消防隊。<strong>⚠️ 節奏提醒：10:00–17:00 時間較長，請預留午睡與排隊緩衝，孩子累了就提早離園；名古屋城不要硬排在同一天。</strong>`, food: `🍔 園區午餐：${gm("Brick House Burgers", "ブリック・ハウス・バーガー レゴランド")} 積木薯條漢堡。` },
             { time: "18:00", tr: "自駕 27 分", must: false, title: `入住名古屋東急飯店（連住 2 晚）＆榮商圈晚餐`, desc: `確認櫃檯已放置預約的免費床邊護欄（Bed Guard）與併床。`, food: `🍱 晚餐：${gm("あつた蓬萊軒 松坂屋店", "あつた蓬莱軒 松坂屋店")} 鰻魚飯三吃（若抽號碼牌需等 1 小時，可先帶柔柔去樓上兒童樓層或旁邊 PARCO 吹暖氣逛玩具）；免排隊備案：${gm("鳥開總本家 榮店", "鳥開総本家 栄")} 親子丼或松坂屋 B1 熟食便當回房吃。` }
           ],
           rain: [
@@ -2631,7 +2738,7 @@
         modes: {
           orig: [
             { time: "08:00 - 09:00", tr: "步行 4 分", must: false, title: `體驗名古屋靈魂「喫茶店 Morning」早餐文化`, desc: `步行至 ${gm("コメダ珈琲店 榮店", "コメダ珈琲店 栄広小路店")}（點飲料送現烤奶油厚片吐司＋水煮蛋）或 ${gm("コンパル 榮西店", "コンパル 栄西店")} 現炸海老三明治。` },
-            { time: "09:15 - 15:30", tr: "自駕 26 分", must: true, title: `★ 必去：吉卜力公園（大倉庫＋魔女之谷）`, desc: `<strong>4歲起需購兒童票</strong>；全區可重複入園（大倉庫 15:00 後可再入場）。全室內 ${gm("吉卜力大倉庫", "ジブリの大倉庫")} 玩貓巴士房間；${gm("魔女之谷", "魔女の谷 ジブリパーク")} 搭旋轉木馬。`, food: `🥐 魔女之谷 ${gm("グーチョキパン屋", "グーチョキパン屋 ジブリパーク")} 現烤可頌與法式麵包！` },
+            { time: "09:15 - 15:30", tr: "自駕 26 分", must: true, title: `★ 必去：吉卜力公園（大倉庫＋魔女之谷）`, desc: `<strong>4歲起需購兒童票</strong>；全區可重複入園（大倉庫 15:00 後可再入場）。全室內 ${gm("吉卜力大倉庫", "ジブリの大倉庫")} 玩貓巴士房間；${gm("魔女之谷", "魔女の谷 ジブリパーク")} 搭旋轉木馬。<strong>⚠️ 節奏提醒：全程約 6 小時，請預留午睡與排隊緩衝，中途安排室內休息點，不要排滿。</strong>`, food: `🥐 魔女之谷 ${gm("グーチョキパン屋", "グーチョキパン屋 ジブリパーク")} 現烤可頌與法式麵包！` },
             { time: "16:30", tr: "自駕 26 分", must: false, title: `返回榮商圈下午茶＆可愛雜貨散步`, desc: `步行逛 ${gm("綠洲 21", "オアシス21")}、${gm("松坂屋名古屋店", "松坂屋名古屋店")}（B1 買 ${gm("桂新堂", "桂新堂 松坂屋名古屋店")} 蝦仙貝）與 ${gm("名古屋 PARCO", "名古屋パルコ")} Chiikawa Land。`, food: `🍰 ${gm("HARBS 榮本店", "HARBS 栄本店")} 水果千層蛋糕；晚餐 ${gm("山本屋總本家", "山本屋総本家 栄")} 味噌烏龍麵（可請店員煮軟「麺やわらかめ」）。` }
           ],
           rain: [
@@ -2662,7 +2769,7 @@
         modes: {
           orig: [
             { time: "09:30 - 10:45", tr: "自駕 1h10m", must: false, title: `沿東海北陸道北上（白天 2WD 穩健行駛＋休息站補給）`, desc: `全程走除雪完善的東海北陸道主幹道，可停靠 ${gm("長良川 SA", "長良川サービスエリア")} 或 ${gm("關 SA", "関サービスエリア")} 讓孩子上廁所活動。` },
-            { time: "10:45 - 13:15", tr: "古鎮散步", must: false, title: `郡上八幡（谷中水之街、城下町廣場）`, desc: `牽寶貝走平整石板路 ${gm("谷中水之街", "やなか水のこみち")} 看清澈錦鯉水渠，遠眺 ${gm("郡上八幡城", "郡上八幡城")}（2WD 不開上陡峭山城小路）。`, food: `🥔 ${gm("助野肉店", "肉の助野 郡上八幡")} 現炸飛驒牛可樂餅與老街蕎麥麵。` },
+            { time: "10:45 - 13:15", tr: "古鎮散步", must: false, title: `郡上八幡（谷中水之街、城下町廣場）`, desc: `牽寶貝走平整石板路 ${gm("谷中水之街", "やなか水のこみち")} 看清澈錦鯉水渠，遠眺 ${gm("郡上八幡城", "郡上八幡城")}（2WD 不開上陡峭山城小路）。<strong>空檔提示：13:15–15:00 預留用餐、車上午睡、停車步行與移動，不要再塞景點。</strong>`, food: `🥔 ${gm("助野肉店", "肉の助野 郡上八幡")} 現炸飛驒牛可樂餅與老街蕎麥麵。` },
             { time: "15:00", tr: "自駕 1h05m", must: false, title: `16:00 前天黑抵高山 HOTEL WOOD（連住 2 晚）＆飛驒牛晚餐`, desc: `趁傍晚路面重新結冰前抵達 ${gm("高山 HOTEL WOOD", "HOTEL WOOD 高山")} 停妥車輛，步行 1 分鐘即達老街。`, food: `🥩 頂級 A5 飛驒牛燒肉 ${gm("味藏天國", "味蔵天国")}（17:00 開店前先抽整理券，等待時可帶柔柔逛旁邊超商或高山車站暖氣大廳）；免排隊備案：${gm("丸明 飛驒高山店", "丸明 飛騨高山店")} 或外帶飛驒牛便當回 HOTEL WOOD 享用。` }
           ],
           rain: [
@@ -2694,7 +2801,7 @@
         modes: {
           orig: [
             { time: "08:30 - 09:30", tr: "步行 3 分", must: false, title: `高山宮川朝市晨間散步採買`, desc: `逛 ${gm("宮川朝市", "宮川朝市")} 買飛驒傳統「猴寶寶（さるぼぼ）」御守吊飾給寶貝；出門前幫女兒在羽絨衣外罩上防水雨衣雨褲、大人鞋套簡易冰爪。`, food: `🍎 現切飛驒蘋果、玻璃瓶濃郁 ${gm("飛驒牛乳", "飛騨牛乳")}、${gm("喜八郎 飛驒牛包子", "飛騨牛まん本舗 喜八郎")}。` },
-            { time: "09:30 - 13:30", tr: "自駕 50 分", must: true, title: `★ 必去：世界遺產白川鄉合掌村（童話雪景／玩雪）`, desc: `停平地 ${gm("村營停車場", "村営せせらぎ公園駐車場")}（車頭朝外停放），<strong>改搭園區接駁車</strong>上 ${gm("城山天守閣展望台", "城山天守閣展望台")}（2WD 不自行開上陡坡），再到 ${gm("合掌造民居庭園", "野外博物館 合掌造り民家園")} 堆雪人。`, food: `🍡 ${gm("喫茶落人", "喫茶 落人 白川郷")} 炭火圍爐紅豆湯圓、現烤核桃味噌「五平餅」。` },
+            { time: "09:30 - 13:30", tr: "自駕 50 分", must: true, title: `★ 必去：世界遺產白川鄉合掌村（童話雪景／玩雪）`, desc: `停平地 ${gm("村營停車場", "村営せせらぎ公園駐車場")}（車頭朝外停放），<strong>改搭園區接駁車</strong>上 ${gm("城山天守閣展望台", "城山天守閣展望台")}（2WD 不自行開上陡坡），再到 ${gm("合掌造民居庭園", "野外博物館 合掌造り民家園")} 堆雪人。<strong>空檔提示：13:30–14:30 預留用餐、午睡、停車步行與返程移動。</strong>`, food: `🍡 ${gm("喫茶落人", "喫茶 落人 白川郷")} 炭火圍爐紅豆湯圓、現烤核桃味噌「五平餅」。` },
             { time: "14:30 - 18:30", tr: "白天返高山", must: false, title: `15:30 前趁白天返抵飯店午休 ➔ 漫步三町筋古街`, desc: `趁下午氣溫較高時開回高山停好車，傍晚散步 ${gm("三町筋古街", "さんまち通り 高山")}（順便買樸葉味噌調理包）。`, food: `🍣 ${gm("飛驒こって牛", "飛騨こって牛")} 飛驒牛握壽司、${gm("高山布丁亭", "高山プリン亭")} 雪國藍布丁、晚餐 ${gm("麵屋白川", "麺屋しらかわ")}。` }
           ],
           rain: [
@@ -2755,8 +2862,8 @@
         rain: `${gm("大須商店街", "大須商店街")} 整區為全覆蓋式玻璃拱廊不淋雨；下午逛 ${gm("松坂屋名古屋店 寶可夢中心", "ポケモンセンターナゴヤ")} 與 ${gm("榮地下街", "サカエチカ")} 連通商場。`,
         modes: {
           orig: [
-            { time: "10:30 - 12:30", tr: "自駕 2 小時", must: false, title: `水明館泡完晨湯退房，開車返回名古屋市區`, desc: `沿途可停靠 ${gm("關 SA（上行）", "関サービスエリア 上り")} 或 ${gm("美濃加茂 SA", "美濃加茂サービスエリア")} 休息買飛驒牛乳霜淇淋。` },
-            { time: "14:00 - 18:00", tr: "地鐵／步行", must: false, title: `大須商店街尋寶 ＆ 榮商圈藥妝百貨補貨`, desc: `逛 ${gm("大須商店街", "大須商店街")} 扭蛋玩具店，再到 ${gm("榮商圈", "栄駅 名古屋")} 採買免稅藥妝（2026/11 起免封袋可直接拆盒裝箱）。`, food: `🍢 大須 ${gm("新雀本店", "新雀本店 大須")} 烤醬油糰子；晚餐 ${gm("矢場とん 矢場町本店", "矢場とん 矢場町本店")}（味噌醬可分開裝「味噌ダレ別添え」）。` }
+            { time: "10:30 - 12:30", tr: "自駕 2 小時", must: false, title: `水明館泡完晨湯退房，開車返回名古屋市區`, desc: `沿途可停靠 ${gm("關 SA（上行）", "関サービスエリア 上り")} 或 ${gm("美濃加茂 SA", "美濃加茂サービスエリア")} 休息買飛驒牛乳霜淇淋。<strong>空檔提示：12:30–14:00 預留午餐、午睡、停車與步行到商店街的時間。</strong>` },
+            { time: "14:00 - 18:00", tr: "地鐵／步行", must: false, title: `大須商店街尋寶 ＆ 榮商圈藥妝百貨補貨`, desc: `逛 ${gm("大須商店街", "大須商店街")} 扭蛋玩具店，再到 ${gm("榮商圈", "栄駅 名古屋")} 採買免稅藥妝（退稅規則出發前以日本官方公告為準，未確認前不要拆封退稅品密封袋）。`, food: `🍢 大須 ${gm("新雀本店", "新雀本店 大須")} 烤醬油糰子；晚餐 ${gm("矢場とん 矢場町本店", "矢場とん 矢場町本店")}（味噌醬可分開裝「味噌ダレ別添え」）。` }
           ],
           rain: [
             { time: "14:00 - 18:30", tr: "全覆蓋拱廊＋地下街", must: false, title: `☔ 雨天備案：大須玻璃拱廊商店街 ＋ 榮地下街百貨連通道`, desc: `${gm("大須商店街", "大須商店街")} 整條均有高挑玻璃雨遮，推推車完全不淋雨；接著轉往 ${gm("松坂屋名古屋店 寶可夢中心", "ポケモンセンターナゴヤ")} 與 ${gm("名古屋 PARCO", "名古屋パルコ")} 室內採買。` }
@@ -2786,7 +2893,7 @@
           orig: [
             { time: "10:45 - 14:45", tr: "自駕 35 分", must: true, title: `★ 必去：三井 Outlet 爵士之夢長島 ＆ 麵包超人雙軌攻略`, desc: `逛 ${gm("三井 Outlet 爵士之夢長島", "三井アウトレットパーク ジャズドリーム長島")}（隨身帶護照辦退稅，可順買伊勢名物「赤福」）；緊鄰步行 2 分鐘就是 ${gm("名古屋麵包超人兒童博物館", "名古屋アンパンマンこどもミュージアム＆パーク")} 備援放電！`, food: `🍜 園區美食街名古屋名物 ${gm("矢場とん 長島店", "矢場とん ジャズドリーム長島店")} 或親子丼。` },
             { time: "15:30 - 17:45", tr: "跨海自駕 40 分", must: true, title: `★ 必去：波音博物館 FLIGHT OF DREAMS（機場 T2 旁）`, desc: `參觀 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")}，真實波音 787 機翼下有大型室內攀爬網與滑梯。`, food: `🍔 ${gm("SEATTLE TERRACE", "シアトルテラス FLIGHT OF DREAMS")} 用餐，外帶 ${gm("天むす千壽", "天むす千寿")} 炸蝦飯糰與 ${gm("仙貝之里", "えびせんべいの里 セントレア")} 蝦餅。` },
-            { time: "18:00", tr: "還車＋入住", must: false, title: `機場滿油還車 ➔ 入住中部機場酒店整理 6 大箱行李`, desc: `加滿油（出示指指卡「レギュラー満タン」），還車後走空橋進 ${gm("中部機場酒店", "セントレアホテル")}，免稅品放行李箱最上層。` }
+            { time: "18:00", tr: "還車＋入住", must: false, title: `機場滿油還車 ➔ 入住中部機場酒店整理 6 大箱行李`, desc: `<strong>⚠️ 還車前加油、檢查與 ETC 結算若只留約 15 分鐘太趕，建議提早 30–45 分鐘離開波音館（約 17:15 前出發）。</strong>加滿油（出示指指卡「レギュラー満タン」），還車後走空橋進 ${gm("中部機場酒店", "セントレアホテル")}，免稅品放行李箱最上層。` }
           ],
           rain: [
             { time: "10:45 - 17:45", tr: "遮雨廊道＋全室內", must: true, title: `☔ 雨天備案：Outlet 遮雨廊道採買 ➔ 提早轉戰全室內波音博物館`, desc: `長島 Outlet 樓層間有寬敞遮雨廊道；若雨勢較大可提早於 14:00 開車前往 100% 全室內的 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")}，在巨型波音 787 機翼下玩室內滑梯與攀爬網！` }
@@ -3057,7 +3164,8 @@
       "🅿️ 停車": { color: "#A29BFE" },
       "🎡 門票": { color: "#F7D97E" },
       "🍜 餐飲": { color: "#55EFC4" },
-      "🛍️ 購物": { color: "#FD79A8" }
+      "🛍️ 購物": { color: "#FD79A8" },
+      "🛣️ ETC過路費": { color: "#636E72" }
     };
 
     const initialSampleExpenses = [
@@ -3213,7 +3321,7 @@
       document.getElementById("budgetProgressBar").style.backgroundColor = usedPct > 100 ? "var(--kiki-terracotta)" : "var(--forest)";
 
       document.getElementById("dashBudgetRemain").textContent = (remainTwd >= 0 ? "剩餘 NT$" : "超支 NT$") + Math.abs(Math.round(remainTwd)).toLocaleString();
-      document.getElementById("dashBudgetSub").textContent = `總預算 NT$${Math.round(totalBudgetTwd).toLocaleString()}｜已花 NT$${Math.round(totalSpentTwd).toLocaleString()}`;
+      document.getElementById("dashBudgetSub").textContent = `總預算 NT$${Math.round(totalBudgetTwd).toLocaleString()}｜已花 NT$${Math.round(totalSpentTwd).toLocaleString()}｜剩餘未扣已訂未付`;
 
       renderBudgetChart(catTotalsTwd, totalSpentTwd);
 
@@ -3414,6 +3522,42 @@
       renderBookings();
     };
 
+    // 預約開賣／截止時間（台灣時間）；狀態仍為「未預約」時即時計算倒數或逾期警示
+    const BOOKING_DEADLINES = {
+      bk_t2: { at: "2026-12-10T13:00:00+08:00", label: "吉卜力公園門票開賣", overdueText: "🚨 已開賣，請立即確認是否已購票" }
+    };
+
+    function bookingDeadlineHtml(item) {
+      const d = BOOKING_DEADLINES[item.id];
+      if (!d || item.status !== "未預約") return "";
+      const diffMs = new Date(d.at).getTime() - Date.now();
+      if (isNaN(diffMs)) return "";
+      if (diffMs <= 0) {
+        const days = Math.floor(-diffMs / 86400000);
+        return `<div class="booking-deadline-alert">${d.overdueText}（${d.label}：2026/12/10 13:00 台灣時間，已過 ${days} 天；買好後請把狀態改為已預約／已付款）</div>`;
+      }
+      const days = Math.floor(diffMs / 86400000);
+      const hours = Math.floor((diffMs % 86400000) / 3600000);
+      return `<div class="booking-deadline-soon">⏰ ${d.label}倒數：還有 ${days} 天 ${hours} 小時（2026/12/10 13:00 台灣時間）</div>`;
+    }
+
+    function bookingVerifyHtml(item) {
+      if (item.id !== "bk_jal") return "";
+      return `<div class="booking-verify-note">⚠ 待核對：去回程航班號相同（皆為 JL8670），請核對訂位紀錄</div>`;
+    }
+
+    function bookingTodoFieldsHtml(item) {
+      let fields = null;
+      if ((item.type || "").includes("住宿")) {
+        fields = ["房型／床型", "兒童加床與餐食費", "早餐是否含", "取消期限與費用", "停車費與是否需預約車位"];
+        if (item.id === "bk_h3") fields.push("HOTEL WOOD 電話待核對（站內車機速查載 0577-32-0888）");
+      } else if (item.id === "bk_car" || (item.type || "").includes("租車")) {
+        fields = ["租車公司與分店營業時間", "兒童安全座椅規格", "保險 CDW／NOC 內容", "ETC 卡租借方式", "油種", "還車前加油站位置", "事故聯絡順序", "櫃檯電話待核對（與 Flight of Dreams 同號 0569-38-1195）"];
+      }
+      if (!fields) return "";
+      return `<details class="booking-todo-fields"><summary>📝 待補確認欄位（${fields.length} 項）</summary><div style="margin-top:4px;">${fields.map(f => `• ${f}：待補`).join("<br/>")}</div></details>`;
+    }
+
     function renderBookings() {
       const container = document.getElementById("bookingsContainer");
       const paidCnt = bookingsList.filter(b => b.status === "已付款").length;
@@ -3442,6 +3586,9 @@
               🔑 編號：<b>${item.code || "尚未填入（點編輯輸入）"}</b>
             </div>
             ${item.note ? `<div style="font-size:0.78rem; margin-top:4px; opacity:0.88;">💡 ${item.note}</div>` : ""}
+            ${bookingDeadlineHtml(item)}
+            ${bookingVerifyHtml(item)}
+            ${bookingTodoFieldsHtml(item)}
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
               <button type="button" class="book-btn white" style="padding:3px 8px; font-size:0.76rem;" onclick="copyBookingText('${item.id}')">📋 複製訂單</button>
               <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="map-btn" style="margin-top:0; padding:3px 8px; font-size:0.76rem;">🧭 導航</a>
@@ -3516,7 +3663,8 @@
       const milestones = [
         { stars: 5, label: "⭐ 集滿 5 顆星", reward: "🔮 選一顆日本扭蛋" },
         { stars: 10, label: "⭐ 集滿 10 顆星", reward: "🍦 吃飛驒牛乳霜淇淋" },
-        { stars: 14, label: "⭐ 集滿 14 顆星", reward: "🧸 吉卜力／樂園小禮物" }
+        { stars: 14, label: "⭐ 集滿 14 顆星", reward: "🧸 吉卜力／樂園小禮物" },
+        { stars: 15, label: "⭐ 集滿 15 顆星", reward: "🎉 全完成大獎勵（待爸媽決定）" }
       ];
 
       const nextM = milestones.find(m => totalStars < m.stars);
@@ -3829,7 +3977,7 @@
 
     // ==================== 📟 車機 TEL ＆ Mapcode 速查大字卡 ====================
     const carNaviSpots = [
-      { day: "D2 取車", name: "中部機場交通廣場 1F 租車櫃檯", tel: "0569-38-1195", mapcode: "361 294 373*36" },
+      { day: "D2 取車", name: "中部機場交通廣場 1F 租車櫃檯", tel: "0569-38-1195", mapcode: "361 294 373*36", note: "⚠ 電話待核對（與 Flight of Dreams 同號）" },
       { day: "D2 樂園", name: "樂高樂園（金城埠頭立體停車場）", tel: "052-398-1771", mapcode: "4 290 662*55" },
       { day: "D2/D7 宿", name: "名古屋東急飯店（地下車庫限高2.0m）", tel: "052-251-2411", mapcode: "4 259 138*25" },
       { day: "D3 樂園", name: "吉卜力公園（愛・地球博記念公園 北1駐車場）", tel: "0561-64-1130", mapcode: "30 227 596*63" },
@@ -3860,6 +4008,7 @@
           <div>
             <span style="background:var(--konpeito-yellow); border:1.5px solid var(--ink); border-radius:999px; padding:0 7px; font-size:0.72rem; font-weight:700;">${s.day}</span>
             <b style="font-size:0.88rem; margin-left:4px;">${s.name}</b>
+            ${s.note ? `<div style="font-size:0.76rem; font-weight:900; color:#B3261E; margin-top:2px;">${s.note}</div>` : ""}
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:5px;">
             <button type="button" class="tel-copy-pill" onclick="showBigCarCode('${s.name}｜車機 TEL', '${s.tel}')">📞 TEL: ${s.tel}</button>
