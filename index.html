@@ -1308,7 +1308,7 @@
     .travel-mode-toggle[aria-pressed="true"] { background:var(--leaf-light); }
     #travelView { display:none; }
     body.travel-mode #travelView { display:block; }
-    body.travel-mode main.container > *:not(#travelModeBar):not(#travelView) { display:none !important; }
+    body.travel-mode main.container > *:not(#travelView) { display:none !important; }
     body.travel-mode .soot-buddy, body.travel-mode .buddy-reopen-btn { display:none !important; }
     body.travel-mode { padding-bottom:24px; }
     .tm-wrap { font-size:18px; line-height:1.55; }
@@ -1344,6 +1344,67 @@
     .tm-wrap a.map-pill { font-size:1rem; padding:6px 14px; min-height:44px; }
     .tm-tomorrow { font-size:1.05rem; font-weight:700; }
     .tm-note { font-size:0.92rem; font-weight:700; opacity:0.85; }
+    /* ==================== 底部固定功能列（頁面縮短版） ==================== */
+    body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    body.travel-mode { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .panel-card { padding: 13px; margin-bottom: 12px; }
+    .hero-compact { margin-bottom: 8px; }
+    .hero-header-row { padding: 9px 12px 6px; }
+    .scene-wrapper svg { height: 92px; }
+    @media (min-width: 720px) { .scene-wrapper svg { height: 128px; } }
+    .weather-bar { padding: 9px 12px; margin-bottom: 8px; }
+    .weather-top { margin-bottom: 0; }
+    .weather-toggle-btn { background:var(--konpeito-yellow); border:2px solid var(--ink); border-radius:999px; padding:3px 12px; font-family:inherit; font-size:0.8rem; font-weight:900; cursor:pointer; box-shadow:var(--shadow-sm); min-height:34px; }
+    #weatherDetails { margin-top: 8px; }
+    #weatherDetails .city-pills { margin-bottom: 8px; }
+    .soot-buddy { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+    .buddy-reopen-btn { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+      background: var(--card-white); border-top: 2.5px solid var(--ink);
+      box-shadow: 0 -3px 0 rgba(44,58,43,0.12);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-inner { display: flex; gap: 6px; max-width: 900px; margin: 0 auto; }
+    .bn-btn {
+      flex: 1 1 0; min-height: 56px; border: 2.5px solid var(--ink); border-radius: 14px;
+      background: var(--bg-meadow); color: var(--ink); font-family: inherit;
+      font-size: 0.78rem; font-weight: 900; cursor: pointer; padding: 4px 2px; line-height: 1.2;
+    }
+    .bn-btn .bn-icon { display: block; font-size: 1.25rem; line-height: 1.15; }
+    .bn-btn.active { background: var(--leaf-light); box-shadow: var(--shadow-sm); }
+    .bn-btn.bn-travel { background: var(--konpeito-yellow); }
+    .bn-btn.tm-only { display: none; }
+    body.travel-mode .bn-btn.normal-only { display: none; }
+    body.travel-mode .bn-btn.tm-only { display: block; }
+    .sheet-backdrop { position: fixed; inset: 0; background: rgba(44,58,43,0.45); z-index: 140; display: none; }
+    .sheet-backdrop.open { display: block; }
+    .bottom-sheet {
+      position: fixed; left: 0; right: 0; z-index: 145;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      max-width: 900px; margin: 0 auto; padding: 0 8px;
+      display: none;
+    }
+    .bottom-sheet.open { display: block; }
+    .bottom-sheet-box {
+      background: var(--card-white); border: 2.5px solid var(--ink); border-radius: 18px;
+      box-shadow: var(--shadow-solid); padding: 14px; max-height: 62vh; overflow-y: auto;
+    }
+    .sheet-title { font-weight: 900; font-size: 1rem; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center; }
+    .sheet-close { background:#FFEAE6; border:2px solid var(--ink); border-radius:999px; width:34px; height:34px; font-weight:900; cursor:pointer; font-family:inherit; }
+    .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 720px) { .more-grid { grid-template-columns: repeat(5, 1fr); } }
+    .more-btn { min-height: 60px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--bg-meadow); color: var(--ink); font-family: inherit; font-size: 0.85rem; font-weight: 900; cursor: pointer; padding: 6px 2px; }
+    .more-btn .bn-icon { display:block; font-size:1.3rem; line-height:1.15; }
+    .more-btn.active { background: var(--leaf-light); box-shadow: var(--shadow-sm); }
+    .more-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-weight:700; font-size:0.88rem; }
+    .more-row .font-size-btn { min-height:40px; padding:6px 16px; }
+    .more-action-btn { min-height:48px; flex:1 1 45%; border:2.5px solid var(--ink); border-radius:14px; background:var(--sky-soft); color:var(--ink); font-family:inherit; font-size:0.92rem; font-weight:900; cursor:pointer; padding:8px 6px; }
+    #searchPanel .search-bar { margin: 0; }
+    .bottom-sheet .font-size-bar { justify-content:flex-start; margin:12px 0 0; }
+    #searchPanel .search-results { margin: 10px 0 0; }
+    @media print { .bottom-nav, .bottom-sheet, .sheet-backdrop { display: none !important; } }
+
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1381,7 +1442,7 @@
         <span class="honk-hint">👆 點貓咪巴士按喇叭</span>
         <div class="honk-bubble" id="honkBubble">📢 喵嗚～行李清單已更新為「雨衣雨褲＋羊毛鞋墊＋簡易冰爪」省錢版囉！✨🚌</div>
 
-        <svg viewBox="0 0 420 158" width="100%" height="auto" style="display:block;" role="img" aria-label="吉卜力風格貓咪巴士露營車行駛於雪山與草原之間">
+        <svg viewBox="0 0 420 158" width="100%" height="auto" preserveAspectRatio="xMidYMid slice" style="display:block;" role="img" aria-label="吉卜力風格貓咪巴士露營車行駛於雪山與草原之間">
           <rect x="0" y="0" width="420" height="118" fill="#D5EEF9" />
 
           <g fill="#FFFFFF" stroke="#2C3A2B" stroke-width="2.4" stroke-linejoin="round">
@@ -1480,13 +1541,15 @@
     <section class="weather-bar" aria-label="目的地天氣預報">
       <div class="weather-top">
         <div style="font-weight:700; font-size:0.95rem;">🌤️ 當地天氣預報 <span id="weatherLiveTag" style="font-size:0.76rem; background:var(--leaf-light); border:1.5px solid var(--ink); border-radius:999px; padding:1px 7px;">即時連線中</span></div>
+        <button type="button" class="weather-toggle-btn" id="weatherToggleBtn" aria-expanded="false" onclick="toggleWeatherDetails()">展開 5 日預報 ▾</button>
+      </div>
+      <div id="weatherDetails" hidden>
         <div class="city-pills" id="cityPills">
           <button type="button" class="city-btn active" onclick="selectWeatherCity(0)">名古屋</button>
           <button type="button" class="city-btn" onclick="selectWeatherCity(1)">飛驒高山</button>
           <button type="button" class="city-btn" onclick="selectWeatherCity(2)">白川鄉</button>
           <button type="button" class="city-btn" onclick="selectWeatherCity(3)">下呂溫泉</button>
         </div>
-      </div>
 
       <div class="weather-forecast-row" id="weatherForecastRow">
         <div class="wf-day">載入預報中...</div>
@@ -1497,14 +1560,10 @@
         <a id="tenkiLink" href="https://tenki.jp/forecast/5/26/5110/23100/" target="_blank" rel="noopener noreferrer" style="color:var(--ink); font-weight:700; text-decoration:underline;">🔗 tenki.jp 10日預報</a>
       </div>
       <div style="font-size:0.76rem; font-weight:700; opacity:0.85; margin-top:4px;">📌 上方為目前天氣，非旅遊日期預報；出發前約 10 天再看旅遊日預報。</div>
+      </div>
     </section>
 
 
-    <!-- 旅行模式開關（完整版／旅行模式都找得到） -->
-    <div class="travel-mode-bar" id="travelModeBar">
-      <span class="tm-hint">🧭 旅行當下只看今天：大字、大按鈕</span>
-      <button type="button" class="travel-mode-toggle" id="travelModeToggle" aria-pressed="false" onclick="toggleTravelMode()">🚶 旅行模式</button>
-    </div>
 
     <!-- 旅行模式簡化畫面（內容由 JS 從既有行程／訂房資料渲染） -->
     <div id="travelView" aria-label="旅行模式"></div>
@@ -1513,32 +1572,8 @@
       try { if (localStorage.getItem("nagoya_2027_travel_mode") === "1") document.body.classList.add("travel-mode"); } catch (e) {}
     </script>
 
-    <!-- 字體大小切換 -->
-    <div class="font-size-bar" aria-label="字體大小">
-      <span>字體：</span>
-      <button type="button" class="font-size-btn" id="fontSizeNormalBtn" onclick="setFontSize('normal')">標準</button>
-      <button type="button" class="font-size-btn" id="fontSizeLargeBtn" onclick="setFontSize('large')">大</button>
-    </div>
 
-    <!-- 站內搜尋 -->
-    <div class="search-bar" role="search">
-      <input type="search" id="siteSearchInput" placeholder="🔍 搜尋手帳：例如 停車、溫泉、吉卜力、早餐" aria-label="站內搜尋" onkeydown="if(event.key==='Enter')runSiteSearch()" />
-      <button type="button" class="travel-mode-toggle" style="min-height:44px; font-size:0.95rem;" onclick="runSiteSearch()">搜尋</button>
-    </div>
-    <div class="search-results" id="siteSearchResults" aria-live="polite"></div>
 
-    <!-- 3. 黏性 7 大功能主分頁導覽列 -->
-    <div class="main-tabs-sticky">
-      <div class="main-tabs" role="tablist">
-        <button type="button" class="m-tab-btn active" data-tab="tab-dashboard" onclick="switchMainTab('tab-dashboard')"><span>📊</span>今日總覽</button>
-        <button type="button" class="m-tab-btn" data-tab="tab-itinerary" onclick="switchMainTab('tab-itinerary')"><span>🗺️</span>彈性行程</button>
-        <button type="button" class="m-tab-btn" data-tab="tab-safety" onclick="switchMainTab('tab-safety')"><span>❄️</span>雪駕脫困</button>
-        <button type="button" class="m-tab-btn" data-tab="tab-budget" onclick="switchMainTab('tab-budget')"><span>💰</span>預算分析</button>
-        <button type="button" class="m-tab-btn" data-tab="tab-bookings" onclick="switchMainTab('tab-bookings')"><span>🎫</span>訂房預約</button>
-        <button type="button" class="m-tab-btn" data-tab="tab-kids" onclick="switchMainTab('tab-kids')"><span>🧒</span>親子任務</button>
-        <button type="button" class="m-tab-btn" data-tab="tab-album" onclick="switchMainTab('tab-album')"><span>📸</span>回憶相簿</button>
-      </div>
-    </div>
 
     <!-- ==================== 分頁 1：今日總覽 Dashboard ==================== -->
     <div id="tab-dashboard" class="tab-pane active">
@@ -1677,7 +1712,7 @@
         </div>
 
         <!-- 💾 資料保存與 JSON 備份／還原中心 -->
-        <div class="mini-box" style="background:#EFF7EC;">
+        <div class="mini-box" id="backupCenter" style="background:#EFF7EC;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
               <b>💾 個人資料安全儲存 ＆ JSON 備份／還原</b>
@@ -2446,8 +2481,9 @@
       });
       const target = document.getElementById(tabId);
       if (target) target.classList.add("active");
-      const stickyBar = document.querySelector(".main-tabs-sticky");
-      window.scrollTo({ top: stickyBar ? Math.max(0, stickyBar.offsetTop - 4) : 0, behavior: "auto" });
+      if (typeof updateBottomNav === "function") updateBottomNav(tabId);
+      if (typeof closeBottomSheets === "function") closeBottomSheets();
+      window.scrollTo({ top: 0, behavior: "auto" });
     };
 
     // ==================== 字體大小／吉祥物／過敏卡／退稅確認日 ====================
@@ -4478,7 +4514,7 @@
           ${tomorrowHtml}
           <button type="button" class="tm-big-btn pink" onclick="travelQuickLog()">✏️ 快速記一筆花費</button>
           <button type="button" class="tm-big-btn blue" onclick="travelOpenSafety()">❄️ 雪駕脫困（完整步驟）</button>
-          <div class="tm-card">
+          <div class="tm-card" id="tmEmergency">
             <h3>🆘 緊急聯絡</h3>
             <div class="tm-grid2">
               <a class="tm-big-btn pink" href="tel:110">🚓 報警 110</a>
@@ -4508,11 +4544,12 @@
 
     window.setTravelMode = function(on) {
       document.body.classList.toggle("travel-mode", Boolean(on));
-      const btn = document.getElementById("travelModeToggle");
+      const btn = document.getElementById("bottomTravelBtn");
       if (btn) {
         btn.setAttribute("aria-pressed", String(Boolean(on)));
-        btn.textContent = on ? "📖 完整版" : "🚶 旅行模式";
+        btn.innerHTML = on ? '<span class="bn-icon">📖</span>完整版' : '<span class="bn-icon">🚶</span>旅行模式';
       }
+      if (typeof closeBottomSheets === "function") closeBottomSheets();
       try { localStorage.setItem(TRAVEL_MODE_KEY, on ? "1" : "0"); } catch (e) {}
       if (on) { renderTravelView(); window.scrollTo({ top: 0, behavior: "auto" }); }
     };
@@ -4578,6 +4615,7 @@
     window.goSearchResult = function(i) {
       const it = (window._searchHits || [])[i];
       if (!it) return;
+      if (typeof closeBottomSheets === "function") closeBottomSheets();
       if (typeof setTravelMode === "function") setTravelMode(false);
       let targetId = null;
       if (it.kind === "event") {
@@ -4629,6 +4667,130 @@
           switchMainTab("tab-itinerary");
         }
       } catch (e) {}
+    })();
+  </script>
+
+  <!-- 底部固定功能列 -->
+  <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeBottomSheets()"></div>
+
+  <div class="bottom-sheet" id="searchPanel" role="dialog" aria-label="站內搜尋">
+    <div class="bottom-sheet-box">
+      <div class="sheet-title"><span>🔍 搜尋手帳</span><button type="button" class="sheet-close" aria-label="關閉搜尋" onclick="closeBottomSheets()">✕</button></div>
+      <div class="search-bar" role="search">
+      <input type="search" id="siteSearchInput" placeholder="🔍 搜尋手帳：例如 停車、溫泉、吉卜力、早餐" aria-label="站內搜尋" onkeydown="if(event.key==='Enter')runSiteSearch()" />
+      <button type="button" class="travel-mode-toggle" style="min-height:44px; font-size:0.95rem;" onclick="runSiteSearch()">搜尋</button>
+    </div>
+    <div class="search-results" id="siteSearchResults" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="bottom-sheet" id="moreSheet" role="dialog" aria-label="更多功能">
+    <div class="bottom-sheet-box">
+      <div class="sheet-title"><span>🧭 更多功能</span><button type="button" class="sheet-close" aria-label="關閉更多功能" onclick="closeBottomSheets()">✕</button></div>
+      <div class="more-grid">
+        <button type="button" class="more-btn" data-tab="tab-safety" onclick="switchMainTab('tab-safety')"><span class="bn-icon">❄️</span>雪駕脫困</button>
+        <button type="button" class="more-btn" data-tab="tab-budget" onclick="switchMainTab('tab-budget')"><span class="bn-icon">💰</span>預算分析</button>
+        <button type="button" class="more-btn" data-tab="tab-bookings" onclick="switchMainTab('tab-bookings')"><span class="bn-icon">🎫</span>訂房預約</button>
+        <button type="button" class="more-btn" data-tab="tab-kids" onclick="switchMainTab('tab-kids')"><span class="bn-icon">🧒</span>親子任務</button>
+        <button type="button" class="more-btn" data-tab="tab-album" onclick="switchMainTab('tab-album')"><span class="bn-icon">📸</span>回憶相簿</button>
+      </div>
+      <div class="more-row">
+        <button type="button" class="more-action-btn" onclick="shareDay(currentDayIdx)">🔗 分享這一天</button>
+        <button type="button" class="more-action-btn" onclick="goBackupCenter()">💾 備份／還原</button>
+      </div>
+      <div class="font-size-bar" aria-label="字體大小">
+      <span>字體：</span>
+      <button type="button" class="font-size-btn" id="fontSizeNormalBtn" onclick="setFontSize('normal')">標準</button>
+      <button type="button" class="font-size-btn" id="fontSizeLargeBtn" onclick="setFontSize('large')">大</button>
+    </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="主要功能列">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bn-btn normal-only active" data-tab="tab-dashboard" onclick="switchMainTab('tab-dashboard')"><span class="bn-icon">📊</span>總覽</button>
+      <button type="button" class="bn-btn normal-only" data-tab="tab-itinerary" onclick="switchMainTab('tab-itinerary')"><span class="bn-icon">🗺️</span>行程</button>
+      <button type="button" class="bn-btn normal-only" id="bottomSearchBtn" aria-expanded="false" onclick="toggleSearchPanel()"><span class="bn-icon">🔍</span>搜尋</button>
+      <button type="button" class="bn-btn bn-travel" id="bottomTravelBtn" aria-pressed="false" onclick="toggleTravelMode()"><span class="bn-icon">🚶</span>旅行模式</button>
+      <button type="button" class="bn-btn normal-only" id="bottomMoreBtn" aria-expanded="false" onclick="toggleMoreSheet()"><span class="bn-icon">🧭</span>更多</button>
+      <button type="button" class="bn-btn tm-only" onclick="travelOpenSafety()"><span class="bn-icon">❄️</span>雪駕脫困</button>
+      <button type="button" class="bn-btn tm-only" onclick="scrollToTmEmergency()"><span class="bn-icon">🆘</span>緊急聯絡</button>
+    </div>
+  </nav>
+
+  <script>
+    // ==================== 底部功能列／搜尋面板／更多選單／天氣摺疊 ====================
+    const MORE_TABS = ["tab-safety", "tab-budget", "tab-bookings", "tab-kids", "tab-album"];
+    window.updateBottomNav = function(tabId) {
+      document.querySelectorAll(".bn-btn[data-tab], .more-btn[data-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      const moreBtn = document.getElementById("bottomMoreBtn");
+      if (moreBtn) moreBtn.classList.toggle("active", MORE_TABS.includes(tabId));
+    };
+    window.closeBottomSheets = function() {
+      ["searchPanel", "moreSheet"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+      });
+      const bd = document.getElementById("sheetBackdrop");
+      if (bd) bd.classList.remove("open");
+      const sb = document.getElementById("bottomSearchBtn");
+      const mb = document.getElementById("bottomMoreBtn");
+      if (sb) sb.setAttribute("aria-expanded", "false");
+      if (mb) mb.setAttribute("aria-expanded", "false");
+    };
+    function openBottomSheet(panelId, btnId) {
+      const panel = document.getElementById(panelId);
+      const wasOpen = panel && panel.classList.contains("open");
+      closeBottomSheets();
+      if (wasOpen) return;
+      if (panel) panel.classList.add("open");
+      const bd = document.getElementById("sheetBackdrop");
+      if (bd) bd.classList.add("open");
+      const btn = document.getElementById(btnId);
+      if (btn) btn.setAttribute("aria-expanded", "true");
+    }
+    window.toggleSearchPanel = function() {
+      openBottomSheet("searchPanel", "bottomSearchBtn");
+      const panel = document.getElementById("searchPanel");
+      if (panel && panel.classList.contains("open")) {
+        const input = document.getElementById("siteSearchInput");
+        if (input) setTimeout(() => input.focus(), 60);
+      }
+    };
+    window.toggleMoreSheet = function() { openBottomSheet("moreSheet", "bottomMoreBtn"); };
+    window.goBackupCenter = function() {
+      closeBottomSheets();
+      switchMainTab("tab-dashboard");
+      setTimeout(() => {
+        const el = document.getElementById("backupCenter");
+        if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("search-hit"); setTimeout(() => el.classList.remove("search-hit"), 3000); }
+      }, 60);
+    };
+    window.scrollToTmEmergency = function() {
+      const el = document.getElementById("tmEmergency");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    window.toggleWeatherDetails = function() {
+      const box = document.getElementById("weatherDetails");
+      const btn = document.getElementById("weatherToggleBtn");
+      if (!box) return;
+      const open = box.hidden;
+      box.hidden = !open;
+      if (btn) { btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "收起預報 ▴" : "展開 5 日預報 ▾"; }
+    };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeBottomSheets(); });
+    // 初始狀態同步：旅行模式按鈕標籤與目前分頁選中狀態
+    (function initBottomNav() {
+      const on = document.body.classList.contains("travel-mode");
+      const btn = document.getElementById("bottomTravelBtn");
+      if (btn) {
+        btn.setAttribute("aria-pressed", String(on));
+        btn.innerHTML = on ? '<span class="bn-icon">📖</span>完整版' : '<span class="bn-icon">🚶</span>旅行模式';
+      }
+      const active = document.querySelector(".tab-pane.active");
+      if (active) updateBottomNav(active.id);
     })();
   </script>
 </body>
