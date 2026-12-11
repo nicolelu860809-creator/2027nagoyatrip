@@ -1208,6 +1208,15 @@
     .search-hit { outline:4px solid #E9AA53 !important; outline-offset:2px; }
     .attraction-hours { font-size:0.86rem; line-height:1.6; }
     .attraction-hours a { color:#1D5C99; word-break:break-all; }
+    .prep-sec { margin-top:12px; font-size:0.88rem; line-height:1.6; }
+    .prep-sec > summary { font-size:1rem; padding:4px 0; }
+    .prep-group-title { font-weight:900; color:var(--forest-deep,#2F5D3A); margin:10px 0 4px; }
+    .prep-check { display:flex; gap:8px; align-items:flex-start; background:var(--card-white); border:1.5px solid var(--ink); border-radius:9px; padding:6px 9px; margin-bottom:5px; cursor:pointer; }
+    .prep-check input { width:20px; height:20px; flex:none; margin-top:1px; }
+    .prep-check.done span { text-decoration:line-through; opacity:0.55; }
+    .prep-note { font-size:0.8rem; opacity:0.9; }
+    .prep-rest { background:var(--card-white); border:1.5px solid var(--ink); border-radius:11px; padding:8px 11px; margin-bottom:8px; }
+    .prep-rest a { color:#1D5C99; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -1807,6 +1816,7 @@
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button type="button" class="book-btn green" style="font-size:0.8rem;" onclick="openModal('modalChecklist')">🎒 開啟行前＆行李清單</button>
               <button type="button" class="book-btn blue" style="font-size:0.8rem;" onclick="openModal('modalPhrases')">🗣️ 日文指指卡</button>
+              <button type="button" class="book-btn" style="font-size:0.8rem;" onclick="switchMainTab('tab-prep')">🧳 出發準備</button>
               <button type="button" class="book-btn" style="font-size:0.8rem;" onclick="openModal('modalTax')">🧾 退稅注意事項（待確認）</button>
             </div>
           </div>
@@ -1817,10 +1827,11 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
               <b>💾 個人資料安全儲存 ＆ JSON 備份／還原</b>
-              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均保存在您的裝置中，不會放入公開分享網址。<br/><b style="color:#B3261E;">⚠️ 資料只存在這台裝置：換手機、清除瀏覽器資料或遺失裝置都會遺失，請定期匯出 JSON 備份並存到雲端／電腦。</b><br/>備份涵蓋：記帳、訂房預約（含編號）、相簿、親子任務、行程打卡與模式、清單勾選、雪駕勾選、預算與匯率、保險速記、字體/身高/吉卜力場次/退稅確認日等偏好。不涵蓋：過敏卡（健康資料，請另行記錄）、天氣快取、旅行模式開關。備份檔含訂房編號等私人資料，請勿公開分享。</div>
+              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均保存在您的裝置中，不會放入公開分享網址。<br/><b style="color:#B3261E;">⚠️ 資料只存在這台裝置：換手機、清除瀏覽器資料或遺失裝置都會遺失，請定期匯出 JSON 備份並存到雲端／電腦。</b><br/>備份涵蓋：記帳、訂房預約（含編號）、相簿、親子任務、行程打卡與模式、清單勾選、出發準備清單勾選、雪駕勾選、預算與匯率、保險速記、字體/身高/吉卜力場次/退稅確認日等偏好。不涵蓋：過敏卡（健康資料，請另行記錄）、天氣快取、旅行模式開關。備份檔含訂房編號等私人資料，請勿公開分享。</div>
               <details class="booking-todo-fields" style="margin-top:8px;"><summary>✈️ 出發前離線實測清單（飛航模式）</summary><div style="margin-top:4px;">1. 連上網路開啟手帳一次（讓離線版更新到最新），重新整理確認內容正常。<br/>2. 開啟飛航模式，完全關閉瀏覽器後重新開啟手帳，確認行程、住宿、電話看得到。<br/>3. 切換旅行模式與各分頁，確認搜尋與記帳可用（地圖導航與天氣需網路，離線時無法開啟）。<br/>4. 匯出 JSON 備份存到雲端與另一支手機，並在另一支手機匯入測試一次。<br/>5. 列印小冊子也開啟一次，確認離線可看。</div></details></div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button type="button" class="book-btn" onclick="exportFullJsonBackup()">📥 匯出 JSON 備份</button>
+              <button type="button" class="book-btn white" onclick="copyBackupText()">📋 複製備份文字</button>
               <label class="book-btn white" style="display:inline-flex; align-items:center; cursor:pointer;">
                 📤 匯入 JSON 還原
                 <input type="file" id="jsonRestoreInput" accept=".json,application/json" style="display:none;" onchange="importFullJsonBackup(event)" />
@@ -2245,6 +2256,66 @@
         </div>
 
         <div id="albumContainer"></div>
+      </div>
+    </div>
+
+
+    <!-- ==================== 分頁：出發準備 ==================== -->
+    <div id="tab-prep" class="tab-pane">
+      <div class="panel-card">
+        <div class="sec-heading"><span>🧳 出發準備（2027/2/24 出發）</span></div>
+        <div class="prep-note">勾選會自動存在這台裝置，並納入 JSON 備份／還原。出發前 30 天（1/25）、7 天（2/17）、1 天（2/23）早上會各傳一次提醒給你看這頁。</div>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+          <div class="progress-wrap" style="flex:1;"><div class="progress-bar" id="prepProgressBar"></div></div>
+          <b id="prepProgressText" style="font-size:0.84rem;">0/0</b>
+        </div>
+
+        <details class="booking-todo-fields prep-sec" id="prep-countdown" open>
+          <summary>⏳ 1. 出發前倒數清單（分階段）</summary>
+          <div id="prepCountdownList"></div>
+        </details>
+
+        <details class="booking-todo-fields prep-sec" id="prep-docs">
+          <summary>🪪 2. 證件與租車文件檢查</summary>
+          <div class="prep-note" style="margin-top:6px;">
+            <b>台灣駕照在日本：</b>須帶「台灣駕照正本＋指定單位核發的日文譯本正本＋護照」；<b>台灣國際駕照在日本不能使用</b>，自行翻譯也無效。可駕駛期間為入境起 1 年內且不超過駕照效期。譯本在台灣各監理所／站臨櫃申請（身分證＋駕照正本，規費 NT$100，可跨區），也可監理服務網線上申請（郵資與天數以結帳畫面為準）；到日本後補辦要 7 個工作天以上，不要依賴。<br/>
+            <b>護照：</b>日本未規定效期須大於 6 個月，在台設籍且護照載身分證字號可免簽 90 天；效期不足 6 個月仍建議換照或先問航空公司。4 歲小孩須持自己的護照（未滿 14 歲效期 5 年）。<br/>
+            <b>Visit Japan Web：</b>非強制（紙本入境卡仍可），但建議出發前數日填好；同行家人每人（含小孩）都要各自的資料與 QR Code；官方免費，要求付費的是仿冒網站。<br/>
+            <b>兒童座椅：</b>日本法規未滿 6 歲乘車必須使用安全座椅，租車預約時就要先訂（例：Toyota 兒童座椅每次 ¥1,650、成長型 ¥1,100，依身高體重選型，安裝由顧客確認；其他公司以預約為準）。<br/>
+            <span class="prep-note">查證 2026-12-11，來源：<a href="https://www.thb.gov.tw/cp.aspx?Create=1&n=251" target="_blank" rel="noopener">交通部公路局臺日駕照互惠</a>、<a href="https://tpcmv.thb.gov.tw/cp.aspx?n=9457" target="_blank" rel="noopener">臺北市區監理所</a>、<a href="https://www.boca.gov.tw/sp-foof-countrycp-01-29-77969-1.html" target="_blank" rel="noopener">外交部領事事務局日本入境須知</a>、<a href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web" target="_blank" rel="noopener">Visit Japan Web</a>、<a href="https://www.npa.go.jp/bureau/traffic/anzen/childseat.html" target="_blank" rel="noopener">日本警察廳兒童座椅</a>、<a href="https://rent.toyota.co.jp/zh-tw/service/option.html" target="_blank" rel="noopener">Toyota 租車選配</a>。保險與信用卡為一般建議，非官方規定。</span>
+          </div>
+          <div id="prepDocsList"></div>
+        </details>
+
+        <details class="booking-todo-fields prep-sec" id="prep-pack">
+          <summary>🎒 3. 親子雪地行李清單（2大1小・9天）</summary>
+          <div class="prep-note" style="margin-top:6px;">衣物以「飯店/自助洗衣洗一次」估算，不用帶滿 9 天；小孩備用衣物放車上隨手可拿。原本彈窗裡的省錢雪地清單保留，這裡是分類完整版。</div>
+          <div id="prepPackList"></div>
+        </details>
+
+        <details class="booking-todo-fields prep-sec" id="prep-restaurants">
+          <summary>🍽️ 4. 每天晚餐首選＋備案（親子友善）</summary>
+          <div class="prep-note" style="margin:6px 0;">行程裡已排的餐廳保留，下列是查證後的首選/備案對照；營業時間為 2026-12-11 查到的常規時間，2027 年 2–3 月臨時公休未公布，出發前 1–2 週再確認。地圖連結點店名。</div>
+          <div id="prepRestaurantList"></div>
+        </details>
+
+        <details class="booking-todo-fields prep-sec" id="prep-share">
+          <summary>👨‍👩‍👧 5. 分享給家人（跟先生同步）</summary>
+          <div style="margin-top:6px;">
+            手帳資料（勾選、記帳、訂房編號、相簿）只存在各自手機，不會自動同步。同步方式：<br/>
+            1. 在你的手機按下方「匯出 JSON 備份」（檔名含日期）或「複製備份文字」，用 LINE 傳給先生。<br/>
+            2. 先生用手機開手帳網址，在總覽備份區按「匯入 JSON 還原」選檔案，勾選與記帳就會跟你一致（備份含訂房編號等私人資料，只傳給家人、不要公開）。<br/>
+            3. 只想分享某一天行程：行程頁每天底部「分享這一天」，連結像 <code>?day=5</code>，對方打開直接看那天。<br/>
+            4. 車上備援：出發前開啟列印小冊子印一份放車上，沒網路也能看住宿與電話。<br/>
+            5. 出發前一週再同步一次最新備份，之後各自記帳以一支手機為主，避免兩邊資料分岔。
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+            <button type="button" class="book-btn" onclick="exportFullJsonBackup()">📥 匯出 JSON 備份</button>
+            <button type="button" class="book-btn white" onclick="copyBackupText()">📋 複製備份文字</button>
+            <button type="button" class="book-btn blue" onclick="shareDay(currentDayIdx)">🔗 分享這一天</button>
+            <a class="book-btn white" style="text-decoration:none;" href="printable_workbook.html" target="_blank" rel="noopener">🖨️ 列印小冊子</a>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -4414,9 +4485,149 @@
     })();
 
 
+
+    // ==================== 🧳 出發準備（倒數／證件／行李／餐廳） ====================
+    const PREP_CHECKS_KEY = "nagoya_2027_prep_checks_v1";
+    let prepChecksState = {};
+    try { prepChecksState = JSON.parse(localStorage.getItem(PREP_CHECKS_KEY) || "{}") || {}; } catch (e) { prepChecksState = {}; }
+    function savePrepChecks() {
+      try { localStorage.setItem(PREP_CHECKS_KEY, JSON.stringify(prepChecksState)); } catch (e) {}
+    }
+    const PREP_GROUPS = {
+      prepCountdownList: [
+        ["現在～出發前 30 天（～2027/1/25）", [
+          ["cd-ghibli","確認吉卜力公園門票是否已買到（未買先處理，狀態改到訂房預約）"],
+          ["cd-lego","預訂樂高樂園門票（4 歲起需兒童票）"],
+          ["cd-hotel","確認 4 間住宿訂房：房型、早餐、取消期限、停車與床圍"],
+          ["cd-rental","選定租車公司並預約：雪胎、兒童座椅、ETC 卡、08:30 取車"],
+          ["cd-license","申請台灣駕照日文譯本（監理所臨櫃 NT$100）"],
+          ["cd-passport","檢查 2 大 1 小護照效期（不足 6 個月建議換照）"],
+          ["cd-insurance","投保旅遊平安險＋醫療/不便險（確認自駕保障範圍）"],
+          ["cd-restaurant","熱門晚餐先訂位：まるは食堂、味の与平、水明館含晚餐方案確認"]
+        ]],
+        ["出發前 30～7 天（1/25～2/17）", [
+          ["cd-esim","買 eSIM／開通漫遊，確認手機支援與啟用方式"],
+          ["cd-fx","換日幣現金＋確認信用卡海外交易開通與額度"],
+          ["cd-childmeal","JAL 預選兒童餐、確認座位與行李額度"],
+          ["cd-weathergear","備齊雪地裝備：防水外層、雪靴/雨靴、冰爪、手套毛帽"],
+          ["cd-meds","備常備藥（退燒、感冒、腸胃、OK繃）與過敏卡確認"],
+          ["cd-vjw","填 Visit Japan Web（每人含小孩各自 QR Code）"],
+          ["cd-offline","飛航模式離線實測：手帳、旅行模式、搜尋、列印小冊子"],
+          ["cd-share","匯出備份給先生匯入測試，同步勾選與記帳"]
+        ]],
+        ["出發前 7～1 天（2/17～2/23）", [
+          ["cd-forecast","看名古屋/高山/白川鄉/下呂天氣與路況，決定雪天備案"],
+          ["cd-hours","再確認景點與餐廳 2027 班表/臨時公休"],
+          ["cd-pack","照行李清單打包，行李秤重（預留伴手禮空間）"],
+          ["cd-docs","證件錢包集中：護照、駕照＋譯本、信用卡、日幣"],
+          ["cd-charge","手機/行動電源/相機充電，下載離線地圖"],
+          ["cd-home","家裡交代：瓦斯水電、信件、植物寵物"]
+        ]],
+        ["前一天／出發當天（2/23～2/24）", [
+          ["cd-final","最後檢查：證件、錢包、手機、充電線、兒童隨身包"],
+          ["cd-checkin","線上報到、確認航班狀態與機場接送/停車"],
+          ["cd-carryon","隨身包：小孩備用衣物、零食、水壺、濕紙巾、嘔吐袋"],
+          ["cd-early","提早出門，雪地行程第一天不趕路"]
+        ]]
+      ],
+      prepDocsList: [
+        ["必帶證件", [
+          ["doc-passport","護照正本 ×3（2 大 1 小），效期確認"],
+          ["doc-license","台灣駕照正本（駕駛人）"],
+          ["doc-translation","駕照日文譯本正本（指定單位核發；國際駕照在日本無效）"],
+          ["doc-id","身分證（國內機場/監理備用）"],
+          ["doc-vjw","Visit Japan Web QR Code 截圖（每人一份）"]
+        ]],
+        ["租車取車文件", [
+          ["doc-rental-confirm","租車預約確認信/編號（雪胎、座椅、ETC 已註明）"],
+          ["doc-card","駕駛人本人信用卡（押金/付款）"],
+          ["doc-seat","兒童座椅規格已依身高體重確認"],
+          ["doc-insurance-car","租車保險/CDW/NOC 方案已確認"]
+        ]],
+        ["錢與保險", [
+          ["doc-insurance","旅遊保險保單（電子檔＋緊急聯絡電話存手機）"],
+          ["doc-cards","信用卡 ×2（不同銀行，已開通海外交易）"],
+          ["doc-cash","日幣現金（小額鈔票與硬幣，停車/神社用）"],
+          ["doc-esim","eSIM/漫遊已啟用測試"]
+        ]]
+      ],
+      prepPackList: [
+        ["證件錢包（隨身）", [
+          ["pk-docs","護照、駕照＋譯本、信用卡、日幣、保險資料"],
+          ["pk-phone","手機、充電線、行動電源、轉接頭（日本 A 型）"]
+        ]],
+        ["大人衣物（洗一次估算）", [
+          ["pk-adult-base","發熱衣褲 ×2、刷毛/毛衣 ×2、長褲 ×2"],
+          ["pk-adult-outer","羽絨外套＋防水外層（雨衣雨褲可替代雪褲）"],
+          ["pk-adult-shoes","防水雪靴/高筒雨靴＋羊毛襪 ×3、簡易冰爪"],
+          ["pk-adult-acc","毛帽、脖圍、手套、墨鏡、防曬"]
+        ]],
+        ["小孩衣物與雪地裝備（4歲）", [
+          ["pk-kid-base","發熱衣褲 ×3、上衣 ×4、長褲 ×3（多備一套放車上）"],
+          ["pk-kid-outer","防水雪衣雪褲或雨衣雨褲＋羽絨外套"],
+          ["pk-kid-shoes","雪靴＋羊毛襪 ×4、備用鞋 1 雙"],
+          ["pk-kid-acc","毛帽、脖圍、防水手套 ×2、玩雪小鏟子"],
+          ["pk-kid-swim","泳衣泳帽（水明館泳池）、睡衣、安撫小物"]
+        ]],
+        ["藥品與盥洗", [
+          ["pk-meds","退燒藥水、感冒藥、腸胃藥、OK繃、凡士林/保濕乳液"],
+          ["pk-toiletries","牙刷牙膏、洗面、保養品分裝、隱形眼鏡用品"],
+          ["pk-kid-care","兒童牙刷、濕紙巾、尿布/學習褲（視需要）、防曬"]
+        ]],
+        ["車上用品", [
+          ["pk-car-snack","零食、水壺、吸管杯、垃圾袋、嘔吐袋"],
+          ["pk-car-clean","濕紙巾、面紙、備用衣物與襪子（放後車廂）"],
+          ["pk-car-fun","貼紙書、小玩具、平板/耳機（下載好影片）"],
+          ["pk-car-tools","手機車架、充電線、雪刷確認（租車附）"]
+        ]],
+        ["電子與其他", [
+          ["pk-elec","相機/記憶卡、推車＋防雨罩、行李秤、收納袋"],
+          ["pk-souvenir","預留伴手禮空間：折疊購物袋、退稅收據資料夾"]
+        ]]
+      ]
+    };
+    const PREP_RESTAURANTS = [
+      ["D1 2/24（三）中部機場", "ステーキのあさくま セントレア店", "首選：T1 4F、98席、有兒童餐，08:00–22:00（L.O.21:00），現場候位", "https://www.centrair.jp/shop-dine/restaurant/asakuma.html", "若鯱家", "備案：咖哩烏龍麵有兒童餐可外帶，06:30–22:00（L.O.21:15），小孩避開微辣招牌", "https://www.centrair.jp/shop-dine/restaurant/wakashachiya.html"],
+      ["D2 2/25（四）榮", "まるは食堂 ラシック店", "首選：兒童餐/嬰兒椅/個室，可預約，晚餐17:00–22:00，建議訂17:00–17:30", "https://www.lachic.jp/nagoya/shops/floor_08/f08_01r.html", "木曽路 錦店", "備案：涮涮鍋有兒童餐可預約；個室原則4名起，2大1小先電話確認", "https://navi.kisoji.co.jp/shop/K112"],
+      ["D3 2/26（五）榮", "木曽路 錦店", "首選（與D2互換亦可）：週五先訂位，確認兒童椅", "https://navi.kisoji.co.jp/shop/K112", "まるは食堂 ラシック店", "備案：海鮮定食，親子設備最完整", "https://www.maruha-net.co.jp/shop/lachic"],
+      ["D4 2/27（六）高山", "味の与平（舩坂酒造）", "首選：飛驒牛、座敷個室、兒童椅，可預約；晚餐17:00–20:00 L.O.，務必訂17:00", "https://www.funasaka-shuzo.co.jp/yohei/", "丸明 飛騨高山店", "備案：全天11:00–21:00、有停車約20台，但不可預約，16:30前到", "https://www.hidagyu-maruaki.co.jp/restaurant/restaurant_hidatakayama"],
+      ["D5 2/28（日）高山", "丸明 飛騨高山店", "首選：白川鄉回來早吃，16:30–17:00登記避尖峰", "https://www.hidagyu-maruaki.co.jp/restaurant/restaurant_hidatakayama", "味の与平", "備案：想坐下慢慢吃就再訂一次17:00", "https://www.funasaka-shuzo.co.jp/yohei/"],
+      ["D6 3/1（一）下呂", "水明館館內晚餐", "首選：訂房確認含晚餐；幼兒兒童餐約大人50%，晚餐18:00–19:00開始；館內北乃寮週一公休不要排", "https://www.suimeikan.co.jp/cuisine/baden/", "下呂松葉", "備案：飛驒牛洋食有兒童午餐、開車前往，不可預約16:30登記", "https://www.geromatsuba.com/"],
+      ["D7 3/2（二）榮", "モンマルトル（名古屋東急1F）", "首選：飯店內零移動，晚餐17:00–22:00，可預約；疲累日最省力", "https://www.tokyuhotels.co.jp/nagoya-h/eat/montmartre/index.html", "まるは食堂 ラシック店", "備案：想省錢/吃海鮮再訪", "https://www.maruha-net.co.jp/shop/lachic"],
+      ["D8 3/3（三）中部機場", "若鯱家", "首選：最後一晚名古屋味，可外帶回房", "https://www.centrair.jp/shop-dine/restaurant/wakashachiya.html", "ステーキのあさくま", "備案：座位多、開到22:00", "https://www.centrair.jp/shop-dine/restaurant/asakuma.html"]
+    ];
+    function prepCheckHtml(id, text) {
+      const done = !!prepChecksState[id];
+      return `<label class="prep-check ${done ? "done" : ""}"><input type="checkbox" data-prep-id="${id}" ${done ? "checked" : ""} onchange="togglePrepCheck('${id}', this.checked)" /><span>${text}</span></label>`;
+    }
+    window.togglePrepCheck = function(id, checked) {
+      if (checked) prepChecksState[id] = true; else delete prepChecksState[id];
+      savePrepChecks();
+      renderPrepChecks();
+    };
+    window.renderPrepChecks = function() {
+      let total = 0, done = 0;
+      Object.keys(PREP_GROUPS).forEach(containerId => {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        box.innerHTML = PREP_GROUPS[containerId].map(([title, items]) =>
+          `<div class="prep-group-title">${title}</div>` + items.map(([id, text]) => { total++; if (prepChecksState[id]) done++; return prepCheckHtml(id, text); }).join("")
+        ).join("");
+      });
+      const rest = document.getElementById("prepRestaurantList");
+      if (rest) rest.innerHTML = PREP_RESTAURANTS.map(r =>
+        `<div class="prep-rest"><b>${r[0]}</b><br/>🍽️ <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[1])}" target="_blank" rel="noopener">${r[1]}</a>：${r[2]}（<a href="${r[3]}" target="_blank" rel="noopener">來源</a>）<br/>↩️ <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[4])}" target="_blank" rel="noopener">${r[4]}</a>：${r[5]}（<a href="${r[6]}" target="_blank" rel="noopener">來源</a>）</div>`
+      ).join("");
+      const bar = document.getElementById("prepProgressBar");
+      const txt = document.getElementById("prepProgressText");
+      if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+      if (txt) txt.textContent = `${done}/${total} (${total ? Math.round(done / total * 100) : 0}%)`;
+    };
+    renderPrepChecks();
+
     // ==================== 💾 完整 JSON 備份與還原功能 ====================
-    window.exportFullJsonBackup = function() {
-      const backupPayload = {
+    function buildBackupPayload() {
+      return {
         app: "Nagoya2027GhibliNotebook",
         version: "v13_final",
         exportedAt: new Date().toISOString(),
@@ -4438,15 +4649,27 @@
             taxCheckedDate: localStorage.getItem("nagoya_2027_tax_checked_date") || "",
             kidHeight: localStorage.getItem("nagoya_2027_kid_height") || "",
             ghibliSlot: localStorage.getItem("nagoya_2027_ghibli_slot") || ""
-          }
+          },
+          prepChecks: (typeof prepChecksState !== "undefined" ? prepChecksState : {})
         }
       };
+    }
+    window.exportFullJsonBackup = function() {
+      const backupPayload = buildBackupPayload();
       const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json;charset=utf-8;" });
       const a = document.createElement("a");
       const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, "");
       a.href = URL.createObjectURL(blob);
       a.download = `nagoya_2027_ghibli_backup_${dateStr}.json`;
       a.click();
+    };
+    window.copyBackupText = function() {
+      const text = JSON.stringify(buildBackupPayload());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("✅ 已複製備份文字，可貼到 LINE 傳給家人；對方存成 .json 檔後在手帳匯入。備份含訂房編號，請勿公開分享。")).catch(() => prompt("請複製下方備份文字：", text));
+      } else {
+        prompt("請複製下方備份文字：", text);
+      }
     };
 
     window.importFullJsonBackup = function(event) {
@@ -4477,6 +4700,7 @@
           if (d.kidsData && typeof d.kidsData === "object") { kidsData = d.kidsData; saveKidsData(); }
           if (Array.isArray(d.photoAlbum)) { photoAlbum = d.photoAlbum; saveAlbum(); }
           if (d.checklistsState && typeof d.checklistsState === "object") { checklistsState = d.checklistsState; saveChecklists(); }
+          if (d.prepChecks && typeof d.prepChecks === "object") { prepChecksState = d.prepChecks; savePrepChecks(); }
           if (d.insuranceNote && typeof d.insuranceNote === "object") { if (document.getElementById("insRentalPhone")) document.getElementById("insRentalPhone").value = d.insuranceNote.rentalPhone || ""; if (document.getElementById("insPolicyNo")) document.getElementById("insPolicyNo").value = d.insuranceNote.policyNo || ""; saveInsuranceNote(); }
 
           if (d.uiPrefs && typeof d.uiPrefs === "object") {
@@ -4493,6 +4717,7 @@
           renderAlbum();
           renderChecklist("todo");
           renderChecklist("pack");
+          if (typeof renderPrepChecks === "function") renderPrepChecks();
 
           alert("✅ 已成功從 JSON 備份檔還原所有旅程資料！");
         } catch (err) {
@@ -4697,6 +4922,13 @@
         items.push({ kind: "booking", id: b.id, label: `訂房預約｜${b.name}`,
           text: stripHtmlText([b.name, b.date, b.address, b.note, (BOOKING_VERIFIED_DETAILS[b.id] || []).map(r => r[0] + r[1]).join(" ")].join(" ")) });
       });
+      [["prep-countdown","出發前倒數清單 吉卜力 樂高 住宿 租車 換匯 eSIM 保險 離線實測 備份 行李秤重"],
+       ["prep-docs","證件 租車文件 駕照 日文譯本 國際駕照 護照 Visit Japan Web 保險 信用卡 兒童座椅"],
+       ["prep-pack","行李清單 雪地 衣物 藥品 車上用品 伴手禮"],
+       ["prep-restaurants","餐廳 晚餐 備案 兒童椅 兒童餐 あさくま 若鯱家 まるは食堂 木曽路 味の与平 丸明 水明館 下呂松葉 モンマルトル"],
+       ["prep-share","分享給家人 先生 同步 備份 匯出 匯入 列印小冊子"]].forEach(([id, text]) => {
+        items.push({ kind: "prep", id, label: "出發準備｜" + text.split(" ")[0], text });
+      });
       if (typeof carNaviSpots !== "undefined") carNaviSpots.forEach(sp => {
         items.push({ kind: "carNavi", label: `車機速查｜${sp.day} ${sp.name}`, text: stripHtmlText([sp.name, sp.tel, sp.note].join(" ")) });
       });
@@ -4729,6 +4961,11 @@
         switchMainTab("tab-bookings");
         renderBookings();
         targetId = `booking-${it.id}`;
+      } else if (it.kind === "prep") {
+        switchMainTab("tab-prep");
+        const sec = document.getElementById(it.id);
+        if (sec) sec.open = true;
+        targetId = it.id;
       } else if (it.kind === "carNavi") {
         openModal("modalCarNavi");
         return;
@@ -4794,6 +5031,7 @@
         <button type="button" class="more-btn" data-tab="tab-bookings" onclick="switchMainTab('tab-bookings')"><span class="bn-icon">🎫</span>訂房預約</button>
         <button type="button" class="more-btn" data-tab="tab-kids" onclick="switchMainTab('tab-kids')"><span class="bn-icon">🧒</span>親子任務</button>
         <button type="button" class="more-btn" data-tab="tab-album" onclick="switchMainTab('tab-album')"><span class="bn-icon">📸</span>回憶相簿</button>
+        <button type="button" class="more-btn" data-tab="tab-prep" onclick="switchMainTab('tab-prep')"><span class="bn-icon">🧳</span>出發準備</button>
       </div>
       <div class="more-row">
         <button type="button" class="more-action-btn" onclick="shareDay(currentDayIdx)">🔗 分享這一天</button>
@@ -4821,7 +5059,7 @@
 
   <script>
     // ==================== 底部功能列／搜尋面板／更多選單／天氣摺疊 ====================
-    const MORE_TABS = ["tab-safety", "tab-budget", "tab-bookings", "tab-kids", "tab-album"];
+    const MORE_TABS = ["tab-safety", "tab-budget", "tab-bookings", "tab-kids", "tab-album", "tab-prep"];
     window.updateBottomNav = function(tabId) {
       document.querySelectorAll(".bn-btn[data-tab], .more-btn[data-tab]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tabId);
