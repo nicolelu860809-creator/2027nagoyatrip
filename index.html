@@ -1515,6 +1515,60 @@
     }
     @media print { body { background: #fff; } .panel-card, .weather-bar { box-shadow: none; } }
 
+    /* 已訂未付欄位 */
+    .committed-box { background:var(--wheat-pale); border:2px dashed rgba(78,122,74,.6); border-radius:14px; padding:10px 12px; margin-bottom:12px; font-size:0.86rem; }
+    .committed-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
+    .committed-grid label { font-weight:700; font-size:0.82rem; display:flex; flex-direction:column; gap:3px; }
+    .committed-grid input { width:100%; padding:7px 9px; font-family:inherit; font-weight:700; }
+    /* 夜間模式：深綠森林夜色 */
+    html:has(body.night-mode) { background-color:#0E1F17; }
+    body.night-mode {
+      --paper:#12241B; --paper-2:#1B3327; --ink:#F3EAD3; --ink-soft:#D8CBAE;
+      --forest-deep:#B7DFAC; --forest:#8FCB84; --leaf:#8FBC7A; --leaf-pale:#24402F;
+      --sky:#8FC7E8; --sky-pale:#1E3A4A; --clay:#E8A184; --wheat:#E9C46A;
+      --wheat-pale:#463B20; --alert:#FF9A8A;
+      --bg-meadow:#12241B; --card-white:#1B3327;
+      --leaf-light:#2E4D38; --sky-blue:#8FC7E8; --sky-soft:#1E3A4A;
+      --catbus-amber:#E0A458; --kiki-terracotta:#E8A184; --konpeito-yellow:#8A6D2F;
+      --shadow-solid:0 6px 18px rgba(0,0,0,.45); --shadow-sm:0 3px 9px rgba(0,0,0,.4);
+      --stitch:1.5px dashed rgba(183,223,172,.5);
+      color:var(--ink); background-color:#12241B;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(233,196,106,.16) 0%, transparent 30%),
+        radial-gradient(circle at 85% 14%, rgba(127,184,216,.14) 0%, transparent 34%),
+        radial-gradient(circle at 55% 80%, rgba(143,188,122,.10) 0%, transparent 40%);
+    }
+    body.night-mode .panel-card, body.night-mode .weather-bar, body.night-mode .tm-card,
+    body.night-mode .today-hero-card, body.night-mode .budget-hero-box, body.night-mode .route-strip-card,
+    body.night-mode .photo-card, body.night-mode .modal-box, body.night-mode .bottom-sheet-box {
+      background:linear-gradient(175deg,#1E382B 0%,#172C21 100%) !important; color:var(--ink);
+      border-color:rgba(183,223,172,.4); box-shadow:var(--shadow-solid); }
+    body.night-mode .hero-compact { background:linear-gradient(180deg,#16324A 0%,#1B3A33 62%,#12241B 100%); border-color:rgba(183,223,172,.45); }
+    body.night-mode .hero-title-group h1 { color:#F3EAD3; text-shadow:none; }
+    body.night-mode details { background:rgba(27,51,39,.75); }
+    body.night-mode input, body.night-mode select, body.night-mode textarea {
+      background:#12241B !important; color:var(--ink) !important; border-color:rgba(183,223,172,.55) !important; }
+    body.night-mode .prep-check, body.night-mode .prep-rest, body.night-mode .mini-box,
+    body.night-mode .dash-kpi, body.night-mode .stat-box, body.night-mode .exp-item,
+    body.night-mode .wf-day, body.night-mode .tm-day-nav, body.night-mode .tm-day-chip,
+    body.night-mode .tm-mode-btn, body.night-mode .more-btn, body.night-mode .more-action-btn,
+    body.night-mode .committed-box, body.night-mode .kid-task-item, body.night-mode .cl-item {
+      background:#1B3327 !important; color:var(--ink) !important; border-color:rgba(183,223,172,.4) !important; }
+    body.night-mode .tm-big-btn.white { background:#24402F; color:var(--ink); }
+    body.night-mode .tm-preview { background:#463B20; color:var(--ink); }
+    body.night-mode a { color:#A9D8F0; }
+    body.night-mode .prep-rest a { color:#A9D8F0; }
+    body.night-mode .map-pill { background-color:#463B20; color:var(--ink); }
+    body.night-mode .map-btn { background-color:#1B3327; color:var(--ink); }
+    body.night-mode .book-btn.white { background:#24402F; color:var(--ink); }
+    body.night-mode .progress-wrap, body.night-mode .today-bar-track, body.night-mode .cat-bar-track {
+      background:#0E1F17 !important; border-color:rgba(183,223,172,.4) !important; }
+    body.night-mode .bottom-nav { background:linear-gradient(180deg,#1B3327,#0E1F17); border-top-color:#0A1710; }
+    body.night-mode .sheet-backdrop { background:rgba(0,0,0,.6); }
+    body.night-mode .search-hit { background:#463B20; }
+    body.night-mode [style*="color:#B3261E"], body.night-mode [style*="color: #B3261E"] { color:#FF9A8A !important; }
+    @media print { body.night-mode { background:#fff !important; color:#000 !important; } }
+
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1679,7 +1733,7 @@
     <div id="travelView" aria-label="旅行模式"></div>
     <script>
       // 先套用上次的旅行模式狀態，避免重新整理時閃一下完整版
-      try { if (localStorage.getItem("nagoya_2027_travel_mode") === "1") document.body.classList.add("travel-mode"); } catch (e) {}
+      try { if (localStorage.getItem("nagoya_2027_travel_mode") === "1") document.body.classList.add("travel-mode"); if (localStorage.getItem("nagoya_2027_night_mode") === "1") document.body.classList.add("night-mode"); } catch (e) {}
     </script>
 
 
@@ -1827,7 +1881,7 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
               <b>💾 個人資料安全儲存 ＆ JSON 備份／還原</b>
-              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均保存在您的裝置中，不會放入公開分享網址。<br/><b style="color:#B3261E;">⚠️ 資料只存在這台裝置：換手機、清除瀏覽器資料或遺失裝置都會遺失，請定期匯出 JSON 備份並存到雲端／電腦。</b><br/>備份涵蓋：記帳、訂房預約（含編號）、相簿、親子任務、行程打卡與模式、清單勾選、出發準備清單勾選、雪駕勾選、預算與匯率、保險速記、字體/身高/吉卜力場次/退稅確認日等偏好。不涵蓋：過敏卡（健康資料，請另行記錄）、天氣快取、旅行模式開關。備份檔含訂房編號等私人資料，請勿公開分享。</div>
+              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均保存在您的裝置中，不會放入公開分享網址。<br/><b style="color:#B3261E;">⚠️ 資料只存在這台裝置：換手機、清除瀏覽器資料或遺失裝置都會遺失，請定期匯出 JSON 備份並存到雲端／電腦。</b><br/>備份涵蓋：記帳、訂房預約（含編號）、相簿、親子任務、行程打卡與模式、清單勾選、出發準備清單勾選、雪駕勾選、預算與匯率、已訂未付金額、保險速記、字體/身高/吉卜力場次/退稅確認日等偏好。不涵蓋：過敏卡（健康資料，請另行記錄）、天氣快取、旅行模式開關。備份檔含訂房編號等私人資料，請勿公開分享。</div>
               <details class="booking-todo-fields" style="margin-top:8px;"><summary>✈️ 出發前離線實測清單（飛航模式）</summary><div style="margin-top:4px;">1. 連上網路開啟手帳一次（讓離線版更新到最新），重新整理確認內容正常。<br/>2. 開啟飛航模式，完全關閉瀏覽器後重新開啟手帳，確認行程、住宿、電話看得到。<br/>3. 切換旅行模式與各分頁，確認搜尋與記帳可用（地圖導航與天氣需網路，離線時無法開啟）。<br/>4. 匯出 JSON 備份存到雲端與另一支手機，並在另一支手機匯入測試一次。<br/>5. 列印小冊子也開啟一次，確認離線可看。</div></details></div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button type="button" class="book-btn" onclick="exportFullJsonBackup()">📥 匯出 JSON 備份</button>
@@ -2027,6 +2081,22 @@
             <div class="stat-box" style="background:#FFF4D2;"><small>🇯🇵 折合日圓／免稅</small><b id="bJpyVal">¥0</b></div>
           </div>
           <div style="font-size:0.8rem; font-weight:700; margin-top:8px;">📌 剩餘金額未扣除已訂未付的住宿／租車／票券，實際可用較少。ETC／過路費預估約 ¥14,500～¥16,200（明細見車機速查卡），尚未計入已花費，記帳時請選「🛣️ ETC過路費」分類。</div>
+        </div>
+
+        <div class="committed-box" id="committedBox">
+          <b>🧾 已訂未付（實際金額，NT$）</b>
+          <div style="font-size:0.8rem; margin-top:3px;">訂好後把實際金額填進來，會自動從剩餘預算扣除，算出真正可用餘額。<b>已付款並已記進下方支出紀錄的不要再填</b>（付款記帳後把這裡清掉），避免重複扣除。日圓金額請先用上方匯率換算成台幣再填。</div>
+          <div class="committed-grid">
+            <label>🏨 住宿（已訂未付）<input type="number" id="committedStay" min="0" step="1" inputmode="decimal" placeholder="0" /></label>
+            <label>🚗 租車（已訂未付）<input type="number" id="committedCar" min="0" step="1" inputmode="decimal" placeholder="0" /></label>
+            <label>🎟️ 門票（已訂未付）<input type="number" id="committedTickets" min="0" step="1" inputmode="decimal" placeholder="0" /></label>
+            <label>🧺 其他（已訂未付）<input type="number" id="committedOther" min="0" step="1" inputmode="decimal" placeholder="0" /></label>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px 14px; font-weight:900;">
+            <span>已訂未付合計：<span id="committedTotalVal">NT$0</span></span>
+            <span>💎 真正可用餘額：<span id="trueRemainVal">NT$0</span></span>
+          </div>
+          <div style="font-size:0.78rem; margin-top:3px;">計算方式：真正可用餘額 ＝ 總預算 − 已花費（支出紀錄）− 已訂未付合計。</div>
         </div>
 
         <div class="chart-box">
@@ -2299,8 +2369,69 @@
           <div id="prepRestaurantList"></div>
         </details>
 
+
+        <details class="booking-todo-fields prep-sec" id="prep-kid-limits">
+          <summary>🧒 5. 小孩身高／年齡限制（樂高樂園・吉卜力公園）</summary>
+          <div class="prep-note" style="margin-top:6px;">查證 2026-12-11，官方資料。寶貝 4 歲、身高請自行對照門檻（出發前量一次，樂園現場可領身高手環）。陪同者定義：16 歲以上＋身高 130cm 以上。</div>
+          <div class="prep-group-title">🎡 LEGOLAND Japan（兒童票 3～18 歲，4 歲需購票；12 歲以下須 16 歲以上陪同入園）</div>
+          <div class="prep-rest">
+            <b>無最低身高（未滿指定身高需陪同）</b>：潛水艇探險、ロスト・キングダム（&lt;130cm 陪同）、コースト・ガード（&lt;125）、スプラッシュ・バトル（&lt;120）、旋轉木馬ブリック・パーティ（&lt;110）、工廠導覽・觀景塔・デュプロ小火車・忍者秀・4D 電影（&lt;100）。<br/>
+            <b>80cm 起</b>：シティ・エアポート（&lt;100 陪同）。<br/>
+            <b>90cm 起</b>：小型雲霄飛車ドラゴン・アプレンティス、カーゴ・エース、アンカー・アウェイ（&lt;105 陪同）；レスキュー・アカデミー（&lt;110）；マーリン・フライング・マシーン（&lt;120）；カイ・スカイ・マスター（&lt;125）；イマジネーション・セレブレーション（&lt;100）；ビートル・バウンス（<b>不可陪同乘坐</b>）。<br/>
+            <b>100cm 起</b>：キャット・クラウド・バスターズ、マーリン・チャレンジ、スクイッド・サーファー（&lt;120 陪同）。<br/>
+            <b>105cm 起</b>：雲霄飛車ザ・ドラゴン（&lt;120 陪同）；ロイド・スピン術・スピナー（另需 4 歲以上，&lt;110 陪同）。<b>125cm 起</b>：フライング・ニンジャゴー。<br/>
+            <b>年齡制</b>：ジュニア・ドライビング・スクール 3～5 歲可玩（自行駕駛）；ドライビング・スクール 6～13 歲，4 歲不能玩。滑水道 102cm 起（冬季多半不開放）。<br/>
+            <b>無身高限制</b>：デュプロ・プレイ、ミニランド、キャスタウェイ・キャンプ、ビルド・ア・ボート、各種工作坊（部分需預約）等。<br/>
+            <b>推車</b>：可自備入園；園內租借 ¥1,000（1 個月～4 歲且 18kg 以下，Corner Shop）；拖車型推車禁止。停放點官方未列一覽，依現場指示。<br/>
+            <b>哺乳/尿布</b>：デュプロ ベビーケア（レゴ・シティ「ブリック・ハウス・バーガー」旁，免費：哺乳室、尿布台、調乳溫水、尿布販賣機）；工廠區置物櫃室另有 3 間哺乳室；各廁所有尿布台。<br/>
+            <b>餐飲</b>：多間餐廳備食物剪刀與低過敏原菜單（ブリック・ハウス・バーガー、チキン・ダイナー、ナイト・テーブル、彩 和食）；一般兒童餐現行價格官方未查到，現場看菜單。外食原則禁止，副食品與過敏便當可攜入。<br/>
+            來源：<a href="https://www.legoland.jp/resort-guide/service/terms-of-use/restrictions/" target="_blank" rel="noopener">設施限制表</a>、<a href="https://www.legoland.jp/resort-guide/service/info/" target="_blank" rel="noopener">便利服務</a>、<a href="https://www.legoland.jp/operation/info/faq/faq-park/" target="_blank" rel="noopener">樂園 FAQ</a>
+          </div>
+          <div class="prep-group-title">🌿 吉卜力公園（兒童票 4 歲～小學生，3 歲以下免費；未就學須保護者陪同）</div>
+          <div class="prep-rest">
+            <b>12 歲以下兒童限定</b>：大倉庫「ネコバスルーム」貓巴士、「子どもの街」、どんどこ森「どんどこ堂」（大人陪同入內細則官方未載，依現場指示）。<br/>
+            <b>魔女之谷付費設施</b>：旋轉木馬、飛行機器另行收費；2024 年官方資料載 3～12 歲 ¥500、未滿 120cm 飛行機器須 13 歲以上陪同，入園前再確認現行規定。<br/>
+            <b>推車</b>：公園內移動可用，進各園區建築前放推車停放處（建築內不可攜入推車與雨傘），建議帶背帶。租借在愛・地球博記念公園北口/西口案内所（價格官方未載）。<br/>
+            <b>哺乳/尿布</b>：各園區有尿布更換空間；大倉庫與魔女之谷有哺乳室。<br/>
+            <b>再入場</b>：一般票只有魔女之谷可再入場；大さんぽ券プレミアム各園區可再入場（大倉庫限 15:00 後）。安排午睡/哺乳前先確認票種，離開大倉庫就回不去（一般票）。<br/>
+            來源：<a href="https://ghibli-park.jp/ticket/" target="_blank" rel="noopener">票券頁</a>、<a href="https://ghibli-park.jp/guide/" target="_blank" rel="noopener">利用指南</a>、<a href="https://ghibli-park.jp/faq/" target="_blank" rel="noopener">FAQ</a>
+          </div>
+        </details>
+
+        <details class="booking-todo-fields prep-sec" id="prep-rest-stops">
+          <summary>🛣️ 6. 沿途休息站／加油／停車備案（依天數）</summary>
+          <div class="prep-note" style="margin-top:6px;">查證 2026-12-11，官方來源優先。原則：油量半箱以上、進山前加滿、每 1–1.5 小時停一次。雪天即時路況：<a href="https://www.c-ihighway.jp/" target="_blank" rel="noopener">iHighway 中日本</a>、<a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">JARTIC</a>；雪胎＋攜帶雪鏈，遇チェーン規制未裝鏈可能禁行；大雪時高速與平行國道可能同時封閉，車內備水、食物、毛毯、行動電源。</div>
+          <div class="prep-group-title">D2 機場 → 名古屋（經 LEGOLAND）</div>
+          <div class="prep-rest">休息：<a href="https://www.google.com/maps/search/?api=1&query=阿久比PA+上り" target="_blank" rel="noopener">阿久比 PA 上り</a>（尿布台、FamilyMart 24h、無加油）、<a href="https://www.google.com/maps/search/?api=1&query=大府PA+上り" target="_blank" rel="noopener">大府 PA 上り</a>（尿布台、食堂至 20:00、無加油）。<br/>停車：LEGOLAND 無專用場，用<a href="https://www.google.com/maps/search/?api=1&query=名古屋市営金城ふ頭駐車場" target="_blank" rel="noopener">金城ふ頭駐車場</a>（5,010 台、24h；平日上限 ¥1,500、假日 ¥2,000，3F 天橋直通）。名古屋城：正門前/二の丸東停車場每 30 分 ¥250，滿了改搭地下鐵名城線。</div>
+          <div class="prep-group-title">D4 名古屋 → 郡上八幡 → 高山</div>
+          <div class="prep-rest">休息/加油：<a href="https://www.google.com/maps/search/?api=1&query=長良川SA+下り" target="_blank" rel="noopener">長良川 SA 下り</a>（育嬰室齊全；加油 06:00–22:00 <b>非 24h</b>）→ <a href="https://www.google.com/maps/search/?api=1&query=ひるがの高原SA+下り" target="_blank" rel="noopener">ひるがの高原 SA 下り</a>（<b>加油 24h</b>、FamilyMart 24h，進高山前在此加滿）。下高速備案：道の駅 古今伝授の里やまと（廁所 24h、授乳室）。<br/>停車：郡上八幡城下町プラザ 1 次 ¥520（部分資料 ¥550，待確認）；高山老街用市営神明駐車場（30 分 ¥150、夜間 1 小時 ¥50），滿車看<a href="http://parking.takayama.gifu.jp/?group=01" target="_blank" rel="noopener">市營停車場即時滿空</a>（共 10 處）。</div>
+          <div class="prep-group-title">D5 高山 ↔ 白川鄉</div>
+          <div class="prep-rest">休息：<a href="https://www.google.com/maps/search/?api=1&query=道の駅+桜の郷荘川" target="_blank" rel="noopener">道の駅 桜の郷荘川</a>（停車場融雪、廁所 24h、冬季賣店 09:00–16:00）；飛騨白川 PA 只有廁所販賣機。高速上幾乎沒加油點，<b>出發前在高山市區加滿</b>。<br/>停車：<a href="https://www.google.com/maps/search/?api=1&query=村営せせらぎ公園駐車場+白川郷" target="_blank" rel="noopener">村営せせらぎ公園駐車場</a> ¥2,000/次（08:00–17:00、最後入庫 16:30、不可預約）；滿車由係員引導至みだしま公園/寺尾臨時駐車場（同 ¥2,000）。點燈日運用不同，出發前確認；勿停私人招攬停車場。</div>
+          <div class="prep-group-title">D6 高山 → 下呂（國道 41 號）</div>
+          <div class="prep-rest">休息：<a href="https://www.google.com/maps/search/?api=1&query=道の駅+飛騨街道なぎさ" target="_blank" rel="noopener">道の駅 飛騨街道なぎさ</a>（冬季 08:30–17:00、廁所 24h、無加油）。加油在高山或下呂市區解決。<br/>停車：水明館住客停飯店即可；溫泉街市營第 1/第 3 駐車場每 20 分 ¥100、上限 ¥1,500/日；合掌村周邊免費但有坡道，雪天帶小孩評估。</div>
+          <div class="prep-group-title">D7 下呂 → 名古屋</div>
+          <div class="prep-rest">休息：<a href="https://www.google.com/maps/search/?api=1&query=道の駅+美濃白川ピアチェーレ" target="_blank" rel="noopener">道の駅 美濃白川</a>（賣店 09:00–17:00、外部廁所 24h、無加油）；若走東海北陸道，<a href="https://www.google.com/maps/search/?api=1&query=関SA+上り" target="_blank" rel="noopener">関 SA 上り</a>育嬰室 24h、加油 24h。注意美濃加茂 SA 由美濃加茂 IC 上高速者無法利用，別排入計畫。</div>
+          <div class="prep-group-title">D8 名古屋 → 常滑 → 機場</div>
+          <div class="prep-rest">休息：<a href="https://www.google.com/maps/search/?api=1&query=大府PA+下り" target="_blank" rel="noopener">大府 PA 下り</a>（育嬰室完備、FamilyMart 24h、無加油）。<br/>停車：イオンモール常滑 3 小時免費（之後 30 分 ¥300，購物滿 ¥2,000 再加 2 小時）；Flight of Dreams 用機場 P3（步行 2 分，1 小時內免費、之後 ¥400/時、上限 ¥1,800，多客期較高出發前確認），滿車用 P1/P2/P4 或停 AEON 搭名鉄一站。還車前加油注意機場島加油站 17:30 關門（見訂房查證）。<br/>吉卜力公園停車（D3）：愛・地球博記念公園停車場平日 ¥500/次、假日 ¥1,000/次（1.5 小時內免費）；假日北 1/西易滿，官方推薦較空的東駐車場。</div>
+          <div class="prep-note">來源：<a href="https://sapa.c-nexco.co.jp/guide/baby/" target="_blank" rel="noopener">NEXCO 育嬰設備表</a>、<a href="https://www.vill.shirakawa.lg.jp/1157.htm" target="_blank" rel="noopener">白川村役場停車場</a>、<a href="https://kinjo-p.jp/" target="_blank" rel="noopener">金城ふ頭駐車場</a>、<a href="https://www.centrair.jp/access/parking/index.html" target="_blank" rel="noopener">中部機場停車場</a>等，2026-12-11 查證；營業時間與費率出發前再確認。</div>
+        </details>
+
+        <details class="booking-todo-fields prep-sec" id="prep-onsen">
+          <summary>♨️ 7. 溫泉親子規則（下呂・水明館）</summary>
+          <div class="prep-note" style="margin-top:6px;">查證 2026-12-11，水明館官網與官方 FAQ。</div>
+          <div class="prep-rest">
+            <b>大浴場</b>：山水閣、飛泉閣（展望大浴場 24h）、臨川閣共 3 處，住任一館皆可用，男女分開無混浴。<b>男孩 5 歲以下可跟母親進女湯</b>（官方 FAQ）；女童跟父親進男湯的年齡官方未載，待向飯店確認。<b>禁止穿泳衣入浴</b>；尿布/游泳尿布可否官方未載，待確認。浴場有嬰兒椅，脫衣場多有嬰兒床；泉質滑溜注意腳下。<br/>
+            <b>貸切風呂</b>：2 間（七里の湯檜木風呂較適合帶小孩、織部の湯陶器風呂，臨川閣 4 階），60 分鐘 ¥3,300、10:00–21:00，電話 0576-25-2800 或 Email 預約，櫃台領鑰匙。<b>定員官方未載，2 大 1 小可否同用訂房時務必確認。</b><br/>
+            <b>兒童餐食</b>：幼児（餐食＋被褥）大人費 50%，晚餐兒童餐盤；僅餐食早＋晚 ¥5,500、僅早 ¥2,750；僅被褥 ¥3,300。過敏請 3 天前聯絡。餐廳兒童椅官方未載，待確認。<br/>
+            <b>兒童浴衣</b>：60～130cm（另一 FAQ 載至 145cm，待確認），同床共睡小孩 ¥550（或 ¥500，待確認）；有兒童拖鞋。<br/>
+            <b>刺青</b>：大浴場與泳池禁止刺青（含貼紙/彩繪），官方建議改用貸切風呂。<br/>
+            <b>其他</b>：遊戲角落 9:00–21:00（17:00 後未滿 16 歲需陪同）；室內溫泉泳池住客大人 ¥1,000、小孩 ¥500，5 歲以下須陪同，水深 110～125cm 對 4 歲偏深，戶外兒童池僅夏季；尿布桶免費出借（數量有限需預約）、飛泉閣 1 階多目的廁所有尿布台；<b>無推車出借</b>，哺乳室官方未載。<br/>
+            來源：<a href="https://www.suimeikan.co.jp/hotspring/" target="_blank" rel="noopener">水明館溫泉頁</a>、<a href="https://www.suimeikan.co.jp/hotspring/kashikiri.php" target="_blank" rel="noopener">貸切風呂</a>、<a href="https://suimeikan-jp.custhelp.com/app/answers/list/c/113/page/0" target="_blank" rel="noopener">官方 FAQ</a>
+          </div>
+        </details>
+
         <details class="booking-todo-fields prep-sec" id="prep-share">
-          <summary>👨‍👩‍👧 5. 分享給家人（跟先生同步）</summary>
+          <summary>👨‍👩‍👧 8. 分享給家人（跟先生同步）</summary>
           <div style="margin-top:6px;">
             手帳資料（勾選、記帳、訂房編號、相簿）只存在各自手機，不會自動同步。同步方式：<br/>
             1. 在你的手機按下方「匯出 JSON 備份」（檔名含日期）或「複製備份文字」，用 LINE 傳給先生。<br/>
@@ -3484,6 +3615,15 @@
     let expensesList = [];
     let totalBudgetTwd = parseFloat(localStorage.getItem(BUDGET_TOTAL_KEY)) || 150000;
     let jpyRate = parseFloat(localStorage.getItem(RATE_STORAGE_KEY)) || 0.215;
+    const COMMITTED_KEY = "nagoya_2027_committed_amounts_v1";
+    let committedAmounts = { stay: 0, car: 0, tickets: 0, other: 0 };
+    try { const _c = JSON.parse(localStorage.getItem(COMMITTED_KEY) || "null"); if (_c && typeof _c === "object") ["stay","car","tickets","other"].forEach(k => { const v = parseFloat(_c[k]); committedAmounts[k] = (!isNaN(v) && v > 0) ? v : 0; }); } catch (e) {}
+    function committedTotal() { return ["stay","car","tickets","other"].reduce((a,k) => a + (committedAmounts[k] || 0), 0); }
+    function saveCommitted() { try { localStorage.setItem(COMMITTED_KEY, JSON.stringify(committedAmounts)); } catch (e) {} }
+    function syncCommittedInputs() {
+      const map = { stay: "committedStay", car: "committedCar", tickets: "committedTickets", other: "committedOther" };
+      Object.keys(map).forEach(k => { const el = document.getElementById(map[k]); if (el) el.value = committedAmounts[k] ? committedAmounts[k] : ""; });
+    }
 
     function loadExpenses() {
       try {
@@ -3619,8 +3759,14 @@
       document.getElementById("budgetProgressBar").style.width = Math.min(100, usedPct) + "%";
       document.getElementById("budgetProgressBar").style.backgroundColor = usedPct > 100 ? "var(--kiki-terracotta)" : "var(--forest)";
 
-      document.getElementById("dashBudgetRemain").textContent = (remainTwd >= 0 ? "剩餘 NT$" : "超支 NT$") + Math.abs(Math.round(remainTwd)).toLocaleString();
-      document.getElementById("dashBudgetSub").textContent = `總預算 NT$${Math.round(totalBudgetTwd).toLocaleString()}｜已花 NT$${Math.round(totalSpentTwd).toLocaleString()}｜剩餘未扣已訂未付`;
+      const committedTwd = committedTotal();
+      const trueRemainTwd = remainTwd - committedTwd;
+      const ctEl = document.getElementById("committedTotalVal"); if (ctEl) ctEl.textContent = "NT$" + Math.round(committedTwd).toLocaleString();
+      const trEl = document.getElementById("trueRemainVal"); if (trEl) trEl.textContent = (trueRemainTwd >= 0 ? "NT$" : "-NT$") + Math.abs(Math.round(trueRemainTwd)).toLocaleString();
+      document.getElementById("dashBudgetRemain").textContent = (trueRemainTwd >= 0 ? "剩餘 NT$" : "超支 NT$") + Math.abs(Math.round(trueRemainTwd)).toLocaleString();
+      document.getElementById("dashBudgetSub").textContent = committedTwd > 0
+        ? `總預算 NT$${Math.round(totalBudgetTwd).toLocaleString()}｜已花 NT$${Math.round(totalSpentTwd).toLocaleString()}｜已訂未付 NT$${Math.round(committedTwd).toLocaleString()}（真正可用餘額）`
+        : `總預算 NT$${Math.round(totalBudgetTwd).toLocaleString()}｜已花 NT$${Math.round(totalSpentTwd).toLocaleString()}｜剩餘未扣已訂未付`;
 
       renderBudgetChart(catTotalsTwd, totalSpentTwd);
 
@@ -3708,6 +3854,12 @@
       }
     });
 
+    [["stay","committedStay"],["car","committedCar"],["tickets","committedTickets"],["other","committedOther"]].forEach(([k,id]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", () => { const v = parseFloat(el.value); committedAmounts[k] = (!isNaN(v) && v > 0) ? v : 0; saveCommitted(); renderExpenses(); });
+    });
+    syncCommittedInputs();
     loadExpenses();
     renderExpenses();
 
@@ -4650,7 +4802,8 @@
             kidHeight: localStorage.getItem("nagoya_2027_kid_height") || "",
             ghibliSlot: localStorage.getItem("nagoya_2027_ghibli_slot") || ""
           },
-          prepChecks: (typeof prepChecksState !== "undefined" ? prepChecksState : {})
+          prepChecks: (typeof prepChecksState !== "undefined" ? prepChecksState : {}),
+          committedAmounts: (typeof committedAmounts !== "undefined" ? committedAmounts : {})
         }
       };
     }
@@ -4701,6 +4854,7 @@
           if (Array.isArray(d.photoAlbum)) { photoAlbum = d.photoAlbum; saveAlbum(); }
           if (d.checklistsState && typeof d.checklistsState === "object") { checklistsState = d.checklistsState; saveChecklists(); }
           if (d.prepChecks && typeof d.prepChecks === "object") { prepChecksState = d.prepChecks; savePrepChecks(); }
+          if (d.committedAmounts && typeof d.committedAmounts === "object") { ["stay","car","tickets","other"].forEach(k => { const v = parseFloat(d.committedAmounts[k]); committedAmounts[k] = (!isNaN(v) && v > 0) ? v : 0; }); saveCommitted(); syncCommittedInputs(); }
           if (d.insuranceNote && typeof d.insuranceNote === "object") { if (document.getElementById("insRentalPhone")) document.getElementById("insRentalPhone").value = d.insuranceNote.rentalPhone || ""; if (document.getElementById("insPolicyNo")) document.getElementById("insPolicyNo").value = d.insuranceNote.policyNo || ""; saveInsuranceNote(); }
 
           if (d.uiPrefs && typeof d.uiPrefs === "object") {
@@ -4926,6 +5080,9 @@
        ["prep-docs","證件 租車文件 駕照 日文譯本 國際駕照 護照 Visit Japan Web 保險 信用卡 兒童座椅"],
        ["prep-pack","行李清單 雪地 衣物 藥品 車上用品 伴手禮"],
        ["prep-restaurants","餐廳 晚餐 備案 兒童椅 兒童餐 あさくま 若鯱家 まるは食堂 木曽路 味の与平 丸明 水明館 下呂松葉 モンマルトル"],
+       ["prep-kid-limits","小孩身高 年齡限制 樂高樂園 LEGOLAND 吉卜力 兒童票 推車 哺乳室 尿布台 陪同"],
+       ["prep-rest-stops","休息站 加油 停車 SA PA 道の駅 ひるがの高原 長良川 白川鄉停車場 金城ふ頭 雪鏈管制 路況"],
+       ["prep-onsen","溫泉 水明館 下呂 貸切風呂 家庭風呂 兒童浴衣 刺青 混浴 泳衣"],
        ["prep-share","分享給家人 先生 同步 備份 匯出 匯入 列印小冊子"]].forEach(([id, text]) => {
         items.push({ kind: "prep", id, label: "出發準備｜" + text.split(" ")[0], text });
       });
@@ -5037,6 +5194,9 @@
         <button type="button" class="more-action-btn" onclick="shareDay(currentDayIdx)">🔗 分享這一天</button>
         <button type="button" class="more-action-btn" onclick="goBackupCenter()">💾 備份／還原</button>
       </div>
+      <div class="more-row">
+        <button type="button" class="more-action-btn" id="nightModeBtn" aria-pressed="false" onclick="toggleNightMode()">🌙 夜間模式</button>
+      </div>
       <div class="font-size-bar" aria-label="字體大小">
       <span>字體：</span>
       <button type="button" class="font-size-btn" id="fontSizeNormalBtn" onclick="setFontSize('normal')">標準</button>
@@ -5131,6 +5291,17 @@
       const active = document.querySelector(".tab-pane.active");
       if (active) updateBottomNav(active.id);
     })();
+
+    // ==================== 夜間模式 ====================
+    const NIGHT_MODE_KEY = "nagoya_2027_night_mode";
+    window.setNightMode = function(on) {
+      document.body.classList.toggle("night-mode", !!on);
+      try { localStorage.setItem(NIGHT_MODE_KEY, on ? "1" : "0"); } catch (e) {}
+      const btn = document.getElementById("nightModeBtn");
+      if (btn) { btn.textContent = on ? "☀️ 日間模式" : "🌙 夜間模式"; btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.classList.toggle("active", !!on); }
+    };
+    window.toggleNightMode = function() { setNightMode(!document.body.classList.contains("night-mode")); };
+    try { setNightMode(localStorage.getItem(NIGHT_MODE_KEY) === "1"); } catch (e) { setNightMode(false); }
   </script>
 </body>
 </html>

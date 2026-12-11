@@ -1,5 +1,5 @@
 // 名古屋手帳離線版 service worker（network-first，更新不被舊 cache 卡住）
-const CACHE_NAME = "nagoya-2027-handbook-v6";
+const CACHE_NAME = "nagoya-2027-handbook-v7";
 const CORE_ASSETS = ["./", "./index.html", "./printable_workbook.html"];
 
 self.addEventListener("install", event => {
