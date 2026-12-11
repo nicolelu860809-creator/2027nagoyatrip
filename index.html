@@ -1199,6 +1199,15 @@
     .booking-verify-note { margin-top:6px; border:2px dashed #B3261E; background:#FFF8E7; border-radius:10px; padding:6px 10px; font-size:0.82rem; font-weight:700; }
     .booking-todo-fields { margin-top:6px; font-size:0.78rem; background:#FFF; border:1.5px dashed var(--ink); border-radius:8px; padding:5px 9px; }
     .booking-todo-fields summary { cursor:pointer; font-weight:700; }
+    .booking-todo-fields a { color:#1D5C99; word-break:break-all; }
+    .search-bar { display:flex; gap:6px; margin:10px 2px 0; }
+    .search-bar input { flex:1; min-height:44px; border:2.5px solid var(--ink); border-radius:12px; padding:8px 12px; font-family:inherit; font-size:1rem; background:var(--card-white); color:var(--ink); }
+    .search-results { margin:8px 2px 0; display:none; }
+    .search-results.open { display:block; }
+    .search-result-item { display:block; width:100%; text-align:left; background:var(--card-white); border:2px solid var(--ink); border-radius:10px; padding:8px 12px; margin-bottom:6px; font-family:inherit; font-size:0.92rem; font-weight:700; cursor:pointer; color:var(--ink); }
+    .search-hit { outline:4px solid #E9AA53 !important; outline-offset:2px; }
+    .attraction-hours { font-size:0.86rem; line-height:1.6; }
+    .attraction-hours a { color:#1D5C99; word-break:break-all; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -1355,7 +1364,7 @@
           <h1>🌲 2027 名古屋親子自駕 9 日遊</h1>
           <div class="hero-sub-row">
             <span class="hero-sub-pill">2/24(三)–3/4(四)｜2大1小(4y)｜2WD＋雪胎自駕手帳</span>
-            <span class="offline-badge" id="offlineStatusBadge">📴 離線快取就緒</span>
+            <span class="offline-badge" id="offlineStatusBadge">📴 離線版準備中</span>
           </div>
         </div>
 
@@ -1511,6 +1520,13 @@
       <button type="button" class="font-size-btn" id="fontSizeLargeBtn" onclick="setFontSize('large')">大</button>
     </div>
 
+    <!-- 站內搜尋 -->
+    <div class="search-bar" role="search">
+      <input type="search" id="siteSearchInput" placeholder="🔍 搜尋手帳：例如 停車、溫泉、吉卜力、早餐" aria-label="站內搜尋" onkeydown="if(event.key==='Enter')runSiteSearch()" />
+      <button type="button" class="travel-mode-toggle" style="min-height:44px; font-size:0.95rem;" onclick="runSiteSearch()">搜尋</button>
+    </div>
+    <div class="search-results" id="siteSearchResults" aria-live="polite"></div>
+
     <!-- 3. 黏性 7 大功能主分頁導覽列 -->
     <div class="main-tabs-sticky">
       <div class="main-tabs" role="tablist">
@@ -1639,8 +1655,8 @@
           <div class="mini-box">
             <h4>✈️ 航班與 6 段住宿路線</h4>
             <div style="font-size:0.84rem;">
-              • <strong>去程 2/24</strong>：JAL JL8670 TPE 15:50 ➔ NGO 19:25<br/>
-              • <strong>回程 3/4</strong>：JAL JL8670 NGO 12:05 ➔ TPE 14:40<br/>
+              • <strong>去程 2/24</strong>：JAL JL8670 TPE ➔ NGO（時間見訂位紀錄）<br/>
+              • <strong>回程 3/4</strong>：JAL JL8670 NGO ➔ TPE（時間見訂位紀錄）<br/>
               • <strong>住宿</strong>：中部機場(1晚) ➔ 名古屋東急(2晚) ➔ 高山 HOTEL WOOD(2晚) ➔ 下呂水明館(1晚) ➔ 名古屋東急(1晚) ➔ 中部機場(1晚)<br/>
               <span style="color:#B3261E; font-weight:900;">⚠ 待核對：去回程航班號相同（皆為 JL8670），請核對訂位紀錄</span>
             </div>
@@ -1665,8 +1681,8 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
               <b>💾 個人資料安全儲存 ＆ JSON 備份／還原</b>
-              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均保存在您的裝置中，不會放入公開分享網址。<br/><b style="color:#B3261E;">⚠️ 資料只存在這台裝置：換手機、清除瀏覽器資料或遺失裝置都會遺失，請定期匯出 JSON 備份並存到雲端／電腦。</b></div>
-            </div>
+              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均保存在您的裝置中，不會放入公開分享網址。<br/><b style="color:#B3261E;">⚠️ 資料只存在這台裝置：換手機、清除瀏覽器資料或遺失裝置都會遺失，請定期匯出 JSON 備份並存到雲端／電腦。</b><br/>備份涵蓋：記帳、訂房預約（含編號）、相簿、親子任務、行程打卡與模式、清單勾選、雪駕勾選、預算與匯率、保險速記、字體/身高/吉卜力場次/退稅確認日等偏好。不涵蓋：過敏卡（健康資料，請另行記錄）、天氣快取、旅行模式開關。備份檔含訂房編號等私人資料，請勿公開分享。</div>
+              <details class="booking-todo-fields" style="margin-top:8px;"><summary>✈️ 出發前離線實測清單（飛航模式）</summary><div style="margin-top:4px;">1. 連上網路開啟手帳一次（讓離線版更新到最新），重新整理確認內容正常。<br/>2. 開啟飛航模式，完全關閉瀏覽器後重新開啟手帳，確認行程、住宿、電話看得到。<br/>3. 切換旅行模式與各分頁，確認搜尋與記帳可用（地圖導航與天氣需網路，離線時無法開啟）。<br/>4. 匯出 JSON 備份存到雲端與另一支手機，並在另一支手機匯入測試一次。<br/>5. 列印小冊子也開啟一次，確認離線可看。</div></details></div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button type="button" class="book-btn" onclick="exportFullJsonBackup()">📥 匯出 JSON 備份</button>
               <label class="book-btn white" style="display:inline-flex; align-items:center; cursor:pointer;">
@@ -1698,6 +1714,24 @@
         </div>
 
         <div id="dayContent"></div>
+
+        <details class="booking-todo-fields attraction-hours" style="margin-top:14px;">
+          <summary>🕐 景點營業時間查證（2026-12-11 官方來源；2027/2-3 班表未公布者為常規時間，出發前再確認）</summary>
+          <div style="margin-top:6px;">
+            • <b>LEGOLAND Japan（D2 2/25）</b>：平日多為 10:00–17:00、假日 10:00–18:00，無固定定休（維護休園另公告）；當日時間出發前看官方日曆。 <a href="https://www.legoland.jp/operation/info/opening-hours/operation-hours-legoland-japan/" target="_blank" rel="noopener noreferrer">官方日曆</a><br/>
+            • <b>吉卜力公園（D3 2/26）</b>：平日 10:00–17:00、假日 09:00–17:00，週二休園（假日順延）；大倉庫指定時刻起 1 小時內全員入場、其他區域 16:30 前入場；Standard 僅魔女之谷可再入場。 <a href="https://ghibli-park.jp/calendar/" target="_blank" rel="noopener noreferrer">官方日曆</a><br/>
+            • <b>名古屋城（備案）</b>：09:00–16:30，最後入城 16:00，12/29–1/1 休；天守閣目前不可入場。 <a href="https://www.nagoyajo.city.nagoya.jp/info/" target="_blank" rel="noopener noreferrer">官方</a><br/>
+            • <b>郡上八幡（D4）</b>：郡上八幡城 2 月 09:00–16:30（最後入場 16:15）；食品模型工房本店 10:00–16:00、體驗至 15:00、週二休；博覽館 09:30–17:00、最後入場 16:30。 <a href="https://hachiman-castle.com/guide/" target="_blank" rel="noopener noreferrer">城官方</a> <a href="https://iwasakimokei.com/info/" target="_blank" rel="noopener noreferrer">工房官方</a> <a href="https://hakurankan.com/guide" target="_blank" rel="noopener noreferrer">博覽館官方</a><br/>
+            • <b>宮川朝市（D5）</b>：冬季 08:00–11:30 或 12:00（官方兩處不一致，手帳 08:30–09:30 不受影響），每日舉行、大雪出店少。 <a href="https://www.asaichi.net/information/" target="_blank" rel="noopener noreferrer">官方</a><br/>
+            • <b>高山三町筋老街</b>：開放街區無統一營業時間，各店不同，傍晚購物餐飲逐店確認。<br/>
+            • <b>白川鄉（D5）</b>：村營停車場 08:00–17:00、最後入庫 16:30、普通車 ¥2,000；展望台接駁 09:00–15:40 每 20 分一班（12 時台停駛，雪天可能停駛，展望台停車場關閉勿自駕上山）；合掌造民家園 2 月 09:00–16:00、最後入場 15:40、冬季週四休；和田家 09:00–17:00 不定休。 <a href="https://shirakawa-go.gr.jp/access/" target="_blank" rel="noopener noreferrer">觀光協會</a> <a href="https://www.shirakawago-minkaen.jp/guideline" target="_blank" rel="noopener noreferrer">民家園官方</a><br/>
+            • <b>下呂溫泉（D6）</b>：水明館入住 14:00–22:00、退房 11:00；室內泳池 09:00–21:30（最後受理 21:00）；浴場清掃注意：3/1 男湯下留之湯至 17:00 不可用、3/2 上午展望大浴場不可用。下呂布丁 10:00–17:00 週三休；ゆあみ屋冬季至 18:30、公休看官方 Instagram；鷺之足湯 24 小時免費。 <a href="https://www.suimeikan.co.jp/facilities/" target="_blank" rel="noopener noreferrer">水明館官方</a> <a href="https://www.suimeikan.co.jp/hotspring/cleaningschedule.php" target="_blank" rel="noopener noreferrer">清掃表</a><br/>
+            • <b>AEON Mall 長久手（D3 雨備）</b>：專門店 10:00–21:00、餐廳街 11:00–22:00，年中無休。 <a href="https://nagakute.aeonmall.jp/guide/hours" target="_blank" rel="noopener noreferrer">官方</a><br/>
+            • <b>三井 Outlet 長島（D8）</b>：商店 10:00–20:00、美食廣場平日 11:00–21:00，不定休，3/3 是否休館出發前再確認。 <a href="https://mitsui-shopping-park.com/mop/nagashima/hour/" target="_blank" rel="noopener noreferrer">官方</a><br/>
+            • <b>Flight of Dreams（D8）</b>：Flight Park 10:00–17:00、Seattle Terrace 10:00–18:30，年中無休；手帳原安排至 17:45 已修正，17:00 後僅餐飲區。 <a href="https://www.centrair.jp/flight-of-dreams/" target="_blank" rel="noopener noreferrer">官方</a><br/>
+            • <b>常滑 AEON（備案）</b>：專門店 10:00–21:00、餐廳街 11:00–22:00，年中無休。 <a href="https://tokoname.aeonmall.jp/guide/hours" target="_blank" rel="noopener noreferrer">官方</a>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -1977,7 +2011,7 @@
       <div class="panel-card">
         <div class="kids-banner">
           <div>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;"><h3 style="font-size:1.1rem;">🧒 4 歲小旅人勇者任務集點卡</h3><a href="printable_workbook.html" target="_blank" rel="noopener noreferrer" class="book-btn pink" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px; font-size:0.84rem;">🖨️ 開啟柔柔 A5 16頁著色集章小冊子（可列印）</a></div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;"><h3 style="font-size:1.1rem;">🧒 4 歲小旅人勇者任務集點卡</h3><a href="printable_workbook.html" target="_blank" rel="noopener noreferrer" class="book-btn pink" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px; font-size:0.84rem;">🖨️ 開啟寶貝 A5 16頁著色集章小冊子（可列印）</a></div>
             <div style="font-size:0.82rem; font-weight:700;" id="kidLevelTitle">🌱 目前稱號：森林小見習生</div>
           </div>
           <div style="text-align:right;">
@@ -2373,16 +2407,14 @@
     (function initOfflineCache() {
       const badge = document.getElementById("offlineStatusBadge");
       try {
-        if ("caches" in window && window.location.protocol.startsWith("http")) {
-          caches.open("nagoya-2027-ghibli-v8").then(cache => {
-            cache.add(window.location.href).catch(() => {});
-          });
+        if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+          navigator.serviceWorker.register("sw.js").then(reg => { reg.update().catch(() => {}); }).catch(() => {});
         }
       } catch (e) {}
       function updateNetStatus() {
         if (!badge) return;
         if (navigator.onLine) {
-          badge.textContent = "📴 離線快取已就緒";
+          badge.textContent = "📴 離線版已準備（出發前請飛航實測）";
           badge.style.backgroundColor = "var(--leaf-light)";
         } else {
           badge.textContent = "✈️ 離線模式瀏覽中";
@@ -2607,7 +2639,7 @@
     selectWeatherCity(0);
 
     // ==================== 倒數計時器 & 貓咪巴士音效 ====================
-    const targetDate = new Date("2027-02-24T15:50:00+08:00").getTime();
+    const targetDate = new Date("2027-02-24T00:00:00+08:00").getTime(); // 出發日倒數（不公開確切航班時間）
     function updateCountdown() {
       const diff = targetDate - Date.now();
       if (diff <= 0) return;
@@ -2733,15 +2765,15 @@
         modes: {
           orig: [
             { time: "13:20", tr: "桃園 T2 報到", must: false, title: `桃園機場 T2 報到＆兒童遊戲區放電`, desc: `提前 2.5 小時抵達 ${gm("桃園機場第二航廈", "臺灣桃園國際機場第二航廈")} 託運，帶 4 歲寶貝去管制區遊戲區放電。`, food: `🍽️ 機上享用提前預選的 JAL 兒童餐。` },
-            { time: "15:50 - 19:25", tr: "JAL JL8670", must: false, title: `直飛名古屋中部國際機場（NGO T1）`, desc: `降落 ${gm("中部國際機場 T1", "中部国際空港 第1ターミナル")}，入境後在 Visit Japan Web 開通「免稅 QR Code」。` },
+            { time: "去程航班", tr: "JAL JL8670", must: false, title: `直飛名古屋中部國際機場（NGO T1）`, desc: `降落 ${gm("中部國際機場 T1", "中部国際空港 第1ターミナル")}，入境後在 Visit Japan Web 開通「免稅 QR Code」。` },
             { time: "20:15", tr: "室內空橋步行", must: false, title: `入住中部機場酒店（Centrair Hotel）`, desc: `走室內空橋 3 分鐘直達 ${gm("中部機場酒店", "セントレアホテル")} 辦入住。`, food: `🍜 機場 4F 燈籠街：${gm("宮きしめん", "宮きしめん 中部国際空港店")} 寬烏龍麵＋ ${gm("世界の山ちゃん", "世界の山ちゃん 中部国際空港店")} 手羽先。` }
           ],
           rain: [
-            { time: "19:25 - 20:15", tr: "全室內空橋", must: false, title: `☔ 雨天動線：入境後全程有屋頂連通空橋進飯店`, desc: `不需拿出雨傘，直接推推車走室內空橋先將大行李寄放 ${gm("中部機場酒店", "セントレアホテル")} 房間。` },
+            { time: "抵達後", tr: "全室內空橋", must: false, title: `☔ 雨天動線：入境後全程有屋頂連通空橋進飯店`, desc: `不需拿出雨傘，直接推推車走室內空橋先將大行李寄放 ${gm("中部機場酒店", "セントレアホテル")} 房間。` },
             { time: "20:30", tr: "機場 4F 室內", must: false, title: `☔ 機場 4F 燈籠街暖胃晚餐`, desc: `全室內日式老街造景，吃完直接搭電梯回房泡澡。`, food: `🍜 ${gm("宮きしめん", "宮きしめん 中部国際空港店")} 滑順寬烏龍麵，讓 4 歲小孩輕鬆完食。` }
           ],
           snow: [
-            { time: "19:25 - 20:30", tr: "機場島住宿", must: false, title: `❄️ 雪天備案：入住機場酒店並確認明日 2WD＋雪胎車況`, desc: `若氣象預報山區強降雪，今晚可先聯繫租車公司確認明日 08:30 取車的雪胎車輛與除雪刷（可順問布製雪鏈 AutoSock），今晚安心早睡。`, food: `🍜 機場 4F 燈籠街熱食晚餐。` }
+            { time: "抵達後", tr: "機場島住宿", must: false, title: `❄️ 雪天備案：入住機場酒店並確認明日 2WD＋雪胎車況`, desc: `若氣象預報山區強降雪，今晚可先聯繫租車公司確認明日 08:30 取車的雪胎車輛與除雪刷（可順問布製雪鏈 AutoSock），今晚安心早睡。`, food: `🍜 機場 4F 燈籠街熱食晚餐。` }
           ],
           easy: [
             { time: "20:00", tr: "快速入住", must: false, title: `🧸 親子輕鬆模式：優先幫 4 歲寶貝洗漱就寢`, desc: `下機領完行李直接進 ${gm("中部機場酒店", "セントレアホテル")}，爸爸下樓買飯糰與熱湯回房吃，讓孩子 21:00 前睡飽迎接明天樂園日。` }
@@ -2765,7 +2797,7 @@
           orig: [
             { time: "08:30 - 09:15", tr: "機場取車", must: false, title: `中部機場交通廣場 1F 辦理取車`, desc: `檢查 5 重點：① <strong>2WD前驅＋全車雪胎</strong>（順問現場有無 4WD 或可加租布製雪鏈 AutoSock）② <strong>實體 ETC 卡</strong> ③ 兒童汽座 ④ 後車廂附除雪刷 ⑤ 外觀拍照。` },
             { time: "10:00 - 17:00", tr: "自駕 31 分", must: true, title: `★ 必去：日本樂高樂園（Legoland Japan）`, desc: `導航至 ${gm("日本樂高樂園", "レゴランド・ジャパン")}！<strong>4歲起需購兒童票</strong>；入園先量身高領手環（100–105cm 關鍵分界），暢玩杜普羅區、駕駛學校與消防隊。<strong>⚠️ 節奏提醒：10:00–17:00 時間較長，請預留午睡與排隊緩衝，孩子累了就提早離園；名古屋城不要硬排在同一天。</strong>`, food: `🍔 園區午餐：${gm("Brick House Burgers", "ブリック・ハウス・バーガー レゴランド")} 積木薯條漢堡。` },
-            { time: "18:00", tr: "自駕 27 分", must: false, title: `入住名古屋東急飯店（連住 2 晚）＆榮商圈晚餐`, desc: `確認櫃檯已放置預約的免費床邊護欄（Bed Guard）與併床。`, food: `🍱 晚餐：${gm("あつた蓬萊軒 松坂屋店", "あつた蓬莱軒 松坂屋店")} 鰻魚飯三吃（若抽號碼牌需等 1 小時，可先帶柔柔去樓上兒童樓層或旁邊 PARCO 吹暖氣逛玩具）；免排隊備案：${gm("鳥開總本家 榮店", "鳥開総本家 栄")} 親子丼或松坂屋 B1 熟食便當回房吃。` }
+            { time: "18:00", tr: "自駕 27 分", must: false, title: `入住名古屋東急飯店（連住 2 晚）＆榮商圈晚餐`, desc: `確認櫃檯已放置預約的免費床邊護欄（Bed Guard）與併床。`, food: `🍱 晚餐：${gm("あつた蓬萊軒 松坂屋店", "あつた蓬莱軒 松坂屋店")} 鰻魚飯三吃（若抽號碼牌需等 1 小時，可先帶寶貝去樓上兒童樓層或旁邊 PARCO 吹暖氣逛玩具）；免排隊備案：${gm("鳥開總本家 榮店", "鳥開総本家 栄")} 親子丼或松坂屋 B1 熟食便當回房吃。` }
           ],
           rain: [
             { time: "10:00 - 13:00", tr: "天橋直通免淋雨", must: true, title: `☔ 雨天備案 A：磁浮鐵道館（SCMAGLEV）`, desc: `停同一座 ${gm("金城埠頭立體停車場", "金城ふ頭駐車場")}，走 3F 遮雨天橋進 ${gm("磁浮鐵道館", "リニア・鉄道館")}，39 輛實體新幹線＋超大型鐵道模型，4 歲小孩超愛！` },
@@ -2796,7 +2828,7 @@
         modes: {
           orig: [
             { time: "08:00 - 09:00", tr: "步行 4 分", must: false, title: `體驗名古屋靈魂「喫茶店 Morning」早餐文化`, desc: `步行至 ${gm("コメダ珈琲店 榮店", "コメダ珈琲店 栄広小路店")}（點飲料送現烤奶油厚片吐司＋水煮蛋）或 ${gm("コンパル 榮西店", "コンパル 栄西店")} 現炸海老三明治。` },
-            { time: "09:15 - 15:30", tr: "自駕 26 分", must: true, title: `★ 必去：吉卜力公園（大倉庫＋魔女之谷）`, desc: `<strong>4歲起需購兒童票</strong>；全區可重複入園（大倉庫 15:00 後可再入場）。全室內 ${gm("吉卜力大倉庫", "ジブリの大倉庫")} 玩貓巴士房間；${gm("魔女之谷", "魔女の谷 ジブリパーク")} 搭旋轉木馬。<strong>⚠️ 節奏提醒：全程約 6 小時，請預留午睡與排隊緩衝，中途安排室內休息點，不要排滿。</strong>`, food: `🥐 魔女之谷 ${gm("グーチョキパン屋", "グーチョキパン屋 ジブリパーク")} 現烤可頌與法式麵包！` },
+            { time: "09:15 - 15:30", tr: "自駕 26 分", must: true, title: `★ 必去：吉卜力公園（大倉庫＋魔女之谷）`, desc: `<strong>4歲起需購兒童票</strong>；再入場限制：Standard 僅魔女之谷可再入場；Premium 才可各區再入場（大倉庫限 15:00 後）。大倉庫須於指定時刻起 1 小時內全員入場，其他區域 16:30 前入場（查證 2026-12-11）。全室內 ${gm("吉卜力大倉庫", "ジブリの大倉庫")} 玩貓巴士房間；${gm("魔女之谷", "魔女の谷 ジブリパーク")} 搭旋轉木馬。<strong>⚠️ 節奏提醒：全程約 6 小時，請預留午睡與排隊緩衝，中途安排室內休息點，不要排滿。</strong>`, food: `🥐 魔女之谷 ${gm("グーチョキパン屋", "グーチョキパン屋 ジブリパーク")} 現烤可頌與法式麵包！` },
             { time: "16:30", tr: "自駕 26 分", must: false, title: `返回榮商圈下午茶＆可愛雜貨散步`, desc: `步行逛 ${gm("綠洲 21", "オアシス21")}、${gm("松坂屋名古屋店", "松坂屋名古屋店")}（B1 買 ${gm("桂新堂", "桂新堂 松坂屋名古屋店")} 蝦仙貝）與 ${gm("名古屋 PARCO", "名古屋パルコ")} Chiikawa Land。`, food: `🍰 ${gm("HARBS 榮本店", "HARBS 栄本店")} 水果千層蛋糕；晚餐 ${gm("山本屋總本家", "山本屋総本家 栄")} 味噌烏龍麵（可請店員煮軟「麺やわらかめ」）。` }
           ],
           rain: [
@@ -2828,7 +2860,7 @@
           orig: [
             { time: "09:30 - 10:45", tr: "自駕 1h10m", must: false, title: `沿東海北陸道北上（白天 2WD 穩健行駛＋休息站補給）`, desc: `全程走除雪完善的東海北陸道主幹道，可停靠 ${gm("長良川 SA", "長良川サービスエリア")} 或 ${gm("關 SA", "関サービスエリア")} 讓孩子上廁所活動。` },
             { time: "10:45 - 13:15", tr: "古鎮散步", must: false, title: `郡上八幡（谷中水之街、城下町廣場）`, desc: `牽寶貝走平整石板路 ${gm("谷中水之街", "やなか水のこみち")} 看清澈錦鯉水渠，遠眺 ${gm("郡上八幡城", "郡上八幡城")}（2WD 不開上陡峭山城小路）。<strong>空檔提示：13:15–15:00 預留用餐、車上午睡、停車步行與移動，不要再塞景點。</strong>`, food: `🥔 ${gm("助野肉店", "肉の助野 郡上八幡")} 現炸飛驒牛可樂餅與老街蕎麥麵。` },
-            { time: "15:00", tr: "自駕 1h05m", must: false, title: `16:00 前天黑抵高山 HOTEL WOOD（連住 2 晚）＆飛驒牛晚餐`, desc: `趁傍晚路面重新結冰前抵達 ${gm("高山 HOTEL WOOD", "HOTEL WOOD 高山")} 停妥車輛，步行 1 分鐘即達老街。`, food: `🥩 頂級 A5 飛驒牛燒肉 ${gm("味藏天國", "味蔵天国")}（17:00 開店前先抽整理券，等待時可帶柔柔逛旁邊超商或高山車站暖氣大廳）；免排隊備案：${gm("丸明 飛驒高山店", "丸明 飛騨高山店")} 或外帶飛驒牛便當回 HOTEL WOOD 享用。` }
+            { time: "15:00", tr: "自駕 1h05m", must: false, title: `16:00 前天黑抵高山 HOTEL WOOD（連住 2 晚）＆飛驒牛晚餐`, desc: `趁傍晚路面重新結冰前抵達 ${gm("高山 HOTEL WOOD", "HOTEL WOOD 高山")} 停妥車輛，步行 1 分鐘即達老街。`, food: `🥩 頂級 A5 飛驒牛燒肉 ${gm("味藏天國", "味蔵天国")}（17:00 開店前先抽整理券，等待時可帶寶貝逛旁邊超商或高山車站暖氣大廳）；免排隊備案：${gm("丸明 飛驒高山店", "丸明 飛騨高山店")} 或外帶飛驒牛便當回 HOTEL WOOD 享用。` }
           ],
           rain: [
             { time: "10:45 - 13:00", tr: "室內手作體驗", must: false, title: `☔ 雨天備案：郡上八幡食品模型工房 DIY ＋ 博覽館`, desc: `帶 4 歲寶貝到室內 ${gm("Sample Village Iwasaki", "サンプルビレッジ・いわさき")} 親手做擬真食物模型，並參觀 ${gm("郡上八幡博覽館", "郡上八幡博覧館")}。` },
@@ -2854,7 +2886,7 @@
           segments: [{ place: "高山 HOTEL WOOD", leg: "50分 (51km)" }, { place: "白川鄉合掌村", leg: "50分 (51km)" }, { place: "高山 HOTEL WOOD", leg: "" }],
           navUrl: buildMultiRouteUrl("HOTEL WOOD 高山", "HOTEL WOOD 高山", ["村営せせらぎ公園駐車場"])
         },
-        parking: `白川鄉車機設 TEL：05769-6-1311 停平地 ${gm("村営せせらぎ公園駐車場", "村営せせらぎ公園駐車場")}（2/28 免預約、建議 10:30 前抵達並將「車頭朝外」停放方便駛出，¥1,000/次）。`,
+        parking: `白川鄉車機設 TEL：05769-6-1311 停平地 ${gm("村営せせらぎ公園駐車場", "村営せせらぎ公園駐車場")}（2/28 免預約、建議 10:30 前抵達並將「車頭朝外」停放方便駛出，¥2,000/次，查證 2026-12-11 觀光協會現行價）。`,
         rain: `小雪可進 ${gm("和田家", "和田家 白川郷")} 合掌屋參觀；若遇暴雪封路絕不硬闖，改去平地市郊 ${gm("飛驒之里", "飛騨の里")} ＋ ${gm("飛驒物產館", "飛騨物産館")} 彩繪猴寶寶 DIY＋ ${gm("高山祭屋台會館", "高山祭屋台会館")}！`,
         modes: {
           orig: [
@@ -2950,7 +2982,7 @@
         modes: {
           orig: [
             { time: "10:45 - 14:45", tr: "自駕 35 分", must: true, title: `★ 必去：三井 Outlet 爵士之夢長島 ＆ 麵包超人雙軌攻略`, desc: `逛 ${gm("三井 Outlet 爵士之夢長島", "三井アウトレットパーク ジャズドリーム長島")}（隨身帶護照辦退稅，可順買伊勢名物「赤福」）；緊鄰步行 2 分鐘就是 ${gm("名古屋麵包超人兒童博物館", "名古屋アンパンマンこどもミュージアム＆パーク")} 備援放電！`, food: `🍜 園區美食街名古屋名物 ${gm("矢場とん 長島店", "矢場とん ジャズドリーム長島店")} 或親子丼。` },
-            { time: "15:30 - 17:45", tr: "跨海自駕 40 分", must: true, title: `★ 必去：波音博物館 FLIGHT OF DREAMS（機場 T2 旁）`, desc: `參觀 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")}，真實波音 787 機翼下有大型室內攀爬網與滑梯。`, food: `🍔 ${gm("SEATTLE TERRACE", "シアトルテラス FLIGHT OF DREAMS")} 用餐，外帶 ${gm("天むす千壽", "天むす千寿")} 炸蝦飯糰與 ${gm("仙貝之里", "えびせんべいの里 セントレア")} 蝦餅。` },
+            { time: "15:30 - 17:00", tr: "跨海自駕 40 分", must: true, title: `★ 必去：波音博物館 FLIGHT OF DREAMS（機場 T2 旁）`, desc: `參觀 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")}，真實波音 787 機翼下有大型室內攀爬網與滑梯。⚠️ Flight Park 17:00 閉園（Seattle Terrace 至 18:30），且還車前加油站 17:30 關門，請預留加油還車時間（查證 2026-12-11）。`, food: `🍔 ${gm("SEATTLE TERRACE", "シアトルテラス FLIGHT OF DREAMS")} 用餐，外帶 ${gm("天むす千壽", "天むす千寿")} 炸蝦飯糰與 ${gm("仙貝之里", "えびせんべいの里 セントレア")} 蝦餅。` },
             { time: "18:00", tr: "還車＋入住", must: false, title: `機場滿油還車 ➔ 入住中部機場酒店整理 6 大箱行李`, desc: `<strong>⚠️ 還車前加油、檢查與 ETC 結算若只留約 15 分鐘太趕，建議提早 30–45 分鐘離開波音館（約 17:15 前出發）。</strong>加滿油（出示指指卡「レギュラー満タン」），還車後走空橋進 ${gm("中部機場酒店", "セントレアホテル")}，免稅品放行李箱最上層。` }
           ],
           rain: [
@@ -2967,7 +2999,7 @@
       {
         day: "D9", date: "3/4(四)", ledgerDay: "D9 (3/4)", shortPlace: "返抵台灣",
         title: "Day 9｜機場退稅查驗 ➔ 從容登機返抵溫暖的家",
-        summary: `JAL JL8670｜12:05 名古屋起飛 ➔ 14:40 返抵桃園 T2`,
+        summary: `JAL JL8670｜名古屋起飛 ➔ 返抵桃園 T2（時間見訂位紀錄）`,
         directNavUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("中部国際空港 第1ターミナル"),
         directNavLabel: "🧭 今日導航：中部國際機場第一航廈（T1）",
         routeInfo: { isDrive: false, note: "🚶 今日免自駕｜推著 6 大件行李走室內連通空橋步行 3 分鐘直達第一航廈（T1）辦理退稅與報到。" },
@@ -2977,16 +3009,16 @@
           orig: [
             { time: "09:15 - 10:15", tr: "空橋步行 3 分", must: true, title: `★ 必去關鍵：T1 辦理機場退稅新制查驗 ➔ JAL 託運`, desc: `⚠️ 務必「先退稅查驗、再託運行李」！至 ${gm("中部國際機場 T1 出境大廳", "中部国際空港 第1ターミナル")} KIOSK 機台刷護照（🟢綠燈直接託運 / 🔴紅燈海關櫃檯查驗），完成後至 JAL 櫃檯託運 6 大件行李。` },
             { time: "10:30 - 11:30", tr: "出境免稅區", must: false, title: `管制區免稅店最後採買 ＆ 登機準備`, desc: `入關後買短效期伴手禮帶回台灣，帶寶貝上廁所準備登機。`, food: `🦐 必買名物：${gm("赤福", "赤福 中部国際空港")} 紅豆麻糬、${gm("ぴよりん 小雞蛋糕", "ぴよりんSTATION カフェ ジャンシアーヌ")}、${gm("坂角總本鋪", "坂角総本舗 中部国際空港")} 黃金蝦餅、${gm("青柳總本家", "青柳総本家 中部国際空港")} 青蛙饅頭。` },
-            { time: "12:05 - 14:40", tr: "JAL JL8670", must: false, title: `平安飛抵臺灣桃園國際機場 T2`, desc: `降落 ${gm("臺灣桃園國際機場 T2", "臺灣桃園國際機場第二航廈")}，平安回家囉！🎉` }
+            { time: "回程航班", tr: "JAL JL8670", must: false, title: `平安飛抵臺灣桃園國際機場 T2`, desc: `降落 ${gm("臺灣桃園國際機場 T2", "臺灣桃園國際機場第二航廈")}，平安回家囉！🎉` }
           ],
           rain: [
-            { time: "09:15 - 12:05", tr: "全程室內無風雨", must: true, title: `☔ 雨天動線：飯店推推車走室內空橋進 T1 退稅與登機`, desc: `雨傘可收進大行李箱託運，從退房、退稅查驗到登機全程室內不淋雨。` }
+            { time: "09:15 - 登機前", tr: "全程室內無風雨", must: true, title: `☔ 雨天動線：飯店推推車走室內空橋進 T1 退稅與登機`, desc: `雨傘可收進大行李箱託運，從退房、退稅查驗到登機全程室內不淋雨。` }
           ],
           snow: [
-            { time: "09:15 - 12:05", tr: "已還車零風險", must: true, title: `❄️ 雪天備案：已於昨晚還車入住機場酒店，完全不受地面交通影響`, desc: `從容享用早餐後步行進 T1 辦理退稅與 JAL 登機。` }
+            { time: "09:15 - 登機前", tr: "已還車零風險", must: true, title: `❄️ 雪天備案：已於昨晚還車入住機場酒店，完全不受地面交通影響`, desc: `從容享用早餐後步行進 T1 辦理退稅與 JAL 登機。` }
           ],
           easy: [
-            { time: "09:00 - 12:05", tr: "不急不趕優雅返家", must: true, title: `🧸 親子輕鬆模式：09:00 分工辦理退稅與孩子早餐`, desc: `爸爸先推 6 大箱行李去 T1 辦海關退稅核對，媽媽陪孩子在飯店吃完早餐再推推車會合託運，輕鬆登機！` }
+            { time: "09:00 - 登機前", tr: "不急不趕優雅返家", must: true, title: `🧸 親子輕鬆模式：09:00 分工辦理退稅與孩子早餐`, desc: `爸爸先推 6 大箱行李去 T1 辦海關退稅核對，媽媽陪孩子在飯店吃完早餐再推推車會合託運，輕鬆登機！` }
           ]
         }
       }
@@ -3143,7 +3175,7 @@
       const eventsHtml = modeEvents.map((ev, evIdx) => {
         const isDone = Boolean(eventDoneMap[getEventKey(idx, activeMode, evIdx)]);
         return `
-          <div class="tl-item ${isDone ? 'ev-done' : ''}">
+          <div class="tl-item ${isDone ? 'ev-done' : ''}" id="ev-${idx}-${activeMode}-${evIdx}">
             <div class="tl-top">
               <div class="tl-top-left">
                 <span class="tl-time">⏰ ${ev.time}</span>
@@ -3181,6 +3213,7 @@
 
         ${getDaySpecialWidgetHtml(idx)}
         <div class="timeline">${eventsHtml}</div>
+          <button type="button" class="book-btn white" style="width:100%; padding:9px; font-size:0.9rem; margin-top:4px;" onclick="shareDay(${idx})">🔗 分享這一天（${d.day}）</button>
         <button type="button" class="book-btn pink" style="width:100%; padding:9px; font-size:0.9rem; margin-top:4px;" onclick="quickLogDay('${d.ledgerDay}')">
           ✏️ 記一筆 ${d.day}（${d.date}）的花費
         </button>
@@ -3473,11 +3506,11 @@
     // ==================== 訂房與預約管理中心（2WD＋雪胎版） ====================
     const BOOKINGS_KEY = "nagoya_2027_bookings_v2";
     const defaultBookings = [
-      { id: "bk_jal", type: "✈️ 機票", name: "日本航空 JAL JL8670 來回機票", date: "2027/2/24 15:50 去 ➔ 3/4 12:05 回", address: "中部国際空港 第1ターミナル (TEL: 0569-38-1195)", code: "", status: "已付款", note: "總額 NT$38,864｜每人2件×23kg｜記得預選兒童餐" },
+      { id: "bk_jal", type: "✈️ 機票", name: "日本航空 JAL JL8670 來回機票", date: "2027/2/24 去 ➔ 3/4 回（時間見訂位紀錄）", address: "中部国際空港 第1ターミナル (TEL: 0569-38-1195)", code: "", status: "已付款", note: "總額 NT$38,864｜每人2件×23kg｜記得預選兒童餐" },
       { id: "bk_car", type: "🚗 租車", name: "中部機場自駕租車（2WD前驅＋全車雪胎＋實體ETC）", date: "2027/2/25 08:30 取 ➔ 3/3 18:00 還", address: "中部国際空港 アクセスプラザ 1F", code: "", status: "未預約", note: "務必含全車雪胎＋實體 ETC 卡＋4歲兒童安全座椅＋除雪刷（可順問布製雪鏈）" },
       { id: "bk_h1", type: "🏨 住宿", name: "1. 中部機場酒店（Centrair Hotel）", date: "2027/2/24(三) – 2/25(四) 1晚", address: "愛知県常滑市セントレア1-1 (TEL: 0569-38-1111)", code: "", status: "未預約", note: "出關走室內空橋 3 分鐘直達" },
       { id: "bk_h2", type: "🏨 住宿", name: "2. 名古屋東急飯店（Nagoya Tokyu Hotel）", date: "2027/2/25(四) – 2/27(六) 連住2晚", address: "愛知県名古屋市中区栄4-6-8 (TEL: 052-251-2411)", code: "", status: "未預約", note: "地下車庫限高 2.0m｜需備註借免費床圍(Bed Guard)＋併床" },
-      { id: "bk_h3", type: "🏨 住宿", name: "3. 高山 HOTEL WOOD（飛驒高山）", date: "2027/2/27(六) – 3/1(一) 連住2晚", address: "岐阜県高山市上二之町80-2", code: "", status: "未預約", note: "連住2晚免換房｜步行 1 分鐘達三町筋老街" },
+      { id: "bk_h3", type: "🏨 住宿", name: "3. 高山 HOTEL WOOD（飛驒高山）", date: "2027/2/27(六) – 3/1(一) 連住2晚", address: "岐阜県高山市上二之町80-2 (TEL: 0577-62-8888)", code: "", status: "未預約", note: "連住2晚免換房｜步行 1 分鐘達三町筋老街" },
       { id: "bk_h4", type: "🏨 住宿", name: "4. 下呂水明館（Suimeikan）", date: "2027/3/1(一) – 3/2(二) 1晚一泊二食", address: "岐阜県下呂市幸田1268 (TEL: 0576-25-2800)", code: "", status: "未預約", note: "享房客免費大型平面停車場＋室內溫水泳池＋三大名湯" },
       { id: "bk_h5", type: "🏨 住宿", name: "5. 名古屋東急飯店（第2次入住）", date: "2027/3/2(二) – 3/3(三) 1晚", address: "愛知県名古屋市中区栄4-6-8 (TEL: 052-251-2411)", code: "", status: "未預約", note: "返市區大本營，車停地下室步行逛榮商圈與大須" },
       { id: "bk_h6", type: "🏨 住宿", name: "6. 中部機場酒店（回程前一晚）", date: "2027/3/3(三) – 3/4(四) 1晚", address: "愛知県常滑市セントレア1-1 (TEL: 0569-38-1111)", code: "", status: "未預約", note: "18:00 還車直接入住整理 6 大件行李" },
@@ -3604,16 +3637,68 @@
       return `<div class="booking-verify-note">⚠ 待核對：去回程航班號相同（皆為 JL8670），請核對訂位紀錄</div>`;
     }
 
+    // 查證補齊（2026-12-11 官方來源）；獨立常數，不受本機舊 bookingsList 覆蓋
+    const BOOKING_VERIFIED_DETAILS = {
+      bk_h1: [
+        ["入住／退房", "15:00／10:00（方案可能不同）", "https://www.meitetsu-gh.co.jp/centrairhotel/faq/"],
+        ["停車", "飯店平面車位僅 3 台 ¥2,000/晚、不接受預約；機場立體停車住客優待 ¥1,600/晚（向前台買優待券）。首晚未取車、末晚已還車，原則上不需停車", "https://www.meitetsu-gh.co.jp/centrairhotel/faq/"],
+        ["取消政策", "官網直訂：2 日前前聯絡免費；前一日 20%、當日 80%、未入住 100%（代理預約依方案）", "https://www.meitetsu-gh.co.jp/centrairhotel/faq/"],
+        ["兒童同床／加床", "小學生以下同床免費（每床限 1 名）；加床費官方未公開，依訂房方案待 Lu 確認", "https://www.meitetsu-gh.co.jp/centrairhotel/faq/"],
+        ["早餐", "06:00–10:00（最後入場 09:30）；大人 ¥3,500、小學生 ¥1,700、4 歲以上幼兒 ¥1,000（方案未含時）", "https://www.meitetsu-gh.co.jp/centrairhotel/breakfast/"],
+        ["房型／床型", "依訂房方案，待 Lu 確認", ""]
+      ],
+      bk_h2: [
+        ["入住／退房", "15:00／12:00", "https://www.tokyuhotels.co.jp/nagoya-h/stay/2724/index.html"],
+        ["停車", "地下 B1/B2 共 264 台，住客 ¥1,200/晚/台，可停至退房日 15:00；限寬 2m×長 5.8m×高 2.1m；可否預約車位官方未公開，待向飯店確認", "https://www.tokyuhotels.co.jp/nagoya-h/access/parking/index.html"],
+        ["取消政策", "官方表：未入住／當日／前一日 15:00 後聯絡皆 100%；網路預付方案可能不同，依所選方案", "https://www.tokyuhotels.co.jp/nagoya-h/stay/2724/index.html"],
+        ["兒童同床／加床", "未就學兒童不佔床免費（方案設兒童價時例外）；床圍免費租借數量有限，預約時一併詢問；加床費依方案待 Lu 確認", "https://www.tokyuhotels.co.jp/nagoya-h/guide/child_support/index.html"],
+        ["早餐", "Montmartre 06:30–10:30（L.O. 10:00）；大人 ¥4,000、小學生 ¥2,200、未滿小學生 ¥1,100、未滿 4 歲免費（方案未含時）", "https://www.tokyuhotels.co.jp/nagoya-h/feature/breakfast/index.html"],
+        ["房型／床型", "依訂房方案，待 Lu 確認", ""]
+      ],
+      bk_h3: [
+        ["官方電話", "0577-62-8888（已更正站內舊號碼）", "https://www.hotel-wood.com/en/contact/"],
+        ["入住／退房", "15:00（最終入住 21:00）／10:00", "https://www.hotel-wood.com/takayama/"],
+        ["停車", "免費停車場需預約（日文頁 20 台、英文頁 17 台，訂房時一併確認車位）；鄰接付費場 15:00–翌 10:00 ¥1,000", "https://www.hotel-wood.com/takayama/"],
+        ["取消政策", "官方約款百分比未公開於可讀頁面，依訂房方案待 Lu 確認", "https://www.hotel-wood.com/en/contract/"],
+        ["兒童同床／加床", "小學生未滿可免費同床；豪華房可加床墊，費用依方案待 Lu 確認", "https://www.hotel-wood.com/takayama/"],
+        ["早餐", "07:00–09:30；單買價與兒童價官方未公開，依方案待 Lu 確認", "https://www.hotel-wood.com/en/contract/"],
+        ["房型／床型", "依訂房方案，待 Lu 確認", ""]
+      ],
+      bk_h4: [
+        ["入住／退房", "14:00（最終入住 22:00）／11:00；代表號 0576-25-2800、預約詢問 0576-25-2801", "https://www.suimeikan.co.jp/facilities/"],
+        ["停車", "館內 200 台住客免費；一般車是否需預約官方未明寫", "https://suimeikan-jp.custhelp.com/app/answers/list/page/8"],
+        ["取消政策", "當日 100%、前一日 50%、3 日前起 30%", "https://www.suimeikan.co.jp/facilities/"],
+        ["兒童餐食／布團", "幼兒含餐食＋布團為大人費（未稅）50%（兒童餐盤）；只用餐早晚 ¥5,500／只早餐 ¥2,750；只加布團 ¥3,300；都不用 3–5 歲 ¥1,100；無嬰兒床", "https://suimeikan-jp.custhelp.com/app/answers/list/c/7"],
+        ["早餐", "自助 06:50–10:00（最後入場 09:30）單買大人 ¥2,200、兒童 ¥1,650；一泊二食以方案總價為準勿重複加", "https://suimeikan-jp.custhelp.com/app/answers/list/c/2"],
+        ["房型／床型", "依訂房方案，待 Lu 確認", ""]
+      ],
+      bk_car: [
+        ["公司尚未選定", "中部機場 Access Plaza 1F：Toyota／Nippon／ORIX／Nissan 皆 08:00–20:00 符合 08:30 取車；Times 09:00 開門且不租 ETC 卡，不符合需求", "https://www.centrair.jp/access/rental-car/rental-car.html"],
+        ["櫃檯電話", "Toyota 0569-38-0100／Nippon 050-1712-2577／ORIX 0569-38-7760／Nissan 0569-38-1123（舊號碼已確認非租車櫃檯）", "https://www.centrair.jp/access/rental-car/rental-car.html"],
+        ["兒童座椅", "Toyota ¥1,650/次（Booster ¥1,100）；Nippon ¥1,100/次須預約；ORIX ¥1,100–1,650/次；Nissan ¥550/24h 上限 ¥1,100。4 歲依身高體重選型", "https://rent.toyota.co.jp/global_eng/service/option.html"],
+        ["保險 CDW／NOC", "Toyota 免責 ¥1,100/24h、安心 W ¥1,650 含 NOC 免除；Nippon CDW ¥1,100–2,200/日＋ECO ¥440/日；ORIX CDW ¥1,100 起＋RAP ¥660 起；Nissan Standard ¥1,650／Full ¥2,200 起。未加保 NOC 多為自走返店 ¥20,000／無法自走 ¥50,000", "https://rent.toyota.co.jp/static/service/insurance/"],
+        ["ETC 卡租借", "Toyota ¥550/次；Nippon 7 日內 ¥330；ORIX ¥550/次（數量有限先電話確認）；Nissan ¥220/日", "https://www.nipponrentacar.co.jp/en/nrglobal/services/useful-services.html"],
+        ["油種", "依所租車輛（Regular／High-octane／Diesel），取車時向櫃檯確認並核對油蓋標示，勿預設", "https://rent.toyota.co.jp/global_eng/drive/refueling.html"],
+        ["還車前加油", "機場島 Centrair Eco Station 09:00–17:30（0569-38-8181）；18:00 還車須 17:30 前加完油", "https://www.centrair.jp/access/gas-station.html"],
+        ["事故聯絡順序", "救護傷者→110 報警取得事故證明→聯絡租車公司（Nippon 0120-220-865／ORIX 0120-653-652／Nissan 0120-95-4123；Toyota 聯絡出發店）", "https://rent.toyota.co.jp/static/guide/irregular/"],
+        ["雪胎", "是否標配或加價依公司與方案，預約時確認全車雪胎＋除雪刷", ""]
+      ],
+      bk_t1: [
+        ["營業時間", "平日多為 10:00–17:00、假日 10:00–18:00，無固定定休；2/25 當日時間出發前看官方日曆", "https://www.legoland.jp/operation/info/opening-hours/operation-hours-legoland-japan/"]
+      ],
+      bk_t2: [
+        ["營業時間／入場", "平日 10:00–17:00、假日 09:00–17:00，週二休園；大倉庫指定時刻起 1 小時內全員入場，其他區域 16:30 前；Standard 僅魔女之谷可再入場", "https://ghibli-park.jp/calendar/"]
+      ]
+    };
+    BOOKING_VERIFIED_DETAILS.bk_h5 = BOOKING_VERIFIED_DETAILS.bk_h2;
+    BOOKING_VERIFIED_DETAILS.bk_h6 = BOOKING_VERIFIED_DETAILS.bk_h1;
+
     function bookingTodoFieldsHtml(item) {
-      let fields = null;
-      if ((item.type || "").includes("住宿")) {
-        fields = ["房型／床型", "兒童加床與餐食費", "早餐是否含", "取消期限與費用", "停車費與是否需預約車位"];
-        if (item.id === "bk_h3") fields.push("HOTEL WOOD 電話待核對（站內車機速查載 0577-32-0888）");
-      } else if (item.id === "bk_car" || (item.type || "").includes("租車")) {
-        fields = ["租車公司與分店營業時間", "兒童安全座椅規格", "保險 CDW／NOC 內容", "ETC 卡租借方式", "油種", "還車前加油站位置", "事故聯絡順序", "櫃檯電話待核對（與 Flight of Dreams 同號 0569-38-1195）"];
-      }
-      if (!fields) return "";
-      return `<details class="booking-todo-fields"><summary>📝 待補確認欄位（${fields.length} 項）</summary><div style="margin-top:4px;">${fields.map(f => `• ${f}：待補`).join("<br/>")}</div></details>`;
+      const rows = BOOKING_VERIFIED_DETAILS[item.id];
+      if (!rows) return "";
+      const pending = rows.filter(r => r[1].includes("待 Lu 確認") || r[1].includes("尚未選定")).length;
+      const body = rows.map(r => `• <b>${r[0]}</b>：${r[1]}${r[2] ? ` <a href="${r[2]}" target="_blank" rel="noopener noreferrer">來源</a>` : ""}`).join("<br/>");
+      return `<details class="booking-todo-fields"><summary>📝 查證資訊（2026-12-11 官方來源${pending ? `，${pending} 項待 Lu 確認` : ""}）</summary><div style="margin-top:4px;">${body}</div></details>`;
     }
 
     function renderBookings() {
@@ -3632,7 +3717,7 @@
         const mapQuery = item.address.replace(/\(TEL:.*?\)/g, "").trim() || item.name;
         const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
         return `
-          <div class="mini-box" style="background:var(--bg-meadow);">
+          <div class="mini-box" id="booking-${item.id}" style="background:var(--bg-meadow);">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px;">
               <span style="font-size:0.76rem; font-weight:700; background:#FFF; border:1.5px solid var(--ink); border-radius:999px; padding:1px 8px;">${item.type}</span>
               <button type="button" class="status-badge ${stClass}" title="點擊切換狀態" onclick="cycleBookingStatus('${item.id}')">${stIcon} ${item.status} ↻</button>
@@ -4035,12 +4120,12 @@
 
     // ==================== 📟 車機 TEL ＆ Mapcode 速查大字卡 ====================
     const carNaviSpots = [
-      { day: "D2 取車", name: "中部機場交通廣場 1F 租車櫃檯", tel: "0569-38-1195", mapcode: "361 294 373*36", note: "⚠ 電話待核對（與 Flight of Dreams 同號）" },
+      { day: "D2 取車", name: "中部機場交通廣場 1F 租車櫃檯", tel: "選定公司後填入", mapcode: "361 294 373*36", note: "⚠ 公司尚未選定：Toyota 0569-38-0100／Nippon 050-1712-2577／ORIX 0569-38-7760／Nissan 0569-38-1123（皆 08:00–20:00）；Times 09:00 才開門且不租 ETC 卡，不符 08:30 取車需求（查證 2026-12-11，機場官方頁）" },
       { day: "D2 樂園", name: "樂高樂園（金城埠頭立體停車場）", tel: "052-398-1771", mapcode: "4 290 662*55" },
       { day: "D2/D7 宿", name: "名古屋東急飯店（地下車庫限高2.0m）", tel: "052-251-2411", mapcode: "4 259 138*25" },
       { day: "D3 樂園", name: "吉卜力公園（愛・地球博記念公園 北1駐車場）", tel: "0561-64-1130", mapcode: "30 227 596*63" },
       { day: "D4 中繼", name: "郡上八幡城下町廣場停車場", tel: "0575-67-1819", mapcode: "453 317 702*11" },
-      { day: "D4/D5 宿", name: "高山 HOTEL WOOD（飛驒高山）", tel: "0577-32-0888", mapcode: "191 196 361*41" },
+      { day: "D4/D5 宿", name: "高山 HOTEL WOOD（飛驒高山）", tel: "0577-62-8888", mapcode: "191 196 361*41" },
       { day: "D5 景點", name: "白川鄉合掌村（村營せせらぎ公園停車場）", tel: "05769-6-1311", mapcode: "549 018 532*74" },
       { day: "D5 雪備", name: "飛驒之里（暴雪封路平地替代景點）", tel: "0577-34-4711", mapcode: "191 164 114*52" },
       { day: "D6 宿", name: "下呂溫泉 水明館（免費大型平面車位）", tel: "0576-25-2800", mapcode: "323 190 544*17" },
@@ -4114,7 +4199,7 @@
         return `
           <div class="day-interactive-box">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
-              <b style="font-size:0.86rem;">📏 柔柔目前身高篩選（樂高樂園設施速查）：</b>
+              <b style="font-size:0.86rem;">📏 寶貝目前身高篩選（樂高樂園設施速查）：</b>
               <div style="display:flex; gap:4px;">
                 <button type="button" class="height-pill ${kidHeightCm==='95'?'active':''}" onclick="setKidHeight('95')">95–99cm</button>
                 <button type="button" class="height-pill ${kidHeightCm==='100'?'active':''}" onclick="setKidHeight('100')">100–104cm</button>
@@ -4209,7 +4294,14 @@
           kidsData,
           photoAlbum,
           checklistsState,
-          insuranceNote: { rentalPhone: document.getElementById('insRentalPhone')?.value || '', policyNo: document.getElementById('insPolicyNo')?.value || '' }
+          insuranceNote: { rentalPhone: document.getElementById('insRentalPhone')?.value || '', policyNo: document.getElementById('insPolicyNo')?.value || '' },
+          uiPrefs: {
+            fontSize: localStorage.getItem("nagoya_2027_font_size") || "normal",
+            buddyHidden: localStorage.getItem("nagoya_2027_buddy_hidden") || "",
+            taxCheckedDate: localStorage.getItem("nagoya_2027_tax_checked_date") || "",
+            kidHeight: localStorage.getItem("nagoya_2027_kid_height") || "",
+            ghibliSlot: localStorage.getItem("nagoya_2027_ghibli_slot") || ""
+          }
         }
       };
       const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json;charset=utf-8;" });
@@ -4250,6 +4342,11 @@
           if (d.checklistsState && typeof d.checklistsState === "object") { checklistsState = d.checklistsState; saveChecklists(); }
           if (d.insuranceNote && typeof d.insuranceNote === "object") { if (document.getElementById("insRentalPhone")) document.getElementById("insRentalPhone").value = d.insuranceNote.rentalPhone || ""; if (document.getElementById("insPolicyNo")) document.getElementById("insPolicyNo").value = d.insuranceNote.policyNo || ""; saveInsuranceNote(); }
 
+          if (d.uiPrefs && typeof d.uiPrefs === "object") {
+            const prefMap = { fontSize: "nagoya_2027_font_size", buddyHidden: "nagoya_2027_buddy_hidden", taxCheckedDate: "nagoya_2027_tax_checked_date", kidHeight: "nagoya_2027_kid_height", ghibliSlot: "nagoya_2027_ghibli_slot" };
+            Object.keys(prefMap).forEach(k => { if (typeof d.uiPrefs[k] === "string" && d.uiPrefs[k]) localStorage.setItem(prefMap[k], d.uiPrefs[k]); });
+            if (typeof setFontSize === "function") setFontSize(d.uiPrefs.fontSize === "large" ? "large" : "normal");
+          }
           renderSafetyChecks();
           renderDashboardTodayCard();
           renderDay(currentDayIdx);
@@ -4324,7 +4421,7 @@
         let phoneNote = "";
         if (!phone && typeof carNaviSpots !== "undefined") {
           const spot = carNaviSpots.find(function(sp) { return lodging.name.includes("HOTEL WOOD") && sp.name.includes("HOTEL WOOD"); });
-          if (spot && spot.tel) { phone = spot.tel; phoneNote = "（電話待核對）"; }
+          if (spot && spot.tel) { phone = spot.tel; phoneNote = "（官方電話，查證 2026-12-11）"; }
         }
         lodgingHtml = `
           <div class="tm-card">
@@ -4343,7 +4440,7 @@
       let rentalBtn = "";
       if (idx >= 1 && idx <= 7 && typeof carNaviSpots !== "undefined") {
         const rental = carNaviSpots.find(function(sp) { return sp.name.includes("租車櫃檯"); });
-        if (rental && rental.tel) {
+        if (rental && rental.tel && /^[\d-]+$/.test(rental.tel)) {
           rentalBtn = `<a class="tm-big-btn blue" href="${tmTelHref(rental.tel)}">🚗 撥打租車櫃檯 ${tmEsc(rental.tel)}（待核對）</a>`;
         }
       }
@@ -4390,6 +4487,7 @@
               <a class="tm-big-btn white" href="tel:+819087944568">🇹🇼 駐大阪 090-8794-4568</a>
             </div>
           </div>
+          <button type="button" class="tm-big-btn white" onclick="shareDay(${idx})">🔗 分享這一天</button>
           <button type="button" class="tm-big-btn white" onclick="setTravelMode(false)">📖 回到完整版</button>
         </div>`;
     }
@@ -4438,6 +4536,100 @@
     // 初始化：渲染旅行畫面，並依上次狀態決定是否開啟
     renderTravelView();
     try { if (localStorage.getItem(TRAVEL_MODE_KEY) === "1") setTravelMode(true); } catch (e) {}
+  </script>
+
+  <script>
+    // ==================== 🔍 站內搜尋 ＋ 🔗 分享單日（?day=1..9） ====================
+    function stripHtmlText(html) {
+      return String(html == null ? "" : html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function buildSearchIndex() {
+      const items = [];
+      const modeNames = { orig: "原定", rain: "雨天", snow: "雪天", easy: "親子輕鬆" };
+      itineraryData.forEach((d, dayIdx) => {
+        Object.keys(d.modes || {}).forEach(mode => {
+          (d.modes[mode] || []).forEach((ev, evIdx) => {
+            items.push({ kind: "event", dayIdx, mode, evIdx,
+              label: `${d.day}（${d.date}）${modeNames[mode] || mode}｜${ev.time} ${stripHtmlText(ev.title)}`,
+              text: stripHtmlText([ev.title, ev.desc, ev.food, d.parking, d.rain].join(" ")) });
+          });
+        });
+      });
+      bookingsList.forEach(b => {
+        items.push({ kind: "booking", id: b.id, label: `訂房預約｜${b.name}`,
+          text: stripHtmlText([b.name, b.date, b.address, b.note, (BOOKING_VERIFIED_DETAILS[b.id] || []).map(r => r[0] + r[1]).join(" ")].join(" ")) });
+      });
+      if (typeof carNaviSpots !== "undefined") carNaviSpots.forEach(sp => {
+        items.push({ kind: "carNavi", label: `車機速查｜${sp.day} ${sp.name}`, text: stripHtmlText([sp.name, sp.tel, sp.note].join(" ")) });
+      });
+      return items;
+    }
+    window.runSiteSearch = function() {
+      const input = document.getElementById("siteSearchInput");
+      const box = document.getElementById("siteSearchResults");
+      const q = (input.value || "").trim();
+      if (!q) { box.className = "search-results"; box.innerHTML = ""; return; }
+      const hits = buildSearchIndex().filter(it => (it.label + " " + it.text).includes(q)).slice(0, 30);
+      box.className = "search-results open";
+      if (!hits.length) { box.innerHTML = `<div class="search-result-item">找不到「${q}」，換個關鍵字試試（例如：停車、溫泉、早餐、吉卜力）</div>`; return; }
+      box.innerHTML = hits.map((it, i) => `<button type="button" class="search-result-item" onclick="goSearchResult(${i})">${it.label}</button>`).join("");
+      window._searchHits = hits;
+    };
+    window.goSearchResult = function(i) {
+      const it = (window._searchHits || [])[i];
+      if (!it) return;
+      if (typeof setTravelMode === "function") setTravelMode(false);
+      let targetId = null;
+      if (it.kind === "event") {
+        dayModes[it.dayIdx] = it.mode;
+        try { localStorage.setItem(DAY_MODES_KEY, JSON.stringify(dayModes)); } catch (e) {}
+        switchMainTab("tab-itinerary");
+        renderDay(it.dayIdx);
+        targetId = `ev-${it.dayIdx}-${it.mode}-${it.evIdx}`;
+      } else if (it.kind === "booking") {
+        switchMainTab("tab-bookings");
+        renderBookings();
+        targetId = `booking-${it.id}`;
+      } else if (it.kind === "carNavi") {
+        openModal("modalCarNavi");
+        return;
+      }
+      setTimeout(() => {
+        const el = targetId && document.getElementById(targetId);
+        if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("search-hit"); setTimeout(() => el.classList.remove("search-hit"), 3000); }
+      }, 60);
+    };
+    window.shareDay = function(idx) {
+      const d = itineraryData[idx];
+      const url = window.location.origin + window.location.pathname + "?day=" + (idx + 1);
+      const title = `名古屋手帳 ${d.day}（${d.date}）${d.shortPlace}`;
+      if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => alert("✅ 已複製 " + d.day + " 分享連結：\n" + url)).catch(() => prompt("請複製下方連結分享：", url));
+      } else {
+        prompt("請複製下方連結分享：", url);
+      }
+    };
+    (function applyDayParam() {
+      try {
+        const dayParam = parseInt(new URLSearchParams(window.location.search).get("day"), 10);
+        if (!(dayParam >= 1 && dayParam <= itineraryData.length)) return;
+        const idx = dayParam - 1;
+        dashSelectedDayIdx = idx;
+        currentDayIdx = idx;
+        travelDayIdx = idx;
+        const sel = document.getElementById("todayDaySelector");
+        if (sel) sel.value = String(idx);
+        renderDashboardTodayCard();
+        renderDay(idx);
+        if (document.body.classList.contains("travel-mode")) {
+          renderTravelView();
+        } else {
+          switchMainTab("tab-itinerary");
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
