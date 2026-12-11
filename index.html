@@ -1581,8 +1581,12 @@
     .sec-heading{position:relative;padding-bottom:9px}
     .sec-heading::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;pointer-events:none;opacity:.85;
       background:url("data:image/svg+xml,%3Csvg width='18' height='6' viewBox='0 0 18 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q4.5 0 9 3 T18 3' fill='none' stroke='%238FBC7A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom/18px 6px}
-    .sheet-title,.tm-card h3{display:inline-block;padding:0 8px;
+    .tm-card h3{display:inline-block;padding:0 8px;
       background:linear-gradient(transparent 58%,rgba(233,196,106,.55) 58%,rgba(233,196,106,.55) 92%,transparent 92%)}
+    .sheet-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .sheet-title>span{padding:0 8px;border-radius:6px;
+      background:linear-gradient(transparent 58%,rgba(233,196,106,.55) 58%,rgba(233,196,106,.55) 92%,transparent 92%)}
+    .sheet-close{flex:none}
     /* 卡片貼紙化：厚白邊＋大圓角＋柔影 */
     .panel-card,.weather-bar,.tm-card,.today-hero-card,.budget-hero-box,.route-strip-card,.photo-card,.dash-kpi,.kid-task-item{
       border-radius:26px;box-shadow:0 0 0 3px var(--sticker-edge),0 8px 20px rgba(90,74,54,.16),0 2px 6px rgba(90,74,54,.10)}
@@ -1646,6 +1650,14 @@
     body.night-mode input[type="checkbox"]{background:#12241B !important;border-color:rgba(183,223,172,.55) !important}
     body.night-mode input[type="checkbox"]:checked{background:#2A1D1A !important}
     body.night-mode .bottom-nav{border-color:#2E4D38}
+    /* 更多選單磁磚統一：等高、icon 上文字下置中（修雪駕 SVG 未限尺寸撐高整列） */
+    .more-grid{grid-auto-rows:1fr}
+    .more-btn{height:88px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 2px;line-height:1.2}
+    .more-btn .bn-icon{display:flex;align-items:center;justify-content:center;height:32px;font-size:1.5rem;line-height:1}
+    .more-btn .bn-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .more-btn.active{background:var(--leaf-pale);color:#1E3A24;box-shadow:inset 0 0 0 2.5px #fff,0 3px 8px rgba(90,74,54,.25) !important;transform:rotate(-1deg)}
+    body.night-mode .more-btn.active{background:#2E4D38 !important;color:#F3EAD3 !important;box-shadow:inset 0 0 0 2.5px rgba(183,223,172,.55),0 3px 8px rgba(0,0,0,.4) !important}
+    body.night-mode .sheet-title>span{background:linear-gradient(transparent 58%,rgba(233,196,106,.32) 58%,rgba(233,196,106,.32) 92%,transparent 92%)}
     @media print{.bottom-nav{display:none !important}}
 
   </style>
@@ -5106,7 +5118,7 @@
       const btn = document.getElementById("bottomTravelBtn");
       if (btn) {
         btn.setAttribute("aria-pressed", String(Boolean(on)));
-        btn.innerHTML = on ? '<span class="bn-icon">📖</span>完整版' : '<span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V9a5 5 0 0 1 10 0v11"/><path d="M7 20h10"/><path d="M9.5 13h5v4h-5z"/><path d="M10 4.5a2 2 0 0 1 4 0"/></svg></span>旅行模式';
+        btn.innerHTML = on ? '<span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>完整版' : '<span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V9a5 5 0 0 1 10 0v11"/><path d="M7 20h10"/><path d="M9.5 13h5v4h-5z"/><path d="M10 4.5a2 2 0 0 1 4 0"/></svg></span>旅行模式';
       }
       if (typeof closeBottomSheets === "function") closeBottomSheets();
       try { localStorage.setItem(TRAVEL_MODE_KEY, on ? "1" : "0"); } catch (e) {}
@@ -5262,7 +5274,7 @@
     <div class="bottom-sheet-box">
       <div class="sheet-title"><span>🧭 更多功能</span><button type="button" class="sheet-close" aria-label="關閉更多功能" onclick="closeBottomSheets()">✕</button></div>
       <div class="more-grid">
-        <button type="button" class="more-btn" data-tab="tab-safety" onclick="switchMainTab('tab-safety')"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5"/></svg></span>雪駕脫困</button>
+        <button type="button" class="more-btn" data-tab="tab-safety" onclick="switchMainTab('tab-safety')"><span class="bn-icon">❄️</span>雪駕脫困</button>
         <button type="button" class="more-btn" data-tab="tab-budget" onclick="switchMainTab('tab-budget')"><span class="bn-icon">💰</span>預算分析</button>
         <button type="button" class="more-btn" data-tab="tab-bookings" onclick="switchMainTab('tab-bookings')"><span class="bn-icon">🎫</span>訂房預約</button>
         <button type="button" class="more-btn" data-tab="tab-kids" onclick="switchMainTab('tab-kids')"><span class="bn-icon">🧒</span>親子任務</button>
@@ -5289,9 +5301,9 @@
       <button type="button" class="bn-btn normal-only active" data-tab="tab-dashboard" onclick="switchMainTab('tab-dashboard')"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg></span>總覽</button>
       <button type="button" class="bn-btn normal-only" data-tab="tab-itinerary" onclick="switchMainTab('tab-itinerary')"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c4-1 3-6 7-7s3-5 7-6"/><circle cx="5" cy="19" r="2"/><path d="M19 3v5M16.5 5.5h5"/></svg></span>行程</button>
       <button type="button" class="bn-btn normal-only" id="bottomSearchBtn" aria-expanded="false" onclick="toggleSearchPanel()"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg></span>搜尋</button>
-      <button type="button" class="bn-btn bn-travel" id="bottomTravelBtn" aria-pressed="false" onclick="toggleTravelMode()"><span class="bn-icon">🚶</span>旅行模式</button>
+      <button type="button" class="bn-btn bn-travel" id="bottomTravelBtn" aria-pressed="false" onclick="toggleTravelMode()"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V9a5 5 0 0 1 10 0v11"/><path d="M7 20h10"/><path d="M9.5 13h5v4h-5z"/><path d="M10 4.5a2 2 0 0 1 4 0"/></svg></span>旅行模式</button>
       <button type="button" class="bn-btn normal-only" id="bottomMoreBtn" aria-expanded="false" onclick="toggleMoreSheet()"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.2 5.3 5.3 2.2-5.3 2.2L12 18.5l-2.2-5.3L4.5 11l5.3-2.2z"/><circle cx="19" cy="18.5" r="1.4"/></svg></span>更多</button>
-      <button type="button" class="bn-btn tm-only" onclick="travelOpenSafety()"><span class="bn-icon">❄️</span>雪駕脫困</button>
+      <button type="button" class="bn-btn tm-only" onclick="travelOpenSafety()"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5"/></svg></span>雪駕脫困</button>
       <button type="button" class="bn-btn tm-only" onclick="scrollToTmEmergency()"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/><path d="M12 8v6M9 11h6"/></svg></span>緊急聯絡</button>
     </div>
   </nav>
@@ -5365,7 +5377,7 @@
       const btn = document.getElementById("bottomTravelBtn");
       if (btn) {
         btn.setAttribute("aria-pressed", String(on));
-        btn.innerHTML = on ? '<span class="bn-icon">📖</span>完整版' : '<span class="bn-icon">🚶</span>旅行模式';
+        btn.innerHTML = on ? '<span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>完整版' : '<span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V9a5 5 0 0 1 10 0v11"/><path d="M7 20h10"/><path d="M9.5 13h5v4h-5z"/><path d="M10 4.5a2 2 0 0 1 4 0"/></svg></span>旅行模式';
       }
       const active = document.querySelector(".tab-pane.active");
       if (active) updateBottomNav(active.id);
