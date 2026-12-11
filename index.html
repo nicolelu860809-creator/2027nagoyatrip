@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 名古屋親子自駕 9 日遊｜宮崎駿吉卜力森林手帳</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* 宮崎駿吉卜力水彩森林系色票 */
@@ -1405,12 +1402,113 @@
     #searchPanel .search-results { margin: 10px 0 0; }
     @media print { .bottom-nav, .bottom-sheet, .sheet-backdrop { display: none !important; } }
 
+  
+    /* ==================== 吉卜力水彩手帳風（原創裝飾，離線可用） ==================== */
+    :root {
+      --paper: #FDF6E3; --paper-2: #FFFDF4; --ink: #3B2F23; --ink-soft: #5A4A36;
+      --forest-deep: #2F5D3A; --forest: #4E7A4A; --leaf: #8FBC7A; --leaf-pale: #E4F0D8;
+      --sky: #7FB8D8; --sky-pale: #E3F2F9; --clay: #C96F4A; --wheat: #E9C46A;
+      --wheat-pale: #FBF0C8; --alert: #B3261E;
+      --bg-meadow: var(--paper); --card-white: var(--paper-2);
+      --leaf-light: #CDE3B8; --sky-blue: var(--sky); --sky-soft: var(--sky-pale);
+      --catbus-amber: #E0A458; --kiki-terracotta: var(--clay); --konpeito-yellow: var(--wheat);
+      --border-w: 2px; --radius-lg: 24px; --radius-md: 18px; --radius-sm: 12px;
+      --shadow-solid: 0 6px 18px rgba(90,74,54,.16), 0 2px 5px rgba(90,74,54,.10);
+      --shadow-sm: 0 3px 9px rgba(90,74,54,.14);
+      --stitch: 1.5px dashed rgba(78,122,74,.55);
+    }
+    html { background-color: var(--paper); color: var(--ink);
+      font-family: ui-rounded, "Hiragino Maru Gothic ProN", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; }
+    body { color: var(--ink); background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse 340px 90px at 12% -30px, rgba(255,255,255,.95) 55%, transparent 72%),
+        radial-gradient(ellipse 420px 110px at 88% -45px, rgba(255,255,255,.9) 55%, transparent 72%),
+        radial-gradient(circle at 8% 22%, rgba(143,188,122,.20) 0%, transparent 34%),
+        radial-gradient(circle at 94% 30%, rgba(127,184,216,.20) 0%, transparent 36%),
+        radial-gradient(circle at 50% 78%, rgba(233,196,106,.14) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='34' height='34' viewBox='0 0 34 34' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='6' cy='8' r='1' fill='%23E7D9B8'/%3E%3Ccircle cx='24' cy='22' r='1.1' fill='%23DCE8C8'/%3E%3Cpath d='M17 30 q2-4 6-5 q-1 4-6 5' fill='%23C9DCB2' opacity='.6'/%3E%3C/svg%3E");
+      background-attachment: fixed; }
+    h1, h2, h3, .sec-heading, .today-title, .tm-title, .tm-date, .sheet-title {
+      font-family: ui-rounded, "Hiragino Maru Gothic ProN", "Songti TC", "PingFang TC", "Microsoft JhengHei", serif;
+      color: var(--forest-deep); letter-spacing: .01em; }
+    .sec-heading::before { content: "🌿 "; }
+    /* 手帳紙片卡 */
+    .panel-card, .weather-bar, .tm-card, .today-hero-card, .budget-hero-box, .route-strip-card, .photo-card {
+      background: linear-gradient(175deg, var(--paper-2) 0%, #FBF3DC 100%);
+      border: 2px solid rgba(78,122,74,.45); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-solid), inset 0 0 0 4px var(--paper-2), inset 0 0 0 5.5px rgba(78,122,74,.28); }
+    .today-hero-card { background: linear-gradient(150deg, #FDF3D0 0%, var(--leaf-pale) 100%); }
+    /* Hero：夏空＋山丘剪影 */
+    .hero-compact { border: 2px solid rgba(47,93,58,.5); border-radius: 26px; box-shadow: var(--shadow-solid);
+      background: linear-gradient(180deg, #A8D4EC 0%, #D9EFF7 62%, #FDF6E3 100%); }
+    .hero-title-group h1 { color: #274A30; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+    .hero-sub-pill, .offline-badge, .cd-pill, .today-badge, .status-badge, .route-total-badge, .height-pill {
+      border: 1.5px solid rgba(90,74,54,.55); box-shadow: 0 2px 5px rgba(90,74,54,.15); }
+    .offline-badge { background: var(--leaf-pale); }
+    .today-badge { background: var(--wheat); }
+    .scene-wrapper { border-top: 2px dashed rgba(78,122,74,.6); }
+    /* 按鈕：木牌／紙籤感 */
+    button, .map-btn, .map-pill { border-color: rgba(90,74,54,.6) !important;
+      box-shadow: 0 3px 8px rgba(90,74,54,.16) !important; }
+    button:active, .map-btn:active, .map-pill:active { transform: translateY(1px); }
+    .map-pill { background-color: var(--wheat-pale); }
+    .map-pill:hover, .map-pill:active { background-color: var(--wheat); }
+    .map-btn:hover, .map-btn:active { background-color: var(--sky-pale); }
+    .mode-btn.active, .city-btn.active, .day-btn.active, .dash-day-chip.active, .font-size-btn.active,
+    .tm-mode-btn.active, .tm-day-chip.active { background: var(--leaf) !important; color: #1E3A24 !important; }
+    .tm-day-chip.active { background: var(--wheat) !important; }
+    input, select, textarea { background: #FFFDF6 !important; color: var(--ink) !important;
+      border: 1.5px solid rgba(78,122,74,.6) !important; border-radius: 14px !important; }
+    input:focus, select:focus, textarea:focus { outline: 3px solid rgba(127,184,216,.55); outline-offset: 1px; }
+    details { border: var(--stitch); border-radius: var(--radius-md);
+      background: rgba(255,253,244,.65); }
+    summary { color: var(--forest-deep); }
+    .progress-wrap, .today-bar-track, .cat-bar-track { background: #EFE6CC !important;
+      border: 1.5px solid rgba(90,74,54,.45) !important; border-radius: 999px; overflow: hidden; }
+    .progress-bar, .today-bar-fill, .cat-bar-fill {
+      background: repeating-linear-gradient(45deg, var(--leaf) 0 10px, var(--forest) 10px 20px) !important; }
+    .search-result-item { border-bottom: 1.5px dashed rgba(78,122,74,.4); }
+    .search-hit { background: var(--wheat-pale); }
+    /* 底部功能列：深綠木牌 */
+    .bottom-nav { background: linear-gradient(180deg, #38663F 0%, var(--forest-deep) 100%);
+      border-top: 3px solid #24482C; box-shadow: 0 -6px 18px rgba(47,93,58,.35); }
+    .bn-btn { background: rgba(253,246,227,.14); color: #FDF6E3; border: 1.5px solid rgba(253,246,227,.4) !important;
+      border-radius: 16px; box-shadow: none !important; }
+    .bn-btn.active { background: var(--wheat); color: #3B2F23; border-color: #B98A2E !important; }
+    .bn-btn.bn-travel { background: var(--clay); color: #FFF8EC; border-color: rgba(255,248,236,.55) !important; }
+    .bn-btn.bn-travel.active { background: var(--wheat); color: #3B2F23; }
+    .bottom-sheet-box { background: linear-gradient(175deg, var(--paper-2), #FBF3DC);
+      border: 2px solid rgba(78,122,74,.55); border-radius: 24px; box-shadow: var(--shadow-solid); }
+    .sheet-backdrop { background: rgba(47,70,45,.45); }
+    .more-btn, .more-action-btn { background: var(--paper); border-radius: 16px; }
+    .more-btn.active { background: var(--leaf); color: #1E3A24; }
+    .sheet-close { background: #F6DDD2; }
+    /* 旅行模式 */
+    .tm-card { padding: 18px; }
+    .tm-event { border-bottom: 2px dashed rgba(78,122,74,.4); }
+    .tm-big-btn { border-radius: 20px; background: linear-gradient(180deg, #F2D488, var(--wheat)); }
+    .tm-big-btn.green { background: linear-gradient(180deg, #B9D9A3, var(--leaf)); }
+    .tm-big-btn.blue { background: linear-gradient(180deg, #C4E2F2, var(--sky)); color: #17384A; }
+    .tm-big-btn.pink { background: linear-gradient(180deg, #F3C6B2, #E8A184); }
+    .tm-big-btn.white { background: var(--paper-2); }
+    .tm-preview { background: var(--wheat-pale); border-color: rgba(90,74,54,.55); }
+    .tm-day-nav, .tm-day-chip, .tm-mode-btn { background: var(--paper-2); border-radius: 16px; }
+    /* 警示維持醒目 */
+    [class*="alert"], [class*="danger"], .badge-must { border-color: var(--alert) !important; }
+    /* 吉祥物與浮動鈕避開底部列（位置不變，只換質感） */
+    .buddy-reopen-btn { background: var(--paper-2); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+    @media print { body { background: #fff; } .panel-card, .weather-bar { box-shadow: none; } }
+
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="2027名古屋手帳" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#98CCE6" />
+  <meta name="theme-color" content="#2F5D3A" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2398CCE6'/%3E%3Crect y='125' width='180' height='55' fill='%23B8D8AE'/%3E%3Crect x='34' y='64' width='112' height='68' rx='22' fill='%23E9AA53' stroke='%232C3A2B' stroke-width='6'/%3E%3Cpolygon points='46,66 56,42 68,66' fill='%23E9AA53' stroke='%232C3A2B' stroke-width='5'/%3E%3Cpolygon points='112,66 124,42 134,66' fill='%23E9AA53' stroke='%232C3A2B' stroke-width='5'/%3E%3Ccircle cx='66' cy='96' r='11' fill='%23FFFDF8' stroke='%232C3A2B' stroke-width='5'/%3E%3Ccircle cx='114' cy='96' r='11' fill='%23FFFDF8' stroke='%232C3A2B' stroke-width='5'/%3E%3Ccircle cx='66' cy='96' r='4' fill='%232C3A2B'/%3E%3Ccircle cx='114' cy='96' r='4' fill='%232C3A2B'/%3E%3C/svg%3E" />
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%222027%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E8%A6%AA%E5%AD%90%E8%87%AA%E9%A7%95%E5%90%89%E5%8D%9C%E5%8A%9B%E6%89%8B%E5%B8%B3%22%2C%22short_name%22%3A%222027%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%89%8B%E5%B8%B3%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F6F5EC%22%2C%22theme_color%22%3A%22%2398CCE6%22%7D" />
 </head>

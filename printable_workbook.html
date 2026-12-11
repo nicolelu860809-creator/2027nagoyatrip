@@ -3,9 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <title>寶貝的 2027 名古屋・吉卜力與雪國冒險小冊子（A5直式・16頁完整版）</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     @page {
       size: A5 portrait;
@@ -251,6 +248,18 @@
       justify-content: center;
       background: #FFF;
     }
+  
+    /* 吉卜力水彩手帳風（列印版：淡底、省墨） */
+    :root { --ink: #3B2F23; }
+    body { font-family: ui-rounded, "Hiragino Maru Gothic ProN", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #F3EDD8; }
+    .a5-page { background: linear-gradient(175deg, #FFFDF4 0%, #FDF6E3 100%);
+      border: 2px dashed rgba(78,122,74,.65); border-radius: 6mm; }
+    h1, h2, h3 { color: #2F5D3A; }
+    .print-toolbar { background: #FFFDF4; border: 2px solid rgba(78,122,74,.6);
+      box-shadow: 0 4px 12px rgba(90,74,54,.18); }
+    @media print { .a5-page { border: none; border-radius: 0; background: #FFFDF8; } }
+
   </style>
 </head>
 <body>
