@@ -1206,6 +1206,13 @@
     .search-results.open { display:block; }
     .search-result-item { display:block; width:100%; text-align:left; background:var(--card-white); border:2px solid var(--ink); border-radius:10px; padding:8px 12px; margin-bottom:6px; font-family:inherit; font-size:0.92rem; font-weight:700; cursor:pointer; color:var(--ink); }
     .search-hit { outline:4px solid #E9AA53 !important; outline-offset:2px; }
+    .search-tag { display:inline-block; background:var(--konpeito-yellow); border:1.5px solid var(--ink); border-radius:999px; padding:0 8px; margin-right:6px; font-size:0.78rem; font-weight:900; vertical-align:1px; }
+    .quick-chip-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+    .quick-chip { flex:1 1 auto; min-height:48px; border:2.5px solid var(--ink); border-radius:12px; background:var(--card-white); color:var(--ink); font-family:inherit; font-size:1rem; font-weight:900; cursor:pointer; padding:6px 8px; }
+    .quick-chip.active { background:var(--leaf-light); }
+    .phrase-speak-btn { margin-top:6px; min-height:44px; border:2.5px solid var(--ink); border-radius:999px; background:var(--sky-soft,#DCEFF7); color:var(--ink); font-family:inherit; font-size:0.95rem; font-weight:900; cursor:pointer; padding:6px 16px; }
+    .tm-weather { font-size:1.05rem; font-weight:700; line-height:1.6; }
+    .tm-weather b { font-size:1.2rem; }
     .attraction-hours { font-size:0.86rem; line-height:1.6; }
     .attraction-hours a { color:#1D5C99; word-break:break-all; }
     .prep-sec { margin-top:12px; font-size:0.88rem; line-height:1.6; }
@@ -2211,6 +2218,20 @@
 
         <div style="background:var(--konpeito-yellow); border:2.5px solid var(--ink); border-radius:14px; padding:12px; margin-bottom:12px;">
           <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">✏️ 新增支出紀錄</div>
+          <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">⚡ 快速記帳：先點金額，再點分類，就記完了（天數／付款人用下方選的）</div>
+          <div class="quick-chip-row" id="quickAmountRow">
+            <button type="button" class="quick-chip" data-quick-amount="500" onclick="pickQuickAmount(500, this)">¥500</button>
+            <button type="button" class="quick-chip" data-quick-amount="1000" onclick="pickQuickAmount(1000, this)">¥1,000</button>
+            <button type="button" class="quick-chip" data-quick-amount="3000" onclick="pickQuickAmount(3000, this)">¥3,000</button>
+            <button type="button" class="quick-chip" data-quick-amount="5000" onclick="pickQuickAmount(5000, this)">¥5,000</button>
+          </div>
+          <div class="quick-chip-row" id="quickCatRow">
+            <button type="button" class="quick-chip" onclick="pickQuickCat('⛽ 油錢')">⛽ 油錢</button>
+            <button type="button" class="quick-chip" onclick="pickQuickCat('🍜 餐飲')">🍜 餐飲</button>
+            <button type="button" class="quick-chip" onclick="pickQuickCat('🎡 門票')">🎡 門票</button>
+            <button type="button" class="quick-chip" onclick="pickQuickCat('🛍️ 購物')">🛍️ 購物</button>
+          </div>
+          <div id="quickLogMsg" style="font-size:0.84rem; font-weight:900; margin-bottom:8px;" aria-live="polite"></div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
             <select id="expDay" class="form-ctrl">
               <option value="行前">行前準備</option>
@@ -2539,6 +2560,13 @@
             <a class="book-btn white" style="text-decoration:none;" href="printable_workbook.html" target="_blank" rel="noopener">🖨️ 列印小冊子</a>
           </div>
         </details>
+
+        <details class="booking-todo-fields prep-sec" id="prep-offline">
+          <summary>📴 9. 飛航模式離線測試（照著做，約 3 分鐘）</summary>
+          <div class="prep-note" style="margin:6px 0;">出發前在家先測一次：照順序一步一步做，做完一步勾一步。全部勾完代表沒網路也能用手帳（地圖導航與天氣需網路，離線看不到是正常的）。</div>
+          <div id="prepOfflineList"></div>
+          <div id="prepOfflineDone" style="display:none; background:var(--leaf-light); border:2.5px solid var(--ink); border-radius:12px; padding:10px 12px; font-weight:900; margin-top:8px;">✅ 離線測試完成！沒網路也能看行程、住宿電話、指指卡與車機號碼，放心出發。</div>
+        </details>
       </div>
     </div>
 
@@ -2672,11 +2700,13 @@
       <div style="display:flex; flex-direction:column; gap:8px;">
         <div class="mini-box" style="background:#FFF8E7;">
           <b>⛽ 加油站（紅色 Regular 油槍加滿＋收據）</b>
-          <div style="font-size:1.15rem; font-weight:900; margin:3px 0;">レギュラー満タンでお願いします。レシートもください。</div>
+          <div class="jp-phrase" style="font-size:1.05rem; font-weight:900; margin:3px 0;">レギュラー満タンでお願いします。レシートもください。</div>
+          <button type="button" class="phrase-speak-btn" onclick="speakJapanese(this)">🔊 唸給店員聽</button>
         </div>
         <div class="mini-box" style="background:#FFEAE6;">
           <b>🏥 4 歲幼兒買藥／看診症狀對照</b>
-          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;" id="allergyJpText">4歳の子供です。発熱（はつねつ）・鼻水（はなみず）・咳（せき）・腹痛（ふくつう）。薬のアレルギーはありません。</div>
+          <div class="jp-phrase" style="font-size:1.05rem; font-weight:900; margin:3px 0;" id="allergyJpText">4歳の子供です。発熱（はつねつ）・鼻水（はなみず）・咳（せき）・腹痛（ふくつう）。薬のアレルギーはありません。</div>
+          <button type="button" class="phrase-speak-btn" onclick="speakJapanese(this)">🔊 唸給店員聽</button>
           <div style="font-size:0.8rem; font-weight:900; color:#B3261E; margin-top:4px;">⚠️ 上句預設為「無藥物過敏」，出發前請確認是否符合實際狀況；若有藥物過敏，請在下方填藥名改句。</div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; align-items:center;">
             <button type="button" class="book-btn white" style="font-size:0.78rem;" onclick="setAllergyText(false)">無藥物過敏</button>
@@ -2686,23 +2716,28 @@
         </div>
         <div class="mini-box" style="background:#EBF5FA;">
           <b>🛏️ 飯店入住確認床圍（Bed Guard）＆併床</b>
-          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">チェックインをお願いします。予約していたベッドガードとハリウッドツインは用意されていますか？</div>
+          <div class="jp-phrase" style="font-size:1.05rem; font-weight:900; margin:3px 0;">チェックインをお願いします。予約していたベッドガードとハリウッドツインは用意されていますか？</div>
+          <button type="button" class="phrase-speak-btn" onclick="speakJapanese(this)">🔊 唸給店員聽</button>
         </div>
         <div class="mini-box" style="background:#EFF7EC;">
           <b>🥄 餐廳借兒童餐椅＆味噌醬分開裝</b>
-          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">大人2名と4歳の子供1名です。子供用の椅子と食器をお借りできますか？（味噌ダレは別添えでお願いします）</div>
+          <div class="jp-phrase" style="font-size:1.05rem; font-weight:900; margin:3px 0;">大人2名と4歳の子供1名です。子供用の椅子と食器をお借りできますか？（味噌ダレは別添えでお願いします）</div>
+          <button type="button" class="phrase-speak-btn" onclick="speakJapanese(this)">🔊 唸給店員聽</button>
         </div>
         <div class="mini-box" style="background:#FFF8E7;">
           <b>🍖 小孩點餐：肉烤全熟</b>
-          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">よく焼いてください。</div>
+          <div class="jp-phrase" style="font-size:1.05rem; font-weight:900; margin:3px 0;">よく焼いてください。</div>
+          <button type="button" class="phrase-speak-btn" onclick="speakJapanese(this)">🔊 唸給店員聽</button>
         </div>
         <div class="mini-box" style="background:#EBF5FA;">
           <b>🥛 小孩點餐：去冰常溫水</b>
-          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">氷なしのお水をください。</div>
+          <div class="jp-phrase" style="font-size:1.05rem; font-weight:900; margin:3px 0;">氷なしのお水をください。</div>
+          <button type="button" class="phrase-speak-btn" onclick="speakJapanese(this)">🔊 唸給店員聽</button>
         </div>
         <div class="mini-box" style="background:#EFF7EC;">
           <b>✂️ 小孩點餐：借剪麵夾（剪麵剪刀）</b>
-          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">麺を切るハサミを貸してください。</div>
+          <div class="jp-phrase" style="font-size:1.05rem; font-weight:900; margin:3px 0;">麺を切るハサミを貸してください。</div>
+          <button type="button" class="phrase-speak-btn" onclick="speakJapanese(this)">🔊 唸給店員聽</button>
         </div>
       </div>
     </div>
@@ -3780,6 +3815,29 @@
       amountInput.value = "";
       document.getElementById("expTaxFree").checked = false;
       renderExpenses();
+    };
+
+    // ⚡ 快速記帳：點金額 → 點分類即完成（沿用既有 addExpense 與資料格式）
+    let quickAmount = null;
+    window.pickQuickAmount = function(amount, btn) {
+      quickAmount = amount;
+      document.querySelectorAll("#quickAmountRow .quick-chip").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("expAmount").value = amount;
+      document.getElementById("expCurrency").value = "JPY";
+      const msg = document.getElementById("quickLogMsg");
+      if (msg) msg.textContent = `已選 ¥${amount.toLocaleString()}，再點下方分類就記完了 👇`;
+    };
+    window.pickQuickCat = function(cat) {
+      document.getElementById("expCat").value = cat;
+      const titleInput = document.getElementById("expTitle");
+      if (!titleInput.value.trim()) titleInput.value = cat.replace(/^\S+\s*/, "");
+      if (quickAmount) {
+        addExpense();
+        quickAmount = null;
+        document.querySelectorAll("#quickAmountRow .quick-chip").forEach(b => b.classList.remove("active"));
+        const msg = document.getElementById("quickLogMsg");
+        if (msg) msg.textContent = `✅ 已記一筆 ${cat}（可在下方紀錄刪除或改天數重記）`;
+      }
     };
 
     window.deleteExpense = function(id) {
@@ -4888,6 +4946,38 @@
     };
     renderPrepChecks();
 
+    // 📴 飛航模式離線測試逐步清單（勾選存本機，納入備份）
+    const OFFLINE_CHECKS_KEY = "nagoya_2027_offline_checks_v1";
+    let offlineChecksState = {};
+    try { offlineChecksState = JSON.parse(localStorage.getItem(OFFLINE_CHECKS_KEY) || "{}") || {}; } catch (e) { offlineChecksState = {}; }
+    const OFFLINE_STEPS = [
+      ["off-1", "第 1 步：連上網路，開啟手帳一次，往下滑重新整理，確認內容正常（讓離線版更新到最新）"],
+      ["off-2", "第 2 步：開啟手機的「飛航模式」（下拉通知列點飛機圖示）"],
+      ["off-3", "第 3 步：把瀏覽器完全關閉，再重新開啟手帳，確認行程看得到"],
+      ["off-4", "第 4 步：切到「旅行模式」，確認今天行程、今晚住宿與電話都看得到"],
+      ["off-5", "第 5 步：在旅行模式點「🗣️ 日文指指卡」，確認句子打得開"],
+      ["off-6", "第 6 步：在旅行模式點「📟 車機 TEL／Mapcode」，確認號碼打得開"],
+      ["off-7", "第 7 步：關閉飛航模式，恢復網路。完成！"]
+    ];
+    function saveOfflineChecks() { try { localStorage.setItem(OFFLINE_CHECKS_KEY, JSON.stringify(offlineChecksState)); } catch (e) {} }
+    window.toggleOfflineCheck = function(id, checked) {
+      if (checked) offlineChecksState[id] = true; else delete offlineChecksState[id];
+      saveOfflineChecks();
+      renderOfflineChecks();
+    };
+    window.renderOfflineChecks = function() {
+      const box = document.getElementById("prepOfflineList");
+      if (!box) return;
+      box.innerHTML = OFFLINE_STEPS.map(([id, text]) => {
+        const done = !!offlineChecksState[id];
+        return `<label class="prep-check ${done ? "done" : ""}"><input type="checkbox" ${done ? "checked" : ""} onchange="toggleOfflineCheck('${id}', this.checked)" /><span>${text}</span></label>`;
+      }).join("");
+      const allDone = OFFLINE_STEPS.every(([id]) => offlineChecksState[id]);
+      const doneEl = document.getElementById("prepOfflineDone");
+      if (doneEl) doneEl.style.display = allDone ? "block" : "none";
+    };
+    renderOfflineChecks();
+
     // ==================== 💾 完整 JSON 備份與還原功能 ====================
     function buildBackupPayload() {
       return {
@@ -4914,6 +5004,7 @@
             ghibliSlot: localStorage.getItem("nagoya_2027_ghibli_slot") || ""
           },
           prepChecks: (typeof prepChecksState !== "undefined" ? prepChecksState : {}),
+          offlineChecks: (typeof offlineChecksState !== "undefined" ? offlineChecksState : {}),
           committedAmounts: (typeof committedAmounts !== "undefined" ? committedAmounts : {})
         }
       };
@@ -4965,6 +5056,7 @@
           if (Array.isArray(d.photoAlbum)) { photoAlbum = d.photoAlbum; saveAlbum(); }
           if (d.checklistsState && typeof d.checklistsState === "object") { checklistsState = d.checklistsState; saveChecklists(); }
           if (d.prepChecks && typeof d.prepChecks === "object") { prepChecksState = d.prepChecks; savePrepChecks(); }
+          if (d.offlineChecks && typeof d.offlineChecks === "object") { offlineChecksState = d.offlineChecks; saveOfflineChecks(); }
           if (d.committedAmounts && typeof d.committedAmounts === "object") { ["stay","car","tickets","other"].forEach(k => { const v = parseFloat(d.committedAmounts[k]); committedAmounts[k] = (!isNaN(v) && v > 0) ? v : 0; }); saveCommitted(); syncCommittedInputs(); }
           if (d.insuranceNote && typeof d.insuranceNote === "object") { if (document.getElementById("insRentalPhone")) document.getElementById("insRentalPhone").value = d.insuranceNote.rentalPhone || ""; if (document.getElementById("insPolicyNo")) document.getElementById("insPolicyNo").value = d.insuranceNote.policyNo || ""; saveInsuranceNote(); }
 
@@ -4983,6 +5075,7 @@
           renderChecklist("todo");
           renderChecklist("pack");
           if (typeof renderPrepChecks === "function") renderPrepChecks();
+          if (typeof renderOfflineChecks === "function") renderOfflineChecks();
 
           alert("✅ 已成功從 JSON 備份檔還原所有旅程資料！");
         } catch (err) {
@@ -5094,6 +5187,7 @@
             <button type="button" class="tm-day-nav" aria-label="後一天" ${idx === itineraryData.length - 1 ? "disabled" : ""} onclick="selectTravelDay(${idx + 1})">›</button>
           </div>
           <div class="tm-mode-row">${modeBtns}</div>
+          <div class="tm-card"><h3>🌤️ ${isToday ? "今天" : tmEsc(d.day)}天氣</h3><div class="tm-weather" id="tmWeather">查詢中…</div></div>
           <a class="tm-big-btn" href="${tmEsc(d.directNavUrl)}" target="_blank" rel="noopener noreferrer">${tmEsc(d.directNavLabel)}</a>
           <div class="tm-card">
             <h3>🗓️ ${isToday ? "今天" : tmEsc(d.day)}行程</h3>
@@ -5123,6 +5217,59 @@
         </div>`;
       const activeChip = view.querySelector(".tm-day-chip.active");
       if (activeChip) activeChip.scrollIntoView({ block: "nearest", inline: "center" });
+      loadTravelWeather(idx);
+    }
+
+    // 🌤️ 旅行模式天氣小卡：依當天目的地查 Open-Meteo，離線/失敗顯示友善提示不破版
+    const TRAVEL_WEATHER_CITY_BY_DAY = [0, 0, 0, 1, 2, 3, 0, 0, 0]; // 名古屋/名古屋/名古屋/高山/白川鄉/下呂/名古屋/名古屋/名古屋
+    const TM_WEATHER_CACHE_KEY = "nagoya_2027_tm_weather_v1";
+    let tmWeatherToken = 0;
+    function tmWeatherHtml(cityName, dateStr, daily) {
+      const w = (typeof wmoToEmoji === "function") ? wmoToEmoji(daily.weather_code[0]) : { icon: "🌤️", label: "" };
+      const tMin = Math.round(daily.temperature_2m_min[0]);
+      const tMax = Math.round(daily.temperature_2m_max[0]);
+      const pop = daily.precipitation_probability_max && daily.precipitation_probability_max[0] != null ? daily.precipitation_probability_max[0] : null;
+      const snow = daily.snowfall_sum && daily.snowfall_sum[0] != null ? daily.snowfall_sum[0] : null;
+      let extra = "";
+      if (snow != null && snow > 0) extra += `・❄️ 降雪約 ${snow} cm，雪駕放慢、預留時間`;
+      else if (pop != null) extra += `・💧 降雨機率 ${pop}%`;
+      return `<b>${w.icon} ${tmEsc(cityName)} ${tmEsc(w.label)}</b> ${tMin}°～${tMax}°C${extra}<div class="tm-note">${tmEsc(dateStr.replace(/-/g, "/"))} 預報（Open-Meteo）</div>`;
+    }
+    async function loadTravelWeather(idx) {
+      const el = document.getElementById("tmWeather");
+      if (!el) return;
+      const token = ++tmWeatherToken;
+      const city = (typeof weatherCities !== "undefined") ? weatherCities[TRAVEL_WEATHER_CITY_BY_DAY[idx] || 0] : null;
+      const dateStr = TRAVEL_TRIP_DATES[idx];
+      if (!city) { el.textContent = "天氣暫時查不到，不影響行程使用。"; return; }
+      let cache = {};
+      try { cache = JSON.parse(localStorage.getItem(TM_WEATHER_CACHE_KEY) || "{}") || {}; } catch (e) {}
+      const cacheKey = city.name + "|" + dateStr;
+      if (cache[cacheKey]) el.innerHTML = tmWeatherHtml(city.name, dateStr, cache[cacheKey]) + `<div class="tm-note">（離線快取，連網後自動更新）</div>`;
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&timezone=Asia%2FTokyo&start_date=${dateStr}&end_date=${dateStr}`;
+        const ctrl = ("AbortController" in window) ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+        const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+        if (timer) clearTimeout(timer);
+        const data = await res.json();
+        if (token !== tmWeatherToken) return;
+        const daily = data && data.daily;
+        if (!daily || !daily.time || !daily.time.length || daily.temperature_2m_max[0] == null) throw new Error("no forecast");
+        cache[cacheKey] = daily;
+        try { localStorage.setItem(TM_WEATHER_CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
+        const el2 = document.getElementById("tmWeather");
+        if (el2) el2.innerHTML = tmWeatherHtml(city.name, dateStr, daily);
+      } catch (e) {
+        if (token !== tmWeatherToken) return;
+        const el2 = document.getElementById("tmWeather");
+        if (el2 && !cache[cacheKey]) {
+          const daysAway = Math.round((new Date(dateStr + "T00:00:00+09:00") - Date.now()) / 86400000);
+          el2.innerHTML = daysAway > 14
+            ? `${tmEsc(city.name)}：出發前約 10 天再看這天的預報最準，現在先不用擔心。`
+            : `${tmEsc(city.name)}天氣暫時查不到（可能離線），連上網路後重新整理就會顯示，不影響行程使用。`;
+        }
+      }
     }
 
     window.selectTravelDay = function(idx) {
@@ -5173,6 +5320,28 @@
   </script>
 
   <script>
+    // ==================== 🔊 指指卡日文發音 ====================
+    window.speakJapanese = function(btn) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        const box = btn.closest(".mini-box");
+        const jp = box ? box.querySelector(".jp-phrase") : null;
+        const text = jp ? jp.textContent.trim() : "";
+        if (!text) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ja-JP";
+        u.rate = 0.9;
+        const jaVoice = (window.speechSynthesis.getVoices() || []).find(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+        if (jaVoice) u.voice = jaVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    };
+    try { if ("speechSynthesis" in window) window.speechSynthesis.getVoices(); } catch (e) {}
+    if (!("speechSynthesis" in window)) {
+      document.querySelectorAll(".phrase-speak-btn").forEach(b => { b.style.display = "none"; });
+    }
+
     // ==================== 🔍 站內搜尋 ＋ 🔗 分享單日（?day=1..9） ====================
     function stripHtmlText(html) {
       return String(html == null ? "" : html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
@@ -5183,14 +5352,14 @@
       itineraryData.forEach((d, dayIdx) => {
         Object.keys(d.modes || {}).forEach(mode => {
           (d.modes[mode] || []).forEach((ev, evIdx) => {
-            items.push({ kind: "event", dayIdx, mode, evIdx,
+            items.push({ kind: "event", dayIdx, mode, evIdx, tag: d.day,
               label: `${d.day}（${d.date}）${modeNames[mode] || mode}｜${ev.time} ${stripHtmlText(ev.title)}`,
               text: stripHtmlText([ev.title, ev.desc, ev.food, d.parking, d.rain].join(" ")) });
           });
         });
       });
       bookingsList.forEach(b => {
-        items.push({ kind: "booking", id: b.id, label: `訂房預約｜${b.name}`,
+        items.push({ kind: "booking", id: b.id, tag: "訂房預約", label: `訂房預約｜${b.name}`,
           text: stripHtmlText([b.name, b.date, b.address, b.note, (BOOKING_VERIFIED_DETAILS[b.id] || []).map(r => r[0] + r[1]).join(" ")].join(" ")) });
       });
       [["prep-countdown","出發前倒數清單 吉卜力 樂高 住宿 租車 換匯 eSIM 保險 離線實測 備份 行李秤重"],
@@ -5200,11 +5369,12 @@
        ["prep-kid-limits","小孩身高 年齡限制 樂高樂園 LEGOLAND 吉卜力 兒童票 推車 哺乳室 尿布台 陪同"],
        ["prep-rest-stops","休息站 加油 停車 SA PA 道の駅 ひるがの高原 長良川 白川鄉停車場 金城ふ頭 雪鏈管制 路況"],
        ["prep-onsen","溫泉 水明館 下呂 貸切風呂 家庭風呂 兒童浴衣 刺青 混浴 泳衣"],
-       ["prep-share","分享給家人 先生 同步 備份 匯出 匯入 列印小冊子"]].forEach(([id, text]) => {
-        items.push({ kind: "prep", id, label: "出發準備｜" + text.split(" ")[0], text });
+       ["prep-share","分享給家人 先生 同步 備份 匯出 匯入 列印小冊子"],
+       ["prep-offline","離線測試 飛航模式 沒網路 旅行模式 指指卡 車機"]].forEach(([id, text]) => {
+        items.push({ kind: "prep", id, tag: "出發準備", label: "出發準備｜" + text.split(" ")[0], text });
       });
       if (typeof carNaviSpots !== "undefined") carNaviSpots.forEach(sp => {
-        items.push({ kind: "carNavi", label: `車機速查｜${sp.day} ${sp.name}`, text: stripHtmlText([sp.name, sp.tel, sp.note].join(" ")) });
+        items.push({ kind: "carNavi", tag: sp.day || "車機速查", label: `車機速查｜${sp.day} ${sp.name}`, text: stripHtmlText([sp.name, sp.tel, sp.note].join(" ")) });
       });
       return items;
     }
@@ -5217,7 +5387,7 @@
       const hits = buildSearchIndex().filter(it => (it.label + " " + it.text).toLowerCase().includes(qLower)).slice(0, 30);
       box.className = "search-results open";
       if (!hits.length) { box.innerHTML = `<div class="search-result-item">找不到「${q}」，換個關鍵字試試（例如：停車、溫泉、早餐、吉卜力）</div>`; return; }
-      box.innerHTML = hits.map((it, i) => `<button type="button" class="search-result-item" onclick="goSearchResult(${i})">${it.label}</button>`).join("");
+      box.innerHTML = hits.map((it, i) => `<button type="button" class="search-result-item" onclick="goSearchResult(${i})"><span class="search-tag">${it.tag || ""}</span>${it.label}</button>`).join("");
       window._searchHits = hits;
     };
     window.goSearchResult = function(i) {
