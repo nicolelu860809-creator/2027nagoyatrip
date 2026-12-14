@@ -1327,8 +1327,9 @@
     .tm-day-row { display:flex; gap:8px; align-items:stretch; margin-bottom:10px; }
     .tm-day-nav { flex:0 0 56px; min-height:56px; font-size:1.4rem; font-weight:900; border:2.5px solid var(--ink); border-radius:16px; background:var(--card-white); color:var(--ink); font-family:inherit; cursor:pointer; box-shadow:var(--shadow-sm); }
     .tm-day-nav:disabled { opacity:0.35; }
-    .tm-day-chips { flex:1; display:grid; grid-template-columns:repeat(9,1fr); gap:4px; }
-    .tm-day-chip { min-height:56px; border:2px solid var(--ink); border-radius:12px; background:var(--card-white); color:var(--ink); font-family:inherit; font-size:0.95rem; font-weight:900; cursor:pointer; padding:2px 0; }
+    .tm-day-chips { flex:1 1 auto; min-width:0; display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:2px; }
+    .tm-day-chips::-webkit-scrollbar { display:none; }
+    .tm-day-chip { flex:0 0 auto; min-width:52px; min-height:56px; border:2px solid var(--ink); border-radius:12px; background:var(--card-white); color:var(--ink); font-family:inherit; font-size:0.95rem; font-weight:900; cursor:pointer; padding:2px 0; }
     .tm-day-chip span { display:block; font-size:0.72rem; font-weight:700; }
     .tm-day-chip.active { background:var(--konpeito-yellow); }
     .tm-mode-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
@@ -2691,6 +2692,18 @@
           <b>🥄 餐廳借兒童餐椅＆味噌醬分開裝</b>
           <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">大人2名と4歳の子供1名です。子供用の椅子と食器をお借りできますか？（味噌ダレは別添えでお願いします）</div>
         </div>
+        <div class="mini-box" style="background:#FFF8E7;">
+          <b>🍖 小孩點餐：肉烤全熟</b>
+          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">よく焼いてください。</div>
+        </div>
+        <div class="mini-box" style="background:#EBF5FA;">
+          <b>🥛 小孩點餐：去冰常溫水</b>
+          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">氷なしのお水をください。</div>
+        </div>
+        <div class="mini-box" style="background:#EFF7EC;">
+          <b>✂️ 小孩點餐：借剪麵夾（剪麵剪刀）</b>
+          <div style="font-size:1.05rem; font-weight:900; margin:3px 0;">麺を切るハサミを貸してください。</div>
+        </div>
       </div>
     </div>
   </div>
@@ -2723,6 +2736,7 @@
       <img id="lbImg" src="" alt="回憶大圖" style="width:100%; max-height:60vh; object-fit:contain; border:2px solid var(--ink); border-radius:12px; margin-bottom:8px;" />
       <div id="lbMeta" style="font-weight:700; font-size:0.88rem; margin-bottom:4px;"></div>
       <div id="lbCaption" style="font-size:0.95rem; margin-bottom:10px;"></div>
+      <a id="lbDownload" class="book-btn green" style="display:block; width:100%; text-align:center; text-decoration:none; margin-bottom:8px; box-sizing:border-box;" href="" download="nagoya-photo.jpg">⬇️ 下載原圖</a>
       <button type="button" class="book-btn pink" style="width:100%;" onclick="closeModal('photoLightbox')">✕ 關閉照片</button>
     </div>
   </div>
@@ -3413,16 +3427,16 @@
           orig: [
             { time: "10:45 - 14:45", tr: "自駕 35 分", must: true, title: `★ 必去：三井 Outlet 爵士之夢長島 ＆ 麵包超人雙軌攻略`, desc: `逛 ${gm("三井 Outlet 爵士之夢長島", "三井アウトレットパーク ジャズドリーム長島")}（隨身帶護照辦退稅，可順買伊勢名物「赤福」）；緊鄰步行 2 分鐘就是 ${gm("名古屋麵包超人兒童博物館", "名古屋アンパンマンこどもミュージアム＆パーク")} 備援放電！`, food: `🍜 園區美食街名古屋名物 ${gm("矢場とん 長島店", "矢場とん ジャズドリーム長島店")} 或親子丼。` },
             { time: "15:30 - 17:00", tr: "跨海自駕 40 分", must: true, title: `★ 必去：波音博物館 FLIGHT OF DREAMS（機場 T2 旁）`, desc: `參觀 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")}，真實波音 787 機翼下有大型室內攀爬網與滑梯。⚠️ Flight Park 17:00 閉園（Seattle Terrace 至 18:30），且還車前加油站 17:30 關門，請預留加油還車時間（查證 2026-12-11）。`, food: `🍔 ${gm("SEATTLE TERRACE", "シアトルテラス FLIGHT OF DREAMS")} 用餐，外帶 ${gm("天むす千壽", "天むす千寿")} 炸蝦飯糰與 ${gm("仙貝之里", "えびせんべいの里 セントレア")} 蝦餅。` },
-            { time: "18:00", tr: "還車＋入住", must: false, title: `機場滿油還車 ➔ 入住中部機場酒店整理 6 大箱行李`, desc: `<strong>⚠️ 還車前加油、檢查與 ETC 結算若只留約 15 分鐘太趕，建議提早 30–45 分鐘離開波音館（約 17:15 前出發）。</strong>加滿油（出示指指卡「レギュラー満タン」），還車後走空橋進 ${gm("中部機場酒店", "セントレアホテル")}，免稅品放行李箱最上層。` }
+            { time: "18:00", tr: "還車＋入住", must: false, title: `機場滿油還車 ➔ 入住中部機場酒店整理 6 大箱行李`, desc: `<strong>⚠️ 還車前加油、檢查與 ETC 結算若只留約 15 分鐘太趕，建議 17:00 前離開波音館去加油（加油站 17:30 關門）。</strong>加滿油（出示指指卡「レギュラー満タン」），還車後走空橋進 ${gm("中部機場酒店", "セントレアホテル")}，免稅品放行李箱最上層。` }
           ],
           rain: [
-            { time: "10:45 - 17:45", tr: "遮雨廊道＋全室內", must: true, title: `☔ 雨天備案：Outlet 遮雨廊道採買 ➔ 提早轉戰全室內波音博物館`, desc: `長島 Outlet 樓層間有寬敞遮雨廊道；若雨勢較大可提早於 14:00 開車前往 100% 全室內的 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")}，在巨型波音 787 機翼下玩室內滑梯與攀爬網！` }
+            { time: "10:45 - 17:00", tr: "遮雨廊道＋全室內", must: true, title: `☔ 雨天備案：Outlet 遮雨廊道採買 ➔ 提早轉戰全室內波音博物館`, desc: `長島 Outlet 樓層間有寬敞遮雨廊道；若雨勢較大可提早於 14:00 開車前往 100% 全室內的 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")}，在巨型波音 787 機翼下玩室內滑梯與攀爬網！⚠️ Flight Park 17:00 閉園、機場島加油站 17:30 關門，請 17:00 前離開波音館去加油還車，避免撲空。` }
           ],
           snow: [
-            { time: "10:45 - 17:45", tr: "海灣平地全室內", must: false, title: `❄️ 雪天備案：海灣平地無積雪，Outlet ＋ 波音博物館照常暢玩`, desc: `長島與中部機場皆位於伊勢灣海邊平地，幾乎不會積雪，全天室內行程不受影響。` }
+            { time: "10:45 - 17:00", tr: "海灣平地全室內", must: false, title: `❄️ 雪天備案：海灣平地無積雪，Outlet ＋ 波音博物館照常暢玩`, desc: `長島與中部機場皆位於伊勢灣海邊平地，幾乎不會積雪，全天室內行程不受影響。⚠️ Flight Park 17:00 閉園、機場島加油站 17:30 關門，請 17:00 前離開波音館去加油還車，避免撲空。` }
           ],
           easy: [
-            { time: "11:00 - 17:30", tr: "爸爸顧娃／媽媽血拼", must: true, title: `🧸 親子輕鬆模式：雙軌分工（麵包超人館 ＋ Outlet 快速採買）`, desc: `爸爸帶 4 歲寶貝在緊鄰的 ${gm("名古屋麵包超人兒童博物館", "名古屋アンパンマンこどもミュージアム＆パーク")} 玩 2 小時，媽媽專心在 Outlet 採買童裝與精品，15:30 集合去波音館喝咖啡！` }
+            { time: "11:00 - 17:00", tr: "爸爸顧娃／媽媽血拼", must: true, title: `🧸 親子輕鬆模式：雙軌分工（麵包超人館 ＋ Outlet 快速採買）`, desc: `爸爸帶 4 歲寶貝在緊鄰的 ${gm("名古屋麵包超人兒童博物館", "名古屋アンパンマンこどもミュージアム＆パーク")} 玩 2 小時，媽媽專心在 Outlet 採買童裝與精品，15:30 集合去波音館喝咖啡！⚠️ Flight Park 17:00 閉園、機場島加油站 17:30 關門，請 17:00 前離開波音館去加油還車，避免撲空。` }
           ]
         }
       },
@@ -4384,6 +4398,12 @@
       const item = photoAlbum.find(p => p.id === id);
       if (!item) return;
       document.getElementById("lbImg").src = item.imgData;
+      const dl = document.getElementById("lbDownload");
+      if (dl) {
+        dl.href = item.imgData;
+        const extMatch = /^data:image\/(\w+)/.exec(item.imgData || "");
+        dl.download = "nagoya-" + String(item.dayTag || "photo").replace(/[^\w-]+/g, "-") + "-" + item.id + "." + (extMatch ? extMatch[1].replace("jpeg", "jpg") : "jpg");
+      }
       document.getElementById("lbMeta").textContent = `${item.dayTag} ｜ ${item.mood}`;
       document.getElementById("lbCaption").textContent = item.caption;
       openModal("photoLightbox");
@@ -5082,6 +5102,10 @@
           </div>
           ${lodgingHtml}
           ${rentalBtn}
+          <div class="tm-grid2" style="margin-bottom:10px;">
+            <button type="button" class="tm-big-btn blue" onclick="openModal('modalCarNavi')">📟 車機 TEL／Mapcode</button>
+            <button type="button" class="tm-big-btn green" onclick="openModal('modalPhrases')">🗣️ 日文指指卡</button>
+          </div>
           ${tomorrowHtml}
           <button type="button" class="tm-big-btn pink" onclick="travelQuickLog()">✏️ 快速記一筆花費</button>
           <button type="button" class="tm-big-btn blue" onclick="travelOpenSafety()">❄️ 雪駕脫困（完整步驟）</button>
@@ -5097,6 +5121,8 @@
           <button type="button" class="tm-big-btn white" onclick="shareDay(${idx})">🔗 分享這一天</button>
           <button type="button" class="tm-big-btn white" onclick="setTravelMode(false)">📖 回到完整版</button>
         </div>`;
+      const activeChip = view.querySelector(".tm-day-chip.active");
+      if (activeChip) activeChip.scrollIntoView({ block: "nearest", inline: "center" });
     }
 
     window.selectTravelDay = function(idx) {
@@ -5187,7 +5213,8 @@
       const box = document.getElementById("siteSearchResults");
       const q = (input.value || "").trim();
       if (!q) { box.className = "search-results"; box.innerHTML = ""; return; }
-      const hits = buildSearchIndex().filter(it => (it.label + " " + it.text).includes(q)).slice(0, 30);
+      const qLower = q.toLowerCase();
+      const hits = buildSearchIndex().filter(it => (it.label + " " + it.text).toLowerCase().includes(qLower)).slice(0, 30);
       box.className = "search-results open";
       if (!hits.length) { box.innerHTML = `<div class="search-result-item">找不到「${q}」，換個關鍵字試試（例如：停車、溫泉、早餐、吉卜力）</div>`; return; }
       box.innerHTML = hits.map((it, i) => `<button type="button" class="search-result-item" onclick="goSearchResult(${i})">${it.label}</button>`).join("");
@@ -5381,6 +5408,10 @@
       }
       const active = document.querySelector(".tab-pane.active");
       if (active) updateBottomNav(active.id);
+      // 字體按鈕在底部 #moreSheet，中段 initUiPrefs 執行時尚未載入，這裡再同步一次選中狀態
+      if (typeof setFontSize === "function") {
+        try { setFontSize(localStorage.getItem("nagoya_2027_font_size") === "large" ? "large" : "normal"); } catch (e) { setFontSize(document.documentElement.classList.contains("font-large") ? "large" : "normal"); }
+      }
     })();
 
     // ==================== 夜間模式 ====================
