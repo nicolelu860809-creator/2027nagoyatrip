@@ -993,6 +993,11 @@
       height: 100%;
       transition: width 0.3s ease;
     }
+    .close-warn { display:inline-block; background:#FDECEA; color:#B3261E; border:1.8px solid #B3261E; border-radius:999px; padding:1px 9px; font-size:0.78rem; font-weight:900; margin-top:4px; }
+    .daily-bar-row { display:grid; grid-template-columns:64px 1fr; gap:8px; align-items:center; margin-bottom:7px; font-size:0.8rem; font-weight:700; }
+    .daily-bar-track { background:var(--card-white); border:1.5px solid var(--ink); border-radius:999px; height:16px; overflow:hidden; min-width:0; }
+    .daily-bar-fill { height:100%; background:var(--forest); transition:width 0.3s ease; }
+    .daily-bar-val { font-size:0.76rem; font-weight:700; margin-top:1px; }
 
     /* ==================== 訂房與預約管理中心樣式 ==================== */
     .status-badge {
@@ -2208,6 +2213,11 @@
           </div>
         </div>
 
+        <div class="chart-box">
+          <div style="font-weight:700; font-size:0.92rem; margin-bottom:8px;">📅 每日花費長條圖（台幣換算，依上方匯率）</div>
+          <div id="dailyBarsContainer"></div>
+        </div>
+
         <div style="background:var(--bg-meadow); border:2px solid var(--ink); border-radius:12px; padding:8px 12px; margin-bottom:12px; font-size:0.84rem;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; margin-bottom:6px;">
             <b>👥 付款人墊付統計：</b>
@@ -3305,7 +3315,7 @@
         modes: {
           orig: [
             { time: "08:30 - 09:15", tr: "機場取車", must: false, title: `Travel Car Rent 中部機場店取車（P2 H 區會合）`, desc: `取車指引（Trip.com）：① 抵達 T1 後跟著「停車場」指示牌直行 ② 依【P2】指示牌左轉，前往 P2 的 H 區停車場，工作人員將在該處會合協助取車 ③ 抵達 T2 後跟著「T1」指示牌左轉，搭電梯至 2 樓。後續步驟依 Trip.com 訂單頁為準。檢查 5 重點：① <strong>2WD前驅＋全車雪胎</strong>（順問現場有無 4WD 或可加租布製雪鏈 AutoSock）② <strong>實體 ETC 卡</strong> ③ 兒童汽座 ④ 後車廂附除雪刷 ⑤ 外觀拍照。` },
-            { time: "10:00 - 17:00", tr: "自駕 31 分", must: true, title: `★ 必去：日本樂高樂園（Legoland Japan）`, desc: `導航至 ${gm("日本樂高樂園", "レゴランド・ジャパン")}！<strong>4歲起需購兒童票</strong>；入園先量身高領手環（100–105cm 關鍵分界），暢玩杜普羅區、駕駛學校與消防隊。<strong>⚠️ 節奏提醒：10:00–17:00 時間較長，請預留午睡與排隊緩衝，孩子累了就提早離園；名古屋城不要硬排在同一天。</strong>`, food: `🍔 園區午餐：${gm("Brick House Burgers", "ブリック・ハウス・バーガー レゴランド")} 積木薯條漢堡。` },
+            { time: "10:00 - 17:00", tr: "自駕 31 分", must: true, title: `★ 必去：日本樂高樂園（Legoland Japan）`, closeWarn: "⚠️ 17:00 閉園（平日常規時間，出發前看官方日曆）：行程排到閉園，請提早離園往停車場", desc: `導航至 ${gm("日本樂高樂園", "レゴランド・ジャパン")}！<strong>4歲起需購兒童票</strong>；入園先量身高領手環（100–105cm 關鍵分界），暢玩杜普羅區、駕駛學校與消防隊。<strong>⚠️ 節奏提醒：10:00–17:00 時間較長，請預留午睡與排隊緩衝，孩子累了就提早離園；名古屋城不要硬排在同一天。</strong>`, food: `🍔 園區午餐：${gm("Brick House Burgers", "ブリック・ハウス・バーガー レゴランド")} 積木薯條漢堡。` },
             { time: "18:00", tr: "自駕 27 分", must: false, title: `入住名古屋東急飯店（連住 2 晚）＆榮商圈晚餐`, desc: `確認櫃檯已放置預約的免費床邊護欄（Bed Guard）與併床。`, food: `🍱 晚餐：${gm("あつた蓬萊軒 松坂屋店", "あつた蓬莱軒 松坂屋店")} 鰻魚飯三吃（若抽號碼牌需等 1 小時，可先帶寶貝去樓上兒童樓層或旁邊 PARCO 吹暖氣逛玩具）；免排隊備案：${gm("鳥開總本家 榮店", "鳥開総本家 栄")} 親子丼或松坂屋 B1 熟食便當回房吃。` }
           ],
           rain: [
@@ -3337,7 +3347,7 @@
         modes: {
           orig: [
             { time: "08:00 - 09:00", tr: "步行 4 分", must: false, title: `體驗名古屋靈魂「喫茶店 Morning」早餐文化`, desc: `步行至 ${gm("コメダ珈琲店 榮店", "コメダ珈琲店 栄広小路店")}（點飲料送現烤奶油厚片吐司＋水煮蛋）或 ${gm("コンパル 榮西店", "コンパル 栄西店")} 現炸海老三明治。` },
-            { time: "09:15 - 15:30", tr: "自駕 26 分", must: true, title: `★ 必去：吉卜力公園（大倉庫＋魔女之谷）`, desc: `<strong>4歲起需購兒童票</strong>；再入場限制：Standard 僅魔女之谷可再入場；Premium 才可各區再入場（大倉庫限 15:00 後）。大倉庫須於指定時刻起 1 小時內全員入場，其他區域 16:30 前入場（查證 2026-12-11）。全室內 ${gm("吉卜力大倉庫", "ジブリの大倉庫")} 玩貓巴士房間；${gm("魔女之谷", "魔女の谷 ジブリパーク")} 搭旋轉木馬。<strong>⚠️ 節奏提醒：全程約 6 小時，請預留午睡與排隊緩衝，中途安排室內休息點，不要排滿。</strong>`, food: `🥐 魔女之谷 ${gm("グーチョキパン屋", "グーチョキパン屋 ジブリパーク")} 現烤可頌與法式麵包！` },
+            { time: "09:15 - 15:30", tr: "自駕 26 分", must: true, title: `★ 必去：吉卜力公園（大倉庫＋魔女之谷）`, closeWarn: "⚠️ 17:00 閉園、其他區域 16:30 前入場（平日常規時間）：延誤時先捨其他區域", desc: `<strong>4歲起需購兒童票</strong>；再入場限制：Standard 僅魔女之谷可再入場；Premium 才可各區再入場（大倉庫限 15:00 後）。大倉庫須於指定時刻起 1 小時內全員入場，其他區域 16:30 前入場（查證 2026-12-11）。全室內 ${gm("吉卜力大倉庫", "ジブリの大倉庫")} 玩貓巴士房間；${gm("魔女之谷", "魔女の谷 ジブリパーク")} 搭旋轉木馬。<strong>⚠️ 節奏提醒：全程約 6 小時，請預留午睡與排隊緩衝，中途安排室內休息點，不要排滿。</strong>`, food: `🥐 魔女之谷 ${gm("グーチョキパン屋", "グーチョキパン屋 ジブリパーク")} 現烤可頌與法式麵包！` },
             { time: "16:30", tr: "自駕 26 分", must: false, title: `返回榮商圈下午茶＆可愛雜貨散步`, desc: `步行逛 ${gm("綠洲 21", "オアシス21")}、${gm("松坂屋名古屋店", "松坂屋名古屋店")}（B1 買 ${gm("桂新堂", "桂新堂 松坂屋名古屋店")} 蝦仙貝）與 ${gm("名古屋 PARCO", "名古屋パルコ")} Chiikawa Land。`, food: `🍰 ${gm("HARBS 榮本店", "HARBS 栄本店")} 水果千層蛋糕；晚餐 ${gm("山本屋總本家", "山本屋総本家 栄")} 味噌烏龍麵（可請店員煮軟「麺やわらかめ」）。` }
           ],
           rain: [
@@ -3372,7 +3382,7 @@
             { time: "15:00", tr: "自駕 1h05m", must: false, title: `16:00 前天黑抵高山 HOTEL WOOD（連住 2 晚）＆飛驒牛晚餐`, desc: `趁傍晚路面重新結冰前抵達 ${gm("高山 HOTEL WOOD", "HOTEL WOOD 高山")} 停妥車輛，步行 1 分鐘即達老街。`, food: `🥩 頂級 A5 飛驒牛燒肉 ${gm("味藏天國", "味蔵天国")}（17:00 開店前先抽整理券，等待時可帶寶貝逛旁邊超商或高山車站暖氣大廳）；免排隊備案：${gm("丸明 飛驒高山店", "丸明 飛騨高山店")} 或外帶飛驒牛便當回 HOTEL WOOD 享用。` }
           ],
           rain: [
-            { time: "10:45 - 13:00", tr: "室內手作體驗", must: false, title: `☔ 雨天備案：郡上八幡食品模型工房 DIY ＋ 博覽館`, desc: `帶 4 歲寶貝到室內 ${gm("Sample Village Iwasaki", "サンプルビレッジ・いわさき")} 親手做擬真食物模型，並參觀 ${gm("郡上八幡博覽館", "郡上八幡博覧館")}。` },
+            { time: "10:45 - 13:00", tr: "室內手作體驗", must: false, title: `☔ 雨天備案：郡上八幡食品模型工房 DIY ＋ 博覽館`, closeWarn: "⚠️ 工房 16:00 關門、體驗至 15:00（週二休）；博覽館 17:00 關門、最後入場 16:30", desc: `帶 4 歲寶貝到室內 ${gm("Sample Village Iwasaki", "サンプルビレッジ・いわさき")} 親手做擬真食物模型，並參觀 ${gm("郡上八幡博覽館", "郡上八幡博覧館")}。` },
             { time: "15:00", tr: "高山室內景點", must: false, title: `入住高山 HOTEL WOOD ＆ 泰迪熊生態村`, desc: `提早進飯店休息或參觀全室內的 ${gm("飛驒高山泰迪熊生態村", "飛騨高山テディベアエコビレッジ")}。` }
           ],
           snow: [
@@ -3400,7 +3410,7 @@
         modes: {
           orig: [
             { time: "08:30 - 09:30", tr: "步行 3 分", must: false, title: `高山宮川朝市晨間散步採買`, desc: `逛 ${gm("宮川朝市", "宮川朝市")} 買飛驒傳統「猴寶寶（さるぼぼ）」御守吊飾給寶貝；出門前幫女兒在羽絨衣外罩上防水雨衣雨褲、大人鞋套簡易冰爪。`, food: `🍎 現切飛驒蘋果、玻璃瓶濃郁 ${gm("飛驒牛乳", "飛騨牛乳")}、${gm("喜八郎 飛驒牛包子", "飛騨牛まん本舗 喜八郎")}。` },
-            { time: "09:30 - 13:30", tr: "自駕 50 分", must: true, title: `★ 必去：世界遺產白川鄉合掌村（童話雪景／玩雪）`, desc: `停平地 ${gm("村營停車場", "村営せせらぎ公園駐車場")}（車頭朝外停放），<strong>改搭園區接駁車</strong>上 ${gm("城山天守閣展望台", "城山天守閣展望台")}（2WD 不自行開上陡坡），再到 ${gm("合掌造民居庭園", "野外博物館 合掌造り民家園")} 堆雪人。<strong>空檔提示：13:30–14:30 預留用餐、午睡、停車步行與返程移動。</strong>`, food: `🍡 ${gm("喫茶落人", "喫茶 落人 白川郷")} 炭火圍爐紅豆湯圓、現烤核桃味噌「五平餅」。` },
+            { time: "09:30 - 13:30", tr: "自駕 50 分", must: true, title: `★ 必去：世界遺產白川鄉合掌村（童話雪景／玩雪）`, closeWarn: "⚠️ 展望台接駁末班 15:40、合掌造民家園最後入場 15:40（16:00 關門）、村營停車場最後入庫 16:30", desc: `停平地 ${gm("村營停車場", "村営せせらぎ公園駐車場")}（車頭朝外停放），<strong>改搭園區接駁車</strong>上 ${gm("城山天守閣展望台", "城山天守閣展望台")}（2WD 不自行開上陡坡），再到 ${gm("合掌造民居庭園", "野外博物館 合掌造り民家園")} 堆雪人。<strong>空檔提示：13:30–14:30 預留用餐、午睡、停車步行與返程移動。</strong>`, food: `🍡 ${gm("喫茶落人", "喫茶 落人 白川郷")} 炭火圍爐紅豆湯圓、現烤核桃味噌「五平餅」。` },
             { time: "14:30 - 18:30", tr: "白天返高山", must: false, title: `15:30 前趁白天返抵飯店午休 ➔ 漫步三町筋古街`, desc: `趁下午氣溫較高時開回高山停好車，傍晚散步 ${gm("三町筋古街", "さんまち通り 高山")}（順便買樸葉味噌調理包）。`, food: `🍣 ${gm("飛驒こって牛", "飛騨こって牛")} 飛驒牛握壽司、${gm("高山布丁亭", "高山プリン亭")} 雪國藍布丁、晚餐 ${gm("麵屋白川", "麺屋しらかわ")}。` }
           ],
           rain: [
@@ -3696,6 +3706,7 @@
               </button>
             </div>
             <div class="tl-title">${ev.title}</div>
+            ${ev.closeWarn ? `<span class="close-warn">${ev.closeWarn}</span>` : ''}
             <div class="tl-desc">${ev.desc}</div>
             ${ev.food ? `<div class="food-box">${ev.food}</div>` : ''}
           </div>
@@ -3723,6 +3734,7 @@
         ${getDaySpecialWidgetHtml(idx)}
         <div class="timeline">${eventsHtml}</div>
           <button type="button" class="book-btn white" style="width:100%; padding:9px; font-size:0.9rem; margin-top:4px;" onclick="shareDay(${idx})">🔗 分享這一天（${d.day}）</button>
+          <button type="button" class="book-btn white" style="width:100%; padding:9px; font-size:0.9rem; margin-top:4px;" onclick="copyDayItinerary(${idx})">📋 複製今日行程（${d.day}，傳給家人）</button>
         <button type="button" class="book-btn pink" style="width:100%; padding:9px; font-size:0.9rem; margin-top:4px;" onclick="quickLogDay('${d.ledgerDay}')">
           ✏️ 記一筆 ${d.day}（${d.date}）的花費
         </button>
@@ -3922,6 +3934,28 @@
       }).join("");
     }
 
+    function renderDailyChart() {
+      const el = document.getElementById("dailyBarsContainer");
+      if (!el) return;
+      const dayTotals = {};
+      expensesList.forEach(item => {
+        const amtTwd = item.currency === "TWD" ? item.amount : item.amount * jpyRate;
+        dayTotals[item.day] = (dayTotals[item.day] || 0) + amtTwd;
+      });
+      const days = itineraryData.map(d => d.ledgerDay);
+      Object.keys(dayTotals).forEach(k => { if (!days.includes(k)) days.push(k); });
+      const maxVal = Math.max(0, ...days.map(k => dayTotals[k] || 0));
+      if (maxVal <= 0) {
+        el.innerHTML = `<div style="font-weight:700; opacity:0.7;">還沒有支出紀錄，記一筆後這裡會顯示每天花多少 🌲</div>`;
+        return;
+      }
+      el.innerHTML = days.map(k => {
+        const val = dayTotals[k] || 0;
+        const pct = Math.round((val / maxVal) * 100);
+        return `<div class="daily-bar-row"><span>${k}</span><div><div class="daily-bar-track"><div class="daily-bar-fill" style="width:${pct}%;"></div></div><div class="daily-bar-val">NT$${Math.round(val).toLocaleString()}（約 ¥${Math.round(val / jpyRate).toLocaleString()}）</div></div></div>`;
+      }).join("");
+    }
+
     function renderExpenses() {
       const listEl = document.getElementById("expenseList");
       const filterDay = document.getElementById("filterDay").value;
@@ -3962,6 +3996,7 @@
         : `總預算 NT$${Math.round(totalBudgetTwd).toLocaleString()}｜已花 NT$${Math.round(totalSpentTwd).toLocaleString()}｜剩餘未扣已訂未付`;
 
       renderBudgetChart(catTotalsTwd, totalSpentTwd);
+      renderDailyChart();
 
       document.getElementById("payerChips").innerHTML = Object.entries(payerTwdMap).map(([name, val]) => {
         const icon = name === "媽媽" ? "👩" : (name === "爸爸" ? "👨" : "👛");
@@ -5635,6 +5670,21 @@ ${parkingCardHtml(idx)}
         navigator.clipboard.writeText(url).then(() => alert("✅ 已複製 " + d.day + " 分享連結：\n" + url)).catch(() => prompt("請複製下方連結分享：", url));
       } else {
         prompt("請複製下方連結分享：", url);
+      }
+    };
+    window.copyDayItinerary = function(idx) {
+      const d = itineraryData[idx];
+      const mode = dayModes[idx] || "orig";
+      const modeNames = { orig: "原定行程", rain: "雨天備案", snow: "雪天備案", easy: "親子輕鬆模式" };
+      const strip = html => { const el = document.createElement("div"); el.innerHTML = html || ""; return el.textContent.trim(); };
+      const lines = ["【名古屋手帳】" + d.day + " " + d.date + " " + d.shortPlace + "（" + (modeNames[mode] || mode) + "）", strip(d.title), strip(d.summary), ""];
+      (d.modes[mode] || d.modes.orig).forEach(ev => lines.push(ev.time + "｜" + strip(ev.title)));
+      lines.push("", "住宿：" + strip(d.summary).replace(/^宿：/, ""));
+      const text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("✅ 已複製 " + d.day + " 行程，可貼到 LINE 傳給家人")).catch(() => prompt("請複製下方行程：", text));
+      } else {
+        prompt("請複製下方行程：", text);
       }
     };
     (function applyDayParam() {
