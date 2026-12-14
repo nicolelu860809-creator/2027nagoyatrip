@@ -2139,7 +2139,7 @@
           <div class="grid-2" style="gap:8px;">
             <div>
               <label style="font-size:0.76rem; font-weight:700;">租車公司名稱 ＆ 24H 事故專線</label>
-              <input type="text" id="insRentalPhone" class="form-ctrl" placeholder="例：Toyota Rent a Car / 0120-xxx-xxx" oninput="saveInsuranceNote()" />
+              <input type="text" id="insRentalPhone" class="form-ctrl" placeholder="例：Travel Car Rent 中部機場店 / +86-15682506781" oninput="saveInsuranceNote()" />
             </div>
             <div>
               <label style="font-size:0.76rem; font-weight:700;">車牌號碼 ＆ NOC 營業損失險保單號</label>
@@ -3239,7 +3239,7 @@
         directNavUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("セントレアホテル"),
         directNavLabel: "🧭 今日導航：中部機場酒店（Centrair Hotel）",
         routeInfo: { isDrive: false, note: "🚶 今日免自駕｜下機後走室內連通空橋步行 3～5 分鐘直達機場飯店，讓孩子好好休息。" },
-        parking: `今日免租車！明日 08:30 至 ${gm("機場交通廣場 1F", "中部国際空港 アクセスプラザ")} 取車，現省一天租車與停車費。`,
+        parking: `今日免租車！明日 08:30 至 P2 H 區停車場與 Travel Car Rent 中部機場店工作人員會合取車（T1 跟「停車場」指示牌直行、依【P2】指示牌左轉），現省一天租車與停車費。`,
         rain: `下機後全程走有屋頂的室內空橋進 ${gm("機場 4F 燈籠街", "中部国際空港 ちょうちん横丁")} 吃晚餐與入住飯店，100% 不淋雨。`,
         modes: {
           orig: [
@@ -3274,7 +3274,7 @@
         rain: `同一座停車場 3F 天橋步行 3 分鐘改去全室內的 ${gm("磁浮鐵道館", "リニア・鉄道館")} ＋ ${gm("SEA LIFE 海洋館", "シーライフ名古屋")} ＋ ${gm("Maker's Pier", "メイカーズピア")} 室內 DIY，免移車！`,
         modes: {
           orig: [
-            { time: "08:30 - 09:15", tr: "機場取車", must: false, title: `中部機場交通廣場 1F 辦理取車`, desc: `檢查 5 重點：① <strong>2WD前驅＋全車雪胎</strong>（順問現場有無 4WD 或可加租布製雪鏈 AutoSock）② <strong>實體 ETC 卡</strong> ③ 兒童汽座 ④ 後車廂附除雪刷 ⑤ 外觀拍照。` },
+            { time: "08:30 - 09:15", tr: "機場取車", must: false, title: `Travel Car Rent 中部機場店取車（P2 H 區會合）`, desc: `取車指引（Trip.com）：① 抵達 T1 後跟著「停車場」指示牌直行 ② 依【P2】指示牌左轉，前往 P2 的 H 區停車場，工作人員將在該處會合協助取車 ③ 抵達 T2 後跟著「T1」指示牌左轉，搭電梯至 2 樓。後續步驟依 Trip.com 訂單頁為準。檢查 5 重點：① <strong>2WD前驅＋全車雪胎</strong>（順問現場有無 4WD 或可加租布製雪鏈 AutoSock）② <strong>實體 ETC 卡</strong> ③ 兒童汽座 ④ 後車廂附除雪刷 ⑤ 外觀拍照。` },
             { time: "10:00 - 17:00", tr: "自駕 31 分", must: true, title: `★ 必去：日本樂高樂園（Legoland Japan）`, desc: `導航至 ${gm("日本樂高樂園", "レゴランド・ジャパン")}！<strong>4歲起需購兒童票</strong>；入園先量身高領手環（100–105cm 關鍵分界），暢玩杜普羅區、駕駛學校與消防隊。<strong>⚠️ 節奏提醒：10:00–17:00 時間較長，請預留午睡與排隊緩衝，孩子累了就提早離園；名古屋城不要硬排在同一天。</strong>`, food: `🍔 園區午餐：${gm("Brick House Burgers", "ブリック・ハウス・バーガー レゴランド")} 積木薯條漢堡。` },
             { time: "18:00", tr: "自駕 27 分", must: false, title: `入住名古屋東急飯店（連住 2 晚）＆榮商圈晚餐`, desc: `確認櫃檯已放置預約的免費床邊護欄（Bed Guard）與併床。`, food: `🍱 晚餐：${gm("あつた蓬萊軒 松坂屋店", "あつた蓬莱軒 松坂屋店")} 鰻魚飯三吃（若抽號碼牌需等 1 小時，可先帶寶貝去樓上兒童樓層或旁邊 PARCO 吹暖氣逛玩具）；免排隊備案：${gm("鳥開總本家 榮店", "鳥開総本家 栄")} 親子丼或松坂屋 B1 熟食便當回房吃。` }
           ],
@@ -3456,7 +3456,7 @@
           segments: [{ place: "名古屋東急飯店", leg: "35分 (36km)" }, { place: "長島 Outlet", leg: "40分 (50km)" }, { place: "波音博物館／機場還車", leg: "" }],
           navUrl: buildMultiRouteUrl("名古屋東急ホテル", "中部国際空港 アクセスプラザ", ["三井アウトレットパーク ジャズドリーム長島", "FLIGHT OF DREAMS 中部国際空港"])
         },
-        parking: `車機設 TEL：0594-45-8700 停 ${gm("三井長島 Outlet", "三井アウトレットパーク ジャズドリーム長島")}（單店滿 ¥3,000 全額退 ¥1,000 停車費）；18:00 回 ${gm("機場交通廣場 1F 還車", "中部国際空港 アクセスプラザ")}。`,
+        parking: `車機設 TEL：0594-45-8700 停 ${gm("三井長島 Outlet", "三井アウトレットパーク ジャズドリーム長島")}（單店滿 ¥3,000 全額退 ¥1,000 停車費）；18:00 回中部機場還車給 Travel Car Rent（還車地點／步驟待 Lu 補，依 Trip.com 訂單頁為準）。`,
         rain: `Outlet 店鋪間有遮雨廊道，緊鄰的 ${gm("名古屋麵包超人兒童博物館", "名古屋アンパンマンこどもミュージアム＆パーク")} 有大型室內劇場；下午 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")} 更是 100% 全室內！`,
         modes: {
           orig: [
@@ -4030,7 +4030,7 @@
     const BOOKINGS_KEY = "nagoya_2027_bookings_v2";
     const defaultBookings = [
       { id: "bk_jal", type: "✈️ 機票", name: "日本航空 JAL JL8670 來回機票", date: "2027/2/24 去 ➔ 3/4 回（時間見訂位紀錄）", address: "中部国際空港 第1ターミナル (TEL: 0569-38-1195)", code: "", status: "已付款", note: "總額 NT$38,864｜每人2件×23kg｜記得預選兒童餐" },
-      { id: "bk_car", type: "🚗 租車", name: "中部機場自駕租車（2WD前驅＋全車雪胎＋實體ETC）", date: "2027/2/25 08:30 取 ➔ 3/3 18:00 還", address: "中部国際空港 アクセスプラザ 1F", code: "", status: "未預約", note: "務必含全車雪胎＋實體 ETC 卡＋4歲兒童安全座椅＋除雪刷（可順問布製雪鏈）" },
+      { id: "bk_car", type: "🚗 租車", name: "Travel Car Rent 中部機場店租車", date: "2027/2/25 08:30 取 ➔ 3/3 18:00 還（待 Lu 確認訂單）", address: "1 Chome Kitajo, Tokoname, Aichi 479-0833, Japan（P2 H 區會合取車）", code: "", status: "未預約", note: "取車：T1 跟「停車場」牌直行→依【P2】左轉至 P2 H 區會合；門市電話 +86-15682506781（07:00–23:00，+86 中國號碼）；務必確認全車雪胎＋實體 ETC 卡＋4歲兒童安全座椅＋除雪刷；還車指引待 Lu 補" },
       { id: "bk_h1", type: "🏨 住宿", name: "1. 中部機場酒店（Centrair Hotel）", date: "2027/2/24(三) – 2/25(四) 1晚", address: "愛知県常滑市セントレア1-1 (TEL: 0569-38-1111)", code: "", status: "未預約", note: "出關走室內空橋 3 分鐘直達" },
       { id: "bk_h2", type: "🏨 住宿", name: "2. 名古屋東急飯店（Nagoya Tokyu Hotel）", date: "2027/2/25(四) – 2/27(六) 連住2晚", address: "愛知県名古屋市中区栄4-6-8 (TEL: 052-251-2411)", code: "", status: "未預約", note: "地下車庫限高 2.0m｜需備註借免費床圍(Bed Guard)＋併床" },
       { id: "bk_h3", type: "🏨 住宿", name: "3. 高山 HOTEL WOOD（飛驒高山）", date: "2027/2/27(六) – 3/1(一) 連住2晚", address: "岐阜県高山市上二之町80-2 (TEL: 0577-62-8888)", code: "", status: "未預約", note: "連住2晚免換房｜步行 1 分鐘達三町筋老街" },
@@ -4196,15 +4196,16 @@
         ["房型／床型", "依訂房方案，待 Lu 確認", ""]
       ],
       bk_car: [
-        ["公司尚未選定", "中部機場 Access Plaza 1F：Toyota／Nippon／ORIX／Nissan 皆 08:00–20:00 符合 08:30 取車；Times 09:00 開門且不租 ETC 卡，不符合需求", "https://www.centrair.jp/access/rental-car/rental-car.html"],
-        ["櫃檯電話", "Toyota 0569-38-0100／Nippon 050-1712-2577／ORIX 0569-38-7760／Nissan 0569-38-1123（舊號碼已確認非租車櫃檯）", "https://www.centrair.jp/access/rental-car/rental-car.html"],
-        ["兒童座椅", "Toyota ¥1,650/次（Booster ¥1,100）；Nippon ¥1,100/次須預約；ORIX ¥1,100–1,650/次；Nissan ¥550/24h 上限 ¥1,100。4 歲依身高體重選型", "https://rent.toyota.co.jp/global_eng/service/option.html"],
-        ["保險 CDW／NOC", "Toyota 免責 ¥1,100/24h、安心 W ¥1,650 含 NOC 免除；Nippon CDW ¥1,100–2,200/日＋ECO ¥440/日；ORIX CDW ¥1,100 起＋RAP ¥660 起；Nissan Standard ¥1,650／Full ¥2,200 起。未加保 NOC 多為自走返店 ¥20,000／無法自走 ¥50,000", "https://rent.toyota.co.jp/static/service/insurance/"],
-        ["ETC 卡租借", "Toyota ¥550/次；Nippon 7 日內 ¥330；ORIX ¥550/次（數量有限先電話確認）；Nissan ¥220/日", "https://www.nipponrentacar.co.jp/en/nrglobal/services/useful-services.html"],
-        ["油種", "依所租車輛（Regular／High-octane／Diesel），取車時向櫃檯確認並核對油蓋標示，勿預設", "https://rent.toyota.co.jp/global_eng/drive/refueling.html"],
+        ["已選公司", "Travel Car Rent（Travel CAR RENT）Chubu Airport 中部機場店（Trip.com 取車指引，Lu 2026-12-15 提供截圖）", ""],
+        ["門市地址", "1 Chome Kitajo, Tokoname, Aichi 479-0833, Japan（截圖另列 3 Chome-122-1 Kitajo, Tokoname, Aichi 479-0833, japan，疑似平台資料重複，以前者為主）", ""],
+        ["門市電話／營業時間", "+86-15682506781，營業時間 07:00–23:00（當地時間）。這是 +86 中國號碼，國際漫遊撥打需含國碼 +86；也可改用 Trip.com 線上對話聯繫（免費諮詢、即時翻譯）", ""],
+        ["取車指引", "① 抵達 T1 後跟著「停車場」指示牌直行 ② 依【P2】指示牌左轉，前往 P2 的 H 區停車場，工作人員將在該處會合協助取車 ③ 抵達 T2 後跟著「T1」指示牌左轉，搭電梯至 2 樓。後續步驟依 Trip.com 訂單頁為準", ""],
+        ["還車指引", "還車地點／步驟待 Lu 補（截圖未提供，依 Trip.com 訂單頁為準）", ""],
+        ["雪胎／兒童座椅／ETC", "是否已含待 Lu 確認訂單：全車雪胎＋除雪刷、4 歲兒童安全座椅、實體 ETC 卡", ""],
+        ["油種", "依所租車輛（Regular／High-octane／Diesel），取車時向工作人員確認並核對油蓋標示，勿預設", ""],
         ["還車前加油", "機場島 Centrair Eco Station 09:00–17:30（0569-38-8181）；18:00 還車須 17:30 前加完油", "https://www.centrair.jp/access/gas-station.html"],
-        ["事故聯絡順序", "救護傷者→110 報警取得事故證明→聯絡租車公司（Nippon 0120-220-865／ORIX 0120-653-652／Nissan 0120-95-4123；Toyota 聯絡出發店）", "https://rent.toyota.co.jp/static/guide/irregular/"],
-        ["雪胎", "是否標配或加價依公司與方案，預約時確認全車雪胎＋除雪刷", ""]
+        ["事故聯絡順序", "救護傷者→110 報警取得事故證明→聯絡 Travel Car Rent 門市 +86-15682506781（07:00–23:00）或 Trip.com 線上對話", ""],
+        ["比價紀錄（歷史）", "原比較中部機場 Access Plaza 1F：Toyota／Nippon／ORIX／Nissan 皆 08:00–20:00（櫃檯電話 Toyota 0569-38-0100／Nippon 050-1712-2577／ORIX 0569-38-7760／Nissan 0569-38-1123）；Times 09:00 開門且不租 ETC 卡。已決定改用 Travel Car Rent，以上僅留紀錄；他社兒童座椅／保險／ETC 價格參考見 2026-12-13 比價紀錄，不適用本訂單", "https://www.centrair.jp/access/rental-car/rental-car.html"]
       ],
       bk_t1: [
         ["營業時間", "平日多為 10:00–17:00、假日 10:00–18:00，無固定定休；2/25 當日時間出發前看官方日曆", "https://www.legoland.jp/operation/info/opening-hours/operation-hours-legoland-japan/"]
@@ -4219,9 +4220,9 @@
     function bookingTodoFieldsHtml(item) {
       const rows = BOOKING_VERIFIED_DETAILS[item.id];
       if (!rows) return "";
-      const pending = rows.filter(r => r[1].includes("待 Lu 確認") || r[1].includes("尚未選定")).length;
+      const pending = rows.filter(r => r[1].includes("待 Lu 確認") || r[1].includes("待 Lu 補") || r[1].includes("尚未選定")).length;
       const body = rows.map(r => `• <b>${r[0]}</b>：${r[1]}${r[2] ? ` <a href="${r[2]}" target="_blank" rel="noopener noreferrer">來源</a>` : ""}`).join("<br/>");
-      return `<details class="booking-todo-fields"><summary>📝 查證資訊（2026-12-11 官方來源${pending ? `，${pending} 項待 Lu 確認` : ""}）</summary><div style="margin-top:4px;">${body}</div></details>`;
+      return `<details class="booking-todo-fields"><summary>📝 查證資訊（官方來源／Lu 提供${pending ? `，${pending} 項待 Lu 確認` : ""}）</summary><div style="margin-top:4px;">${body}</div></details>`;
     }
 
     function renderBookings() {
@@ -4569,7 +4570,7 @@
     const CHECKLIST_KEY = "nagoya_2027_ghibli_checklists_v8_budget_gear";
     const defaultChecklists = {
       todo: [
-        { text: "預約租車（2/25 08:30 取 – 3/3 18:00 還，確認 2WD前驅＋全車雪胎＋實體 ETC 卡＋兒童汽座）", done: false },
+        { text: "確認 Travel Car Rent 中部機場店租車訂單（2/25 08:30 P2 H 區會合取車 – 3/3 18:00 還，確認雪胎＋ETC 卡＋兒童汽座＋還車指引）", done: false },
         { text: "申請台灣駕照日文譯本（監理站辦理，護照＋台灣駕照正本也要帶）", done: false },
         { text: "搶購吉卜力公園門票（2026/12/10 台灣時間 13:00 開賣大散步券，4歲起需購兒童票）", done: false },
         { text: "預訂日本樂高樂園門票（官網早鳥優惠，4歲起需購兒童票）", done: false },
@@ -4649,7 +4650,7 @@
 
     // ==================== 📟 車機 TEL ＆ Mapcode 速查大字卡 ====================
     const carNaviSpots = [
-      { day: "D2 取車", name: "中部機場交通廣場 1F 租車櫃檯", tel: "選定公司後填入", mapcode: "361 294 373*36", note: "⚠ 公司尚未選定：Toyota 0569-38-0100／Nippon 050-1712-2577／ORIX 0569-38-7760／Nissan 0569-38-1123（皆 08:00–20:00）；Times 09:00 才開門且不租 ETC 卡，不符 08:30 取車需求（查證 2026-12-11，機場官方頁）" },
+      { day: "D2 取車", name: "Travel Car Rent 中部機場店（租車櫃檯／P2 H 區會合）", tel: "+86-15682506781", mapcode: "361 294 373*36", note: "門市營業時間 07:00–23:00（當地時間）；+86 中國號碼，國際漫遊撥打需含國碼，也可改用 Trip.com 線上對話（免費諮詢、即時翻譯）。門市地址：1 Chome Kitajo, Tokoname, Aichi 479-0833, Japan。取車：① T1 跟「停車場」牌直行 ② 依【P2】左轉至 P2 H 區停車場與工作人員會合 ③ T2 跟「T1」牌左轉搭電梯至 2 樓；後續依 Trip.com 訂單頁。Mapcode 為中部機場一帶原速查值，還車地點待 Lu 補" },
       { day: "D2 樂園", name: "樂高樂園（金城埠頭立體停車場）", tel: "052-398-1771", mapcode: "4 290 662*55" },
       { day: "D2/D7 宿", name: "名古屋東急飯店（地下車庫限高2.0m）", tel: "052-251-2411", mapcode: "4 259 138*25" },
       { day: "D3 樂園", name: "吉卜力公園（愛・地球博記念公園 北1駐車場）", tel: "0561-64-1130", mapcode: "30 227 596*63" },
@@ -4820,7 +4821,7 @@
           ["cd-ghibli","確認吉卜力公園門票是否已買到（未買先處理，狀態改到訂房預約）"],
           ["cd-lego","預訂樂高樂園門票（4 歲起需兒童票）"],
           ["cd-hotel","確認 4 間住宿訂房：房型、早餐、取消期限、停車與床圍"],
-          ["cd-rental","選定租車公司並預約：雪胎、兒童座椅、ETC 卡、08:30 取車"],
+          ["cd-rental","已選 Travel Car Rent 中部機場店：確認訂單雪胎、兒童座椅、ETC 卡、還車指引（門市 +86-15682506781，07:00–23:00）"],
           ["cd-license","申請台灣駕照日文譯本（監理所臨櫃 NT$100）"],
           ["cd-passport","檢查 2 大 1 小護照效期（不足 6 個月建議換照）"],
           ["cd-insurance","投保旅遊平安險＋醫療/不便險（確認自駕保障範圍）"],
@@ -5156,12 +5157,20 @@
         lodgingHtml = `<div class="tm-card"><h3>🏨 今晚住宿</h3><div class="tm-lodging-name">今天返台，沒有住宿</div><div class="tm-lodging-meta">${tmEsc(tmStrip(d.summary))}</div></div>`;
       }
 
-      // 租車電話：取既有車機速查的租車櫃檯號碼（站內標示待核對），租車期間 D2–D8 顯示
+      // 租車資訊：Travel Car Rent 中部機場店，租車期間 D2–D8 顯示公司名、取車會合點與可撥打門市電話
       let rentalBtn = "";
       if (idx >= 1 && idx <= 7 && typeof carNaviSpots !== "undefined") {
-        const rental = carNaviSpots.find(function(sp) { return sp.name.includes("租車櫃檯"); });
-        if (rental && rental.tel && /^[\d-]+$/.test(rental.tel)) {
-          rentalBtn = `<a class="tm-big-btn blue" href="${tmTelHref(rental.tel)}">🚗 撥打租車櫃檯 ${tmEsc(rental.tel)}（待核對）</a>`;
+        const rental = carNaviSpots.find(function(sp) { return sp.name.includes("Travel Car Rent"); });
+        if (rental) {
+          const callBtn = (rental.tel && /^\+?[\d-]+$/.test(rental.tel))
+            ? `<a class="tm-big-btn blue" href="${tmTelHref(rental.tel)}">📞 撥打門市 ${tmEsc(rental.tel)}（07:00–23:00）</a>` : "";
+          rentalBtn = `
+          <div class="tm-card">
+            <h3>🚗 租車｜Travel Car Rent 中部機場店</h3>
+            <div class="tm-lodging-meta">取車會合：P2 H 區停車場（T1 跟「停車場」牌直行、依【P2】左轉；T2 跟「T1」牌左轉搭電梯至 2 樓，後續依 Trip.com 訂單頁）</div>
+            ${callBtn}
+            <div class="tm-lodging-meta">門市電話為 +86 中國號碼，國際漫遊撥打需含國碼 +86；也可改用 Trip.com 線上對話聯繫（免費諮詢、即時翻譯）</div>
+          </div>`;
         }
       }
 
