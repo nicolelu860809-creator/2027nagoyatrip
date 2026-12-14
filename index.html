@@ -1980,7 +1980,7 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
               <b>💾 個人資料安全儲存 ＆ JSON 備份／還原</b>
-              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均保存在您的裝置中，不會放入公開分享網址。<br/><b style="color:#B3261E;">⚠️ 資料只存在這台裝置：換手機、清除瀏覽器資料或遺失裝置都會遺失，請定期匯出 JSON 備份並存到雲端／電腦。</b><br/>備份涵蓋：記帳、訂房預約（含編號）、相簿、親子任務、行程打卡與模式、清單勾選、出發準備清單勾選、雪駕勾選、預算與匯率、已訂未付金額、保險速記、字體/身高/吉卜力場次/退稅確認日等偏好。不涵蓋：過敏卡（健康資料，請另行記錄）、天氣快取、旅行模式開關。備份檔含訂房編號等私人資料，請勿公開分享。</div>
+              <div style="font-size:0.8rem; opacity:0.88;">所有帳目、訂房編號與照片均保存在您的裝置中，不會放入公開分享網址。<br/><b style="color:#B3261E;">⚠️ 資料只存在這台裝置：換手機、清除瀏覽器資料或遺失裝置都會遺失，請定期匯出 JSON 備份並存到雲端／電腦。</b><br/>備份涵蓋：記帳、訂房預約（含編號）、相簿、親子任務、行程打卡與模式、清單勾選、出發準備清單勾選、租車確認勾選、每日出發檢查、停車紀錄文字、雪駕勾選、預算與匯率、已訂未付金額、保險速記、字體/身高/吉卜力場次/退稅確認日等偏好。不涵蓋：過敏卡（健康資料，請另行記錄）、停車照片、天氣快取、旅行模式開關。備份檔含訂房編號等私人資料，請勿公開分享。</div>
               <details class="booking-todo-fields" style="margin-top:8px;"><summary>✈️ 出發前離線實測清單（飛航模式）</summary><div style="margin-top:4px;">1. 連上網路開啟手帳一次（讓離線版更新到最新），重新整理確認內容正常。<br/>2. 開啟飛航模式，完全關閉瀏覽器後重新開啟手帳，確認行程、住宿、電話看得到。<br/>3. 切換旅行模式與各分頁，確認搜尋與記帳可用（地圖導航與天氣需網路，離線時無法開啟）。<br/>4. 匯出 JSON 備份存到雲端與另一支手機，並在另一支手機匯入測試一次。<br/>5. 列印小冊子也開啟一次，確認離線可看。</div></details></div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button type="button" class="book-btn" onclick="exportFullJsonBackup()">📥 匯出 JSON 備份</button>
@@ -2217,7 +2217,14 @@
         </div>
 
         <div style="background:var(--konpeito-yellow); border:2.5px solid var(--ink); border-radius:14px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">✏️ 新增支出紀錄</div>
+          <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">💱 日幣 ↔ 台幣換算（用上方匯率，可改）</div>
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px;">
+<label style="font-weight:900;">¥ <input type="number" id="fxJpy" class="form-ctrl" inputmode="decimal" placeholder="日幣" style="width:120px; display:inline-block;" /></label>
+<span style="font-weight:900;">⇄</span>
+<label style="font-weight:900;">NT$ <input type="number" id="fxTwd" class="form-ctrl" inputmode="decimal" placeholder="台幣" style="width:120px; display:inline-block;" /></label>
+<span id="fxRateNote" style="font-size:0.8rem; font-weight:700;"></span>
+</div>
+<div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">✏️ 新增支出紀錄</div>
           <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">⚡ 快速記帳：先點金額，再點分類，就記完了（天數／付款人用下方選的）</div>
           <div class="quick-chip-row" id="quickAmountRow">
             <button type="button" class="quick-chip" data-quick-amount="500" onclick="pickQuickAmount(500, this)">¥500</button>
@@ -2333,6 +2340,29 @@
         </div>
 
         <div class="grid-2" id="bookingsContainer"></div>
+
+<div class="mini-box" style="background:#FFF8E7; margin-top:12px;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+<h4>🚗 租車訂單確認清單（Travel Car Rent，確認一項勾一項）</h4>
+<b id="rentalConfirmStat" style="font-size:0.84rem;">0/5</b>
+</div>
+<div class="prep-note" style="margin:4px 0 8px;">勾選存在這台裝置並納入 JSON 備份。⚠️ D2 08:30 取車落在收費營業時段（07:00–08:59），請先確認取車服務費金額；正常營業 09:00–20:00，D8 18:00 還車在正常時段。</div>
+<div id="rentalConfirmList"></div>
+</div>
+
+<div class="mini-box" style="background:#EFF7EC; margin-top:12px;">
+<h4>⛽ D8 還車前加油站（機場島）</h4>
+<div style="font-size:0.88rem; line-height:1.65;">
+<b>セントレア エコ・ステーション（Centrair Eco Station）</b><br/>
+營業時間 <b>09:00–17:30</b>｜TEL <a href="tel:0569388181" style="font-weight:900; color:var(--ink);">0569-38-8181</a>（中部國際機場官方頁查證 2026-12-15）<br/>
+官方頁未公開 Mapcode 與詳細地址，手帳不編造；用下方 Google Maps 導航（搜尋站名）。<br/>
+⚠️ <b>17:30 打烊：D8 請 17:00 前離開波音館去加油</b>，加滿後 18:00 將車輛歸還至 Travel Car Rent 門市，工作人員協助辦理還車。油種依取車時確認（勿預設 Regular），記得拿加油收據。
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+<a class="book-btn" style="text-decoration:none;" href="https://www.google.com/maps/search/?api=1&query=%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%A2%20%E3%82%A8%E3%82%B3%E3%83%BB%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">🧭 Google Maps 導航到加油站</a>
+<a class="book-btn white" style="text-decoration:none;" href="https://www.centrair.jp/access/gas-station.html" target="_blank" rel="noopener noreferrer">官方來源</a>
+</div>
+</div>
       </div>
     </div>
 
@@ -2471,7 +2501,7 @@
         </details>
 
         <details class="booking-todo-fields prep-sec" id="prep-pack">
-          <summary>🎒 3. 親子雪地行李清單（2大1小・9天）</summary>
+          <summary>🎒 3. 親子雪地行李清單（2大1小・9天）<span id="prepPackProgress" style="font-weight:900;"></span></summary>
           <div class="prep-note" style="margin-top:6px;">衣物以「飯店/自助洗衣洗一次」估算，不用帶滿 9 天；小孩備用衣物放車上隨手可拿。原本彈窗裡的省錢雪地清單保留，這裡是分類完整版。</div>
           <div id="prepPackList"></div>
         </details>
@@ -2525,7 +2555,7 @@
           <div class="prep-group-title">D7 下呂 → 名古屋</div>
           <div class="prep-rest">休息：<a href="https://www.google.com/maps/search/?api=1&query=道の駅+美濃白川ピアチェーレ" target="_blank" rel="noopener">道の駅 美濃白川</a>（賣店 09:00–17:00、外部廁所 24h、無加油）；若走東海北陸道，<a href="https://www.google.com/maps/search/?api=1&query=関SA+上り" target="_blank" rel="noopener">関 SA 上り</a>育嬰室 24h、加油 24h。注意美濃加茂 SA 由美濃加茂 IC 上高速者無法利用，別排入計畫。</div>
           <div class="prep-group-title">D8 名古屋 → 常滑 → 機場</div>
-          <div class="prep-rest">休息：<a href="https://www.google.com/maps/search/?api=1&query=大府PA+下り" target="_blank" rel="noopener">大府 PA 下り</a>（育嬰室完備、FamilyMart 24h、無加油）。<br/>停車：イオンモール常滑 3 小時免費（之後 30 分 ¥300，購物滿 ¥2,000 再加 2 小時）；Flight of Dreams 用機場 P3（步行 2 分，1 小時內免費、之後 ¥400/時、上限 ¥1,800，多客期較高出發前確認），滿車用 P1/P2/P4 或停 AEON 搭名鉄一站。還車前加油注意機場島加油站 17:30 關門（見訂房查證）。<br/>吉卜力公園停車（D3）：愛・地球博記念公園停車場平日 ¥500/次、假日 ¥1,000/次（1.5 小時內免費）；假日北 1/西易滿，官方推薦較空的東駐車場。</div>
+          <div class="prep-rest">休息：<a href="https://www.google.com/maps/search/?api=1&query=大府PA+下り" target="_blank" rel="noopener">大府 PA 下り</a>（育嬰室完備、FamilyMart 24h、無加油）。<br/>停車：イオンモール常滑 3 小時免費（之後 30 分 ¥300，購物滿 ¥2,000 再加 2 小時）；Flight of Dreams 用機場 P3（步行 2 分，1 小時內免費、之後 ¥400/時、上限 ¥1,800，多客期較高出發前確認），滿車用 P1/P2/P4 或停 AEON 搭名鉄一站。還車前加油：機場島セントレア エコ・ステーション（Centrair Eco Station）09:00–17:30、TEL 0569-38-8181（機場官方頁查證），17:00 前離開波音館去加油，導航連結見訂房預約頁加油站卡。<br/>吉卜力公園停車（D3）：愛・地球博記念公園停車場平日 ¥500/次、假日 ¥1,000/次（1.5 小時內免費）；假日北 1/西易滿，官方推薦較空的東駐車場。</div>
           <div class="prep-note">來源：<a href="https://sapa.c-nexco.co.jp/guide/baby/" target="_blank" rel="noopener">NEXCO 育嬰設備表</a>、<a href="https://www.vill.shirakawa.lg.jp/1157.htm" target="_blank" rel="noopener">白川村役場停車場</a>、<a href="https://kinjo-p.jp/" target="_blank" rel="noopener">金城ふ頭駐車場</a>、<a href="https://www.centrair.jp/access/parking/index.html" target="_blank" rel="noopener">中部機場停車場</a>等，2026-12-11 查證；營業時間與費率出發前再確認。</div>
         </details>
 
@@ -3456,13 +3486,13 @@
           segments: [{ place: "名古屋東急飯店", leg: "35分 (36km)" }, { place: "長島 Outlet", leg: "40分 (50km)" }, { place: "波音博物館／機場還車", leg: "" }],
           navUrl: buildMultiRouteUrl("名古屋東急ホテル", "中部国際空港 アクセスプラザ", ["三井アウトレットパーク ジャズドリーム長島", "FLIGHT OF DREAMS 中部国際空港"])
         },
-        parking: `車機設 TEL：0594-45-8700 停 ${gm("三井長島 Outlet", "三井アウトレットパーク ジャズドリーム長島")}（單店滿 ¥3,000 全額退 ¥1,000 停車費）；18:00 回中部機場還車給 Travel Car Rent（還車地點／步驟待 Lu 補，依 Trip.com 訂單頁為準）。`,
+        parking: `車機設 TEL：0594-45-8700 停 ${gm("三井長島 Outlet", "三井アウトレットパーク ジャズドリーム長島")}（單店滿 ¥3,000 全額退 ¥1,000 停車費）；18:00 回中部機場還車給 Travel Car Rent：將車輛歸還至門市（1 Chome Kitajo, Tokoname, Aichi 479-0833），工作人員協助辦理還車程序（Trip.com 還車指引）；18:00 在正常營業時段（09:00–20:00）。`,
         rain: `Outlet 店鋪間有遮雨廊道，緊鄰的 ${gm("名古屋麵包超人兒童博物館", "名古屋アンパンマンこどもミュージアム＆パーク")} 有大型室內劇場；下午 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")} 更是 100% 全室內！`,
         modes: {
           orig: [
             { time: "10:45 - 14:45", tr: "自駕 35 分", must: true, title: `★ 必去：三井 Outlet 爵士之夢長島 ＆ 麵包超人雙軌攻略`, desc: `逛 ${gm("三井 Outlet 爵士之夢長島", "三井アウトレットパーク ジャズドリーム長島")}（隨身帶護照辦退稅，可順買伊勢名物「赤福」）；緊鄰步行 2 分鐘就是 ${gm("名古屋麵包超人兒童博物館", "名古屋アンパンマンこどもミュージアム＆パーク")} 備援放電！`, food: `🍜 園區美食街名古屋名物 ${gm("矢場とん 長島店", "矢場とん ジャズドリーム長島店")} 或親子丼。` },
             { time: "15:30 - 17:00", tr: "跨海自駕 40 分", must: true, title: `★ 必去：波音博物館 FLIGHT OF DREAMS（機場 T2 旁）`, desc: `參觀 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")}，真實波音 787 機翼下有大型室內攀爬網與滑梯。⚠️ Flight Park 17:00 閉園（Seattle Terrace 至 18:30），且還車前加油站 17:30 關門，請預留加油還車時間（查證 2026-12-11）。`, food: `🍔 ${gm("SEATTLE TERRACE", "シアトルテラス FLIGHT OF DREAMS")} 用餐，外帶 ${gm("天むす千壽", "天むす千寿")} 炸蝦飯糰與 ${gm("仙貝之里", "えびせんべいの里 セントレア")} 蝦餅。` },
-            { time: "18:00", tr: "還車＋入住", must: false, title: `機場滿油還車 ➔ 入住中部機場酒店整理 6 大箱行李`, desc: `<strong>⚠️ 還車前加油、檢查與 ETC 結算若只留約 15 分鐘太趕，建議 17:00 前離開波音館去加油（加油站 17:30 關門）。</strong>加滿油（出示指指卡「レギュラー満タン」），還車後走空橋進 ${gm("中部機場酒店", "セントレアホテル")}，免稅品放行李箱最上層。` }
+            { time: "18:00", tr: "還車＋入住", must: false, title: `機場滿油還車 ➔ 入住中部機場酒店整理 6 大箱行李`, desc: `<strong>⚠️ 還車前加油、檢查與 ETC 結算若只留約 15 分鐘太趕，建議 17:00 前離開波音館去加油（加油站 17:30 關門）。</strong>加滿油（出示指指卡「レギュラー満タン」；油種依取車確認，勿預設），將車輛歸還至 Travel Car Rent 門市由工作人員協助辦理還車（18:00 正常營業時段），還車後走空橋進 ${gm("中部機場酒店", "セントレアホテル")}，免稅品放行李箱最上層。` }
           ],
           rain: [
             { time: "10:45 - 17:00", tr: "遮雨廊道＋全室內", must: true, title: `☔ 雨天備案：Outlet 遮雨廊道採買 ➔ 提早轉戰全室內波音博物館`, desc: `長島 Outlet 樓層間有寬敞遮雨廊道；若雨勢較大可提早於 14:00 開車前往 100% 全室內的 ${gm("波音博物館 FLIGHT OF DREAMS", "FLIGHT OF DREAMS 中部国際空港")}，在巨型波音 787 機翼下玩室內滑梯與攀爬網！⚠️ Flight Park 17:00 閉園、機場島加油站 17:30 關門，請 17:00 前離開波音館去加油還車，避免撲空。` }
@@ -4008,14 +4038,40 @@
 
     const rateInputEl = document.getElementById("rateInput");
     rateInputEl.value = jpyRate;
-    rateInputEl.addEventListener("change", () => {
-      const val = parseFloat(rateInputEl.value);
-      if (!isNaN(val) && val > 0) {
-        jpyRate = val;
-        localStorage.setItem(RATE_STORAGE_KEY, String(jpyRate));
-        renderExpenses();
-      }
-    });
+     rateInputEl.addEventListener("change", () => {
+const val = parseFloat(rateInputEl.value);
+if (!isNaN(val) && val > 0) {
+jpyRate = val;
+localStorage.setItem(RATE_STORAGE_KEY, String(jpyRate));
+renderExpenses();
+syncFxFromJpy();
+}
+});
+
+// 💱 日幣↔台幣換算（共用上方匯率 jpyRate，匯率存 localStorage 既有 key）
+function fxRateNote() {
+const el = document.getElementById("fxRateNote");
+if (el) el.textContent = `（1 ¥ ≈ NT$${jpyRate}，匯率在上方改）`;
+}
+function syncFxFromJpy() {
+const j = document.getElementById("fxJpy"), t = document.getElementById("fxTwd");
+fxRateNote();
+if (!j ||!t) return;
+const v = parseFloat(j.value);
+t.value = (!isNaN(v) && jpyRate > 0)? Math.round(v * jpyRate): "";
+}
+function syncFxFromTwd() {
+const j = document.getElementById("fxJpy"), t = document.getElementById("fxTwd");
+fxRateNote();
+if (!j ||!t) return;
+const v = parseFloat(t.value);
+j.value = (!isNaN(v) && jpyRate > 0)? Math.round(v / jpyRate): "";
+}
+const fxJpyEl = document.getElementById("fxJpy");
+const fxTwdEl = document.getElementById("fxTwd");
+if (fxJpyEl) fxJpyEl.addEventListener("input", syncFxFromJpy);
+if (fxTwdEl) fxTwdEl.addEventListener("input", syncFxFromTwd);
+fxRateNote();
 
     [["stay","committedStay"],["car","committedCar"],["tickets","committedTickets"],["other","committedOther"]].forEach(([k,id]) => {
       const el = document.getElementById(id);
@@ -4030,7 +4086,7 @@
     const BOOKINGS_KEY = "nagoya_2027_bookings_v2";
     const defaultBookings = [
       { id: "bk_jal", type: "✈️ 機票", name: "日本航空 JAL JL8670 來回機票", date: "2027/2/24 去 ➔ 3/4 回（時間見訂位紀錄）", address: "中部国際空港 第1ターミナル (TEL: 0569-38-1195)", code: "", status: "已付款", note: "總額 NT$38,864｜每人2件×23kg｜記得預選兒童餐" },
-      { id: "bk_car", type: "🚗 租車", name: "Travel Car Rent 中部機場店租車", date: "2027/2/25 08:30 取 ➔ 3/3 18:00 還（待 Lu 確認訂單）", address: "1 Chome Kitajo, Tokoname, Aichi 479-0833, Japan（P2 H 區會合取車）", code: "", status: "未預約", note: "取車：T1 跟「停車場」牌直行→依【P2】左轉至 P2 H 區會合；門市電話 +86-15682506781（07:00–23:00，+86 中國號碼）；務必確認全車雪胎＋實體 ETC 卡＋4歲兒童安全座椅＋除雪刷；還車指引待 Lu 補" },
+      { id: "bk_car", type: "🚗 租車", name: "Travel Car Rent 中部機場店租車", date: "2027/2/25 08:30 取 ➔ 3/3 18:00 還（待 Lu 確認訂單）", address: "1 Chome Kitajo, Tokoname, Aichi 479-0833, Japan（P2 H 區會合取車）", code: "", status: "未預約", note: "取車：T1 跟「停車場」牌直行→依【P2】左轉至 P2 H 區會合；門市電話 +86-15682506781（正常營業 09:00–20:00；07:00–08:59、20:01–23:00 為收費營業時段（服務費金額截圖未顯示，待確認），+86 中國號碼）；⚠️ D2 08:30 取車落在收費時段，請先向門市/Trip.com 確認取車服務費；D8 18:00 還車在正常營業時段。還車：將車輛歸還至門市，工作人員協助辦理還車程序（Trip.com 還車指引）；務必確認全車雪胎＋實體 ETC 卡＋4歲兒童安全座椅＋除雪刷" },
       { id: "bk_h1", type: "🏨 住宿", name: "1. 中部機場酒店（Centrair Hotel）", date: "2027/2/24(三) – 2/25(四) 1晚", address: "愛知県常滑市セントレア1-1 (TEL: 0569-38-1111)", code: "", status: "未預約", note: "出關走室內空橋 3 分鐘直達" },
       { id: "bk_h2", type: "🏨 住宿", name: "2. 名古屋東急飯店（Nagoya Tokyu Hotel）", date: "2027/2/25(四) – 2/27(六) 連住2晚", address: "愛知県名古屋市中区栄4-6-8 (TEL: 052-251-2411)", code: "", status: "未預約", note: "地下車庫限高 2.0m｜需備註借免費床圍(Bed Guard)＋併床" },
       { id: "bk_h3", type: "🏨 住宿", name: "3. 高山 HOTEL WOOD（飛驒高山）", date: "2027/2/27(六) – 3/1(一) 連住2晚", address: "岐阜県高山市上二之町80-2 (TEL: 0577-62-8888)", code: "", status: "未預約", note: "連住2晚免換房｜步行 1 分鐘達三町筋老街" },
@@ -4198,13 +4254,13 @@
       bk_car: [
         ["已選公司", "Travel Car Rent（Travel CAR RENT）Chubu Airport 中部機場店（Trip.com 取車指引，Lu 2026-12-15 提供截圖）", ""],
         ["門市地址", "1 Chome Kitajo, Tokoname, Aichi 479-0833, Japan（截圖另列 3 Chome-122-1 Kitajo, Tokoname, Aichi 479-0833, japan，疑似平台資料重複，以前者為主）", ""],
-        ["門市電話／營業時間", "+86-15682506781，營業時間 07:00–23:00（當地時間）。這是 +86 中國號碼，國際漫遊撥打需含國碼 +86；也可改用 Trip.com 線上對話聯繫（免費諮詢、即時翻譯）", ""],
+        ["門市電話／營業時間", "+86-15682506781（當地時間）：正常營業 09:00–20:00；07:00–08:59、20:01–23:00 為收費營業時段（服務費金額截圖未顯示，待確認）。⚠️ D2 08:30 取車落在收費時段，請先向門市/Trip.com 確認取車服務費；D8 18:00 還車在正常營業時段。這是 +86 中國號碼，國際漫遊撥打需含國碼 +86；也可改用 Trip.com 線上對話聯繫（免費諮詢、即時翻譯）", ""],
         ["取車指引", "① 抵達 T1 後跟著「停車場」指示牌直行 ② 依【P2】指示牌左轉，前往 P2 的 H 區停車場，工作人員將在該處會合協助取車 ③ 抵達 T2 後跟著「T1」指示牌左轉，搭電梯至 2 樓。後續步驟依 Trip.com 訂單頁為準", ""],
-        ["還車指引", "還車地點／步驟待 Lu 補（截圖未提供，依 Trip.com 訂單頁為準）", ""],
+        ["還車指引", "Trip.com 還車指引（Lu 2026-12-15 提供截圖）：「請將車輛歸還至門市，工作人員將協助您辦理還車程序。」門市地址同取車（1 Chome Kitajo, Tokoname, Aichi 479-0833, Japan）；截圖未提供更詳細步驟，不要自行假設，依 Trip.com 訂單頁為準。正常營業 09:00–20:00；07:00–08:59、20:01–23:00 為收費營業時段（服務費金額截圖未顯示，待確認）。D8 18:00 還車在正常營業時段", ""],
         ["雪胎／兒童座椅／ETC", "是否已含待 Lu 確認訂單：全車雪胎＋除雪刷、4 歲兒童安全座椅、實體 ETC 卡", ""],
         ["油種", "依所租車輛（Regular／High-octane／Diesel），取車時向工作人員確認並核對油蓋標示，勿預設", ""],
-        ["還車前加油", "機場島 Centrair Eco Station 09:00–17:30（0569-38-8181）；18:00 還車須 17:30 前加完油", "https://www.centrair.jp/access/gas-station.html"],
-        ["事故聯絡順序", "救護傷者→110 報警取得事故證明→聯絡 Travel Car Rent 門市 +86-15682506781（07:00–23:00）或 Trip.com 線上對話", ""],
+        ["還車前加油", "機場島加油站：セントレア エコ・ステーション（Centrair Eco Station，中部國際機場官方頁查證 2026-12-15），營業 09:00–17:30、TEL 0569-38-8181；官方未公開 Mapcode/詳細地址，手帳不編造，導航用訂房預約頁加油站卡的 Google Maps 連結。⚠️ 17:30 打烊，D8 請 17:00 前離開波音館去加油，18:00 還車至門市", "https://www.centrair.jp/access/gas-station.html"],
+        ["事故聯絡順序", "救護傷者→110 報警取得事故證明→聯絡 Travel Car Rent 門市 +86-15682506781（正常 09:00–20:00；07:00–08:59、20:01–23:00 收費時段）或 Trip.com 線上對話", ""],
         ["比價紀錄（歷史）", "原比較中部機場 Access Plaza 1F：Toyota／Nippon／ORIX／Nissan 皆 08:00–20:00（櫃檯電話 Toyota 0569-38-0100／Nippon 050-1712-2577／ORIX 0569-38-7760／Nissan 0569-38-1123）；Times 09:00 開門且不租 ETC 卡。已決定改用 Travel Car Rent，以上僅留紀錄；他社兒童座椅／保險／ETC 價格參考見 2026-12-13 比價紀錄，不適用本訂單", "https://www.centrair.jp/access/rental-car/rental-car.html"]
       ],
       bk_t1: [
@@ -4570,7 +4626,7 @@
     const CHECKLIST_KEY = "nagoya_2027_ghibli_checklists_v8_budget_gear";
     const defaultChecklists = {
       todo: [
-        { text: "確認 Travel Car Rent 中部機場店租車訂單（2/25 08:30 P2 H 區會合取車 – 3/3 18:00 還，確認雪胎＋ETC 卡＋兒童汽座＋還車指引）", done: false },
+        { text: "確認 Travel Car Rent 中部機場店租車訂單（2/25 08:30 P2 H 區會合取車 – 3/3 18:00 還，確認雪胎＋ETC 卡＋兒童汽座＋車款＋08:30 取車服務費）", done: false },
         { text: "申請台灣駕照日文譯本（監理站辦理，護照＋台灣駕照正本也要帶）", done: false },
         { text: "搶購吉卜力公園門票（2026/12/10 台灣時間 13:00 開賣大散步券，4歲起需購兒童票）", done: false },
         { text: "預訂日本樂高樂園門票（官網早鳥優惠，4歲起需購兒童票）", done: false },
@@ -4650,7 +4706,7 @@
 
     // ==================== 📟 車機 TEL ＆ Mapcode 速查大字卡 ====================
     const carNaviSpots = [
-      { day: "D2 取車", name: "Travel Car Rent 中部機場店（租車櫃檯／P2 H 區會合）", tel: "+86-15682506781", mapcode: "361 294 373*36", note: "門市營業時間 07:00–23:00（當地時間）；+86 中國號碼，國際漫遊撥打需含國碼，也可改用 Trip.com 線上對話（免費諮詢、即時翻譯）。門市地址：1 Chome Kitajo, Tokoname, Aichi 479-0833, Japan。取車：① T1 跟「停車場」牌直行 ② 依【P2】左轉至 P2 H 區停車場與工作人員會合 ③ T2 跟「T1」牌左轉搭電梯至 2 樓；後續依 Trip.com 訂單頁。Mapcode 為中部機場一帶原速查值，還車地點待 Lu 補" },
+      { day: "D2 取車", name: "Travel Car Rent 中部機場店（租車櫃檯／P2 H 區會合）", tel: "+86-15682506781", mapcode: "361 294 373*36", note: "門市正常營業 09:00–20:00；07:00–08:59、20:01–23:00 為收費營業時段（服務費金額截圖未顯示，待確認）（當地時間）；⚠️ D2 08:30 取車落在收費時段，請先向門市/Trip.com 確認取車服務費；D8 18:00 還車在正常營業時段。+86 中國號碼，國際漫遊撥打需含國碼，也可改用 Trip.com 線上對話（免費諮詢、即時翻譯）。門市地址：1 Chome Kitajo, Tokoname, Aichi 479-0833, Japan。取車：① T1 跟「停車場」牌直行 ② 依【P2】左轉至 P2 H 區停車場與工作人員會合 ③ T2 跟「T1」牌左轉搭電梯至 2 樓；後續依 Trip.com 訂單頁。還車：將車輛歸還至門市，工作人員協助辦理。Mapcode 為中部機場一帶原速查值" },
       { day: "D2 樂園", name: "樂高樂園（金城埠頭立體停車場）", tel: "052-398-1771", mapcode: "4 290 662*55" },
       { day: "D2/D7 宿", name: "名古屋東急飯店（地下車庫限高2.0m）", tel: "052-251-2411", mapcode: "4 259 138*25" },
       { day: "D3 樂園", name: "吉卜力公園（愛・地球博記念公園 北1駐車場）", tel: "0561-64-1130", mapcode: "30 227 596*63" },
@@ -4821,7 +4877,7 @@
           ["cd-ghibli","確認吉卜力公園門票是否已買到（未買先處理，狀態改到訂房預約）"],
           ["cd-lego","預訂樂高樂園門票（4 歲起需兒童票）"],
           ["cd-hotel","確認 4 間住宿訂房：房型、早餐、取消期限、停車與床圍"],
-          ["cd-rental","已選 Travel Car Rent 中部機場店：確認訂單雪胎、兒童座椅、ETC 卡、還車指引（門市 +86-15682506781，07:00–23:00）"],
+          ["cd-rental","已選 Travel Car Rent 中部機場店：確認訂單雪胎、兒童座椅、ETC 卡、車款與 D2 08:30 取車服務費（收費時段；門市 +86-15682506781，正常 09:00–20:00）"],
           ["cd-license","申請台灣駕照日文譯本（監理所臨櫃 NT$100）"],
           ["cd-passport","檢查 2 大 1 小護照效期（不足 6 個月建議換照）"],
           ["cd-insurance","投保旅遊平安險＋醫療/不便險（確認自駕保障範圍）"],
@@ -4860,7 +4916,14 @@
           ["doc-id","身分證（國內機場/監理備用）"],
           ["doc-vjw","Visit Japan Web QR Code 截圖（每人一份）"]
         ]],
-        ["租車取車文件", [
+        ["證件到期檢查（2027/1/25 提醒時一起檢查）", [
+["doc-exp-passport","護照效期 ×3 已檢查（不足 6 個月建議換照；小孩護照效期 5 年）"],
+["doc-exp-license","台灣駕照效期已檢查（可駕駛期間不超過駕照效期）"],
+["doc-exp-translation","駕照日文譯本已申請/已拿到正本（監理所 NT$100）"],
+["doc-exp-vjw","Visit Japan Web 已填，每人（含小孩）QR Code 已截圖"],
+["doc-exp-card","信用卡效期與海外交易已開通（駕駛人本人卡帶著）"]
+]],
+["租車取車文件", [
           ["doc-rental-confirm","租車預約確認信/編號（雪胎、座椅、ETC 已註明）"],
           ["doc-card","駕駛人本人信用卡（押金/付款）"],
           ["doc-seat","兒童座椅規格已依身高體重確認"],
@@ -4940,7 +5003,11 @@
       if (rest) rest.innerHTML = PREP_RESTAURANTS.map(r =>
         `<div class="prep-rest"><b>${r[0]}</b><br/>🍽️ <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[1])}" target="_blank" rel="noopener">${r[1]}</a>：${r[2]}（<a href="${r[3]}" target="_blank" rel="noopener">來源</a>）<br/>↩️ <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[4])}" target="_blank" rel="noopener">${r[4]}</a>：${r[5]}（<a href="${r[6]}" target="_blank" rel="noopener">來源</a>）</div>`
       ).join("");
-      const bar = document.getElementById("prepProgressBar");
+      const packItems = (PREP_GROUPS.prepPackList || []).flatMap(g => g[1]);
+const packDone = packItems.filter(([id]) => prepChecksState[id]).length;
+const packEl = document.getElementById("prepPackProgress");
+if (packEl) packEl.textContent = `（已打包 ${packDone}/${packItems.length}）`;
+const bar = document.getElementById("prepProgressBar");
       const txt = document.getElementById("prepProgressText");
       if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
       if (txt) txt.textContent = `${done}/${total} (${total ? Math.round(done / total * 100) : 0}%)`;
@@ -4979,7 +5046,124 @@
     };
     renderOfflineChecks();
 
-    // ==================== 💾 完整 JSON 備份與還原功能 ====================
+    // ==================== 🚗 租車確認／每日出發檢查／停車紀錄 ====================
+const RENTAL_CONFIRM_KEY = "nagoya_2027_rental_confirm_checks_v1";
+const DAILY_DEPARTURE_KEY = "nagoya_2027_daily_departure_checks_v1";
+const PARKING_RECORD_KEY = "nagoya_2027_parking_record_v1";
+function loadJsonKey(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || "null") || fallback;} catch (e) { return fallback;}}
+let rentalConfirmState = loadJsonKey(RENTAL_CONFIRM_KEY, {});
+let dailyDepartureState = loadJsonKey(DAILY_DEPARTURE_KEY, {});
+let parkingRecord = loadJsonKey(PARKING_RECORD_KEY, null);
+const RENTAL_CONFIRM_ITEMS = [
+["rc-snow", "❄️ 全車雪胎（＋除雪刷）已含在訂單"],
+["rc-seat", "🧒 兒童安全座椅已訂（依寶貝身高體重選型）"],
+["rc-etc", "💳 實體 ETC 卡已含（取車現場插入確認綠燈）"],
+["rc-fee", "🕗 D2 08:30 取車服務費已確認金額（收費時段 07:00–08:59）"],
+["rc-car", "🚙 車款已確認（大小/行李空間/油種）"]
+];
+function saveRentalConfirm() { try { localStorage.setItem(RENTAL_CONFIRM_KEY, JSON.stringify(rentalConfirmState));} catch (e) {}}
+window.toggleRentalConfirm = function(id, checked) {
+if (checked) rentalConfirmState[id] = true; else delete rentalConfirmState[id];
+saveRentalConfirm(); renderRentalConfirm();
+};
+window.renderRentalConfirm = function() {
+const box = document.getElementById("rentalConfirmList");
+if (!box) return;
+box.innerHTML = RENTAL_CONFIRM_ITEMS.map(([id, text]) => {
+const done =!!rentalConfirmState[id];
+return `<label class="prep-check ${done? "done": ""}"><input type="checkbox" ${done? "checked": ""} onchange="toggleRentalConfirm('${id}', this.checked)" /><span>${text}</span></label>`;
+}).join("");
+const done = RENTAL_CONFIRM_ITEMS.filter(([id]) => rentalConfirmState[id]).length;
+const stat = document.getElementById("rentalConfirmStat");
+if (stat) stat.textContent = `${done}/${RENTAL_CONFIRM_ITEMS.length}${done === RENTAL_CONFIRM_ITEMS.length? " ✅ 全確認": ""}`;
+};
+renderRentalConfirm();
+
+const DAILY_DEPARTURE_ITEMS = [
+["dd-passport", "🪪 護照（2 大 1 小）"],
+["dd-license", "🚗 駕照正本＋日文譯本"],
+["dd-etc", "💳 ETC 卡已插好（綠燈）"],
+["dd-seat", "🧒 兒童座椅已固定"],
+["dd-warm", "🧣 保暖衣物/手套毛帽（寶貝備用衣物在車上）"],
+["dd-power", "🔋 行動電源＋充電線"],
+["dd-wallet", "👛 錢包/信用卡/日幣現金"]
+];
+function saveDailyDeparture() { try { localStorage.setItem(DAILY_DEPARTURE_KEY, JSON.stringify(dailyDepartureState));} catch (e) {}}
+window.toggleDailyDeparture = function(dayIdx, id, checked) {
+if (!dailyDepartureState[dayIdx]) dailyDepartureState[dayIdx] = {};
+if (checked) dailyDepartureState[dayIdx][id] = true; else delete dailyDepartureState[dayIdx][id];
+saveDailyDeparture();
+const done = DAILY_DEPARTURE_ITEMS.filter(([i]) => dailyDepartureState[dayIdx][i]).length;
+const el = document.getElementById("tmDepartureStat");
+if (el) el.textContent = `${done}/${DAILY_DEPARTURE_ITEMS.length}${done === DAILY_DEPARTURE_ITEMS.length? " ✅ 可以出門": ""}`;
+const lab = document.querySelector(`label[data-dd="${id}"]`);
+if (lab) lab.classList.toggle("done", checked);
+};
+window.clearDailyDeparture = function(dayIdx) {
+delete dailyDepartureState[dayIdx];
+saveDailyDeparture();
+if (typeof renderTravelView === "function") renderTravelView();
+};
+function dailyDepartureCardHtml(idx) {
+const state = dailyDepartureState[idx] || {};
+const done = DAILY_DEPARTURE_ITEMS.filter(([id]) => state[id]).length;
+const items = DAILY_DEPARTURE_ITEMS.map(([id, text]) =>
+`<label class="prep-check ${state[id]? "done": ""}" data-dd="${id}" style="font-size:1rem; padding:10px 12px;"><input type="checkbox" style="width:26px; height:26px;" ${state[id]? "checked": ""} onchange="toggleDailyDeparture(${idx}, '${id}', this.checked)" /><span>${text}</span></label>`).join("");
+return `<div class="tm-card"><h3>🎒 出門前檢查（D${idx + 1}）<span id="tmDepartureStat" style="font-size:0.95rem;">${done}/${DAILY_DEPARTURE_ITEMS.length}${done === DAILY_DEPARTURE_ITEMS.length? " ✅ 可以出門": ""}</span></h3>${items}<button type="button" class="tm-big-btn white" onclick="clearDailyDeparture(${idx})">↺ 清除今天勾選</button><div class="tm-note">每天各自記錄，不會自動清除；換天切換上方天數即可。</div></div>`;
+}
+
+function saveParkingRecord() {
+try { localStorage.setItem(PARKING_RECORD_KEY, JSON.stringify(parkingRecord)); return true;}
+catch (e) { alert("⚠️ 儲存空間不足，照片可能太大。請先清除舊照片或改只存文字紀錄。"); return false;}
+}
+window.saveParkingFromTravel = function(dayIdx) {
+const input = document.getElementById("tmParkingText");
+const text = input? input.value.trim(): "";
+if (!text &&!(parkingRecord && parkingRecord.photo)) { alert("先輸入樓層/區號/備註，或拍一張停車位置照片。"); return;}
+const prevPhoto = parkingRecord && parkingRecord.photo? parkingRecord.photo: "";
+parkingRecord = { text, photo: prevPhoto, dayIdx, savedAt: new Date().toISOString()};
+if (saveParkingRecord() && typeof renderTravelView === "function") renderTravelView();
+};
+window.clearParkingRecord = function() {
+parkingRecord = null;
+try { localStorage.removeItem(PARKING_RECORD_KEY);} catch (e) {}
+if (typeof renderTravelView === "function") renderTravelView();
+};
+window.onParkingPhoto = function(event, dayIdx) {
+const file = event.target.files && event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = function(ev) {
+const img = new Image();
+img.onload = function() {
+const maxSide = 900;
+const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+const canvas = document.createElement("canvas");
+canvas.width = Math.round(img.width * scale);
+canvas.height = Math.round(img.height * scale);
+canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+const input = document.getElementById("tmParkingText");
+parkingRecord = { text: input? input.value.trim(): (parkingRecord? parkingRecord.text || "": ""), photo: dataUrl, dayIdx, savedAt: new Date().toISOString()};
+if (saveParkingRecord() && typeof renderTravelView === "function") renderTravelView();
+};
+img.src = ev.target.result;
+};
+reader.readAsDataURL(file);
+event.target.value = "";
+};
+function parkingCardHtml(idx) {
+const r = parkingRecord;
+const saved = r? `<div class="tm-lodging-meta">最近紀錄（D${(r.dayIdx!= null? r.dayIdx + 1: "?")}・${r.savedAt? new Date(r.savedAt).toLocaleString("zh-TW", { hour12: false}): ""}）：<b>${tmEsc(r.text || "（只有照片）")}</b></div>${r.photo? `<img src="${r.photo}" alt="停車位置照片" style="width:100%; border:2.5px solid var(--ink); border-radius:12px; margin:8px 0;" />`: ""}`: `<div class="tm-lodging-meta">還沒有紀錄。停好車後輸入樓層/區號，或拍一張柱子/區號照片。</div>`;
+return `<div class="tm-card"><h3>🅿️ 停車場紀錄</h3>${saved}
+<input type="text" id="tmParkingText" class="form-ctrl" style="font-size:1.05rem; min-height:52px; margin:8px 0;" placeholder="例：P2 3F H區 柱子旁" value="${r? tmEsc(r.text || ""): ""}" />
+<label class="tm-big-btn blue" style="cursor:pointer;">📷 拍停車位置<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="onParkingPhoto(event, ${idx})" /></label>
+<button type="button" class="tm-big-btn green" onclick="saveParkingFromTravel(${idx})">💾 儲存停車紀錄</button>
+${r? `<button type="button" class="tm-big-btn white" onclick="clearParkingRecord()">🗑️ 清除紀錄</button>`: ""}
+<div class="tm-note">離線可用，存在這台裝置；照片會壓縮後儲存，不納入 JSON 備份（避免備份檔太大）。</div></div>`;
+}
+
+// ==================== 💾 完整 JSON 備份與還原功能 ====================
     function buildBackupPayload() {
       return {
         app: "Nagoya2027GhibliNotebook",
@@ -5005,7 +5189,10 @@
             ghibliSlot: localStorage.getItem("nagoya_2027_ghibli_slot") || ""
           },
           prepChecks: (typeof prepChecksState !== "undefined" ? prepChecksState : {}),
-          offlineChecks: (typeof offlineChecksState !== "undefined" ? offlineChecksState : {}),
+           offlineChecks: (typeof offlineChecksState!== "undefined"? offlineChecksState: {}),
+rentalConfirmChecks: (typeof rentalConfirmState!== "undefined"? rentalConfirmState: {}),
+dailyDepartureChecks: (typeof dailyDepartureState!== "undefined"? dailyDepartureState: {}),
+parkingRecordText: (typeof parkingRecord!== "undefined" && parkingRecord? { text: parkingRecord.text || "", dayIdx: parkingRecord.dayIdx, savedAt: parkingRecord.savedAt}: null),
           committedAmounts: (typeof committedAmounts !== "undefined" ? committedAmounts : {})
         }
       };
@@ -5057,7 +5244,10 @@
           if (Array.isArray(d.photoAlbum)) { photoAlbum = d.photoAlbum; saveAlbum(); }
           if (d.checklistsState && typeof d.checklistsState === "object") { checklistsState = d.checklistsState; saveChecklists(); }
           if (d.prepChecks && typeof d.prepChecks === "object") { prepChecksState = d.prepChecks; savePrepChecks(); }
-          if (d.offlineChecks && typeof d.offlineChecks === "object") { offlineChecksState = d.offlineChecks; saveOfflineChecks(); }
+           if (d.offlineChecks && typeof d.offlineChecks === "object") { offlineChecksState = d.offlineChecks; saveOfflineChecks();}
+if (d.rentalConfirmChecks && typeof d.rentalConfirmChecks === "object") { rentalConfirmState = d.rentalConfirmChecks; saveRentalConfirm();}
+if (d.dailyDepartureChecks && typeof d.dailyDepartureChecks === "object") { dailyDepartureState = d.dailyDepartureChecks; saveDailyDeparture();}
+if (d.parkingRecordText && typeof d.parkingRecordText === "object") { parkingRecord = { text: d.parkingRecordText.text || "", photo: "", dayIdx: d.parkingRecordText.dayIdx, savedAt: d.parkingRecordText.savedAt}; saveParkingRecord();}
           if (d.committedAmounts && typeof d.committedAmounts === "object") { ["stay","car","tickets","other"].forEach(k => { const v = parseFloat(d.committedAmounts[k]); committedAmounts[k] = (!isNaN(v) && v > 0) ? v : 0; }); saveCommitted(); syncCommittedInputs(); }
           if (d.insuranceNote && typeof d.insuranceNote === "object") { if (document.getElementById("insRentalPhone")) document.getElementById("insRentalPhone").value = d.insuranceNote.rentalPhone || ""; if (document.getElementById("insPolicyNo")) document.getElementById("insPolicyNo").value = d.insuranceNote.policyNo || ""; saveInsuranceNote(); }
 
@@ -5077,6 +5267,8 @@
           renderChecklist("pack");
           if (typeof renderPrepChecks === "function") renderPrepChecks();
           if (typeof renderOfflineChecks === "function") renderOfflineChecks();
+if (typeof renderRentalConfirm === "function") renderRentalConfirm();
+if (typeof renderTravelView === "function") renderTravelView();
 
           alert("✅ 已成功從 JSON 備份檔還原所有旅程資料！");
         } catch (err) {
@@ -5163,13 +5355,15 @@
         const rental = carNaviSpots.find(function(sp) { return sp.name.includes("Travel Car Rent"); });
         if (rental) {
           const callBtn = (rental.tel && /^\+?[\d-]+$/.test(rental.tel))
-            ? `<a class="tm-big-btn blue" href="${tmTelHref(rental.tel)}">📞 撥打門市 ${tmEsc(rental.tel)}（07:00–23:00）</a>` : "";
+            ? `<a class="tm-big-btn blue" href="${tmTelHref(rental.tel)}">📞 撥打門市 ${tmEsc(rental.tel)}（正常 09:00–20:00）</a>` : "";
           rentalBtn = `
           <div class="tm-card">
             <h3>🚗 租車｜Travel Car Rent 中部機場店</h3>
             <div class="tm-lodging-meta">取車會合：P2 H 區停車場（T1 跟「停車場」牌直行、依【P2】左轉；T2 跟「T1」牌左轉搭電梯至 2 樓，後續依 Trip.com 訂單頁）</div>
             ${callBtn}
-            <div class="tm-lodging-meta">門市電話為 +86 中國號碼，國際漫遊撥打需含國碼 +86；也可改用 Trip.com 線上對話聯繫（免費諮詢、即時翻譯）</div>
+            <div class="tm-lodging-meta">營業時間：正常 09:00–20:00；07:00–08:59、20:01–23:00 收費時段。⚠️ D2 08:30 取車在收費時段，請確認取車服務費；D8 18:00 還車在正常時段。還車：將車輛歸還至門市，工作人員協助辦理。</div>
+${idx === 7? `<a class="tm-big-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%A2%20%E3%82%A8%E3%82%B3%E3%83%BB%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3" target="_blank" rel="noopener noreferrer">⛽ 導航到機場島加油站（17:30 打烊，17:00 前離開波音館）</a>`: ""}
+<div class="tm-lodging-meta">門市電話為 +86 中國號碼，國際漫遊撥打需含國碼 +86；也可改用 Trip.com 線上對話聯繫（免費諮詢、即時翻譯）</div>
           </div>`;
         }
       }
@@ -5203,8 +5397,10 @@
             ${eventsHtml}
             <div class="tm-note" style="margin-top:10px;">🅿️ 停車：${tmEsc(tmOneLine(d.parking))}</div>
           </div>
-          ${lodgingHtml}
-          ${rentalBtn}
+           ${lodgingHtml}
+${rentalBtn}
+${dailyDepartureCardHtml(idx)}
+${parkingCardHtml(idx)}
           <div class="tm-grid2" style="margin-bottom:10px;">
             <button type="button" class="tm-big-btn blue" onclick="openModal('modalCarNavi')">📟 車機 TEL／Mapcode</button>
             <button type="button" class="tm-big-btn green" onclick="openModal('modalPhrases')">🗣️ 日文指指卡</button>
@@ -5372,7 +5568,7 @@
           text: stripHtmlText([b.name, b.date, b.address, b.note, (BOOKING_VERIFIED_DETAILS[b.id] || []).map(r => r[0] + r[1]).join(" ")].join(" ")) });
       });
       [["prep-countdown","出發前倒數清單 吉卜力 樂高 住宿 租車 換匯 eSIM 保險 離線實測 備份 行李秤重"],
-       ["prep-docs","證件 租車文件 駕照 日文譯本 國際駕照 護照 Visit Japan Web 保險 信用卡 兒童座椅"],
+       ["prep-docs","證件到期 租車文件 駕照 日文譯本 國際駕照 護照效期 Visit Japan Web QR 保險 信用卡 兒童座椅 雪胎 ETC 取車服務費"],
        ["prep-pack","行李清單 雪地 衣物 藥品 車上用品 伴手禮"],
        ["prep-restaurants","餐廳 晚餐 備案 兒童椅 兒童餐 あさくま 若鯱家 まるは食堂 木曽路 味の与平 丸明 水明館 下呂松葉 モンマルトル"],
        ["prep-kid-limits","小孩身高 年齡限制 樂高樂園 LEGOLAND 吉卜力 兒童票 推車 哺乳室 尿布台 陪同"],
